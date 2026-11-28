@@ -39,7 +39,7 @@ export default function Header() {
                     <ChevronDown className="w-4 h-4" />
                   </button>
                   {deptOpen && (
-                    <div className="absolute top-full right-0 mt-1 w-64 bg-slate-900 border border-slate-700 rounded-xl shadow-xl py-2 z-50">
+                    <div className="absolute top-full right-0 w-64 bg-slate-900 border border-slate-700 rounded-xl shadow-xl py-2 z-50">
                       {item.children.map((child) => (
                         <Link
                           key={child.path}
