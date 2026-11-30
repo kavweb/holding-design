@@ -16,7 +16,7 @@ export default function Header() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <img
-              src="/logo.png"
+              src="/logo.webp"
               alt="لوگوی هلدینگ قاسمی"
               className="h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition"
             />

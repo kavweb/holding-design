@@ -57,7 +57,7 @@ export default function About() {
         </h2>
         <p className="text-muted leading-relaxed">{about.history}</p>
         <p className="mt-4 text-sm text-muted">
-          صفحه اختصاصی دکتر حسن قاسمی، گواهینامه‌ها و ساختار مدیریتی به‌زودی تکمیل می‌شود.
+          صفحه اختصاصی حسن قاسمی، گواهینامه‌ها و ساختار مدیریتی به‌زودی تکمیل می‌شود.
         </p>
       </div>
     </div>

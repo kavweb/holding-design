@@ -37,7 +37,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">حوزه‌های فعالیت</h2>
           <p className="text-muted max-w-2xl mx-auto">
-            چهار ستون اصلی گروه: فولاد، صادرات، املاک و رسانه تخصصی
+            چهار ستون اصلی گروه: فولاد، صادرات، املاک و پایگاه خبری تخصصی
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

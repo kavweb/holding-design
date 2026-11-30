@@ -22,7 +22,7 @@ export default function News() {
       </div>
       <div className="p-8 rounded-2xl bg-card border border-theme text-center">
         <Construction className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-        <h3 className="text-lg font-semibold text-primary mb-2">بخش اخبار و رسانه</h3>
+        <h3 className="text-lg font-semibold text-primary mb-2">بخش اخبار و پایگاه خبری</h3>
         <p className="text-muted text-sm max-w-md mx-auto">{underConstruction} بلاگ و بانک قیمت‌ها به‌زودی راه‌اندازی می‌شود.</p>
       </div>
     </div>
