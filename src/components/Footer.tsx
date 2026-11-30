@@ -55,7 +55,7 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-muted">
                 <li className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" />
-                  <span>مشهد، بلوار امامت، حدفاصل امامت 33 و 35</span>
+                  <Link to="https://nshn.ir/vb1OFtQJFXWY">مشهد، بلوار امامت، حدفاصل امامت 33 و 35</Link>
                 </li>
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-amber-500 shrink-0" />
@@ -71,7 +71,7 @@ export default function Footer() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>10024.ir@gmail.com</span>
+                  <span dir='ltr'>10024.ir@gmail.com</span>
                 </li>
               </ul>
             </div>
