@@ -4,7 +4,7 @@ import { siteInfo, navigation } from '../data/content';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 border-t border-slate-800 mt-auto">
+    <footer className="bg-surface border-t border-theme mt-auto transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
@@ -16,22 +16,22 @@ export default function Footer() {
                 className="h-10 w-auto object-contain"
               />
               <div>
-                <div className="font-bold text-white">{siteInfo.shortName}</div>
-                <div className="text-xs text-amber-400/80">{siteInfo.tagline}</div>
+                <div className="font-bold text-primary">{siteInfo.shortName}</div>
+                <div className="text-xs text-amber-600 dark:text-amber-400/80">{siteInfo.tagline}</div>
               </div>
             </div>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               {siteInfo.description}
             </p>
           </div>
 
           {/* Quick links */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">دسترسی سریع</h3>
+            <h3 className="text-sm font-semibold text-primary mb-4">دسترسی سریع</h3>
             <ul className="space-y-2">
               {navigation.slice(0, 6).map((item) => (
                 <li key={item.path}>
-                  <Link to={item.path} className="text-sm text-slate-400 hover:text-amber-400 transition">
+                  <Link to={item.path} className="text-sm text-muted hover:text-amber-600 dark:hover:text-amber-400 transition">
                     {item.title}
                   </Link>
                 </li>
@@ -41,11 +41,11 @@ export default function Footer() {
 
           {/* Departments */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">دپارتمان‌ها</h3>
+            <h3 className="text-sm font-semibold text-primary mb-4">دپارتمان‌ها</h3>
             <ul className="space-y-2">
               {navigation.find((n) => n.children)?.children?.map((child) => (
                 <li key={child.path}>
-                  <Link to={child.path} className="text-sm text-slate-400 hover:text-amber-400 transition">
+                  <Link to={child.path} className="text-sm text-muted hover:text-amber-600 dark:hover:text-amber-400 transition">
                     {child.title}
                   </Link>
                 </li>
@@ -55,8 +55,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">تماس با ما</h3>
-            <ul className="space-y-3 text-sm text-slate-400">
+            <h3 className="text-sm font-semibold text-primary mb-4">تماس با ما</h3>
+            <ul className="space-y-3 text-sm text-muted">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 text-amber-500 shrink-0" />
                 <span>مشهد، بلوار امامت، حدفاصل امامت 33 و 35</span>
@@ -81,16 +81,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500">
+        <div className="mt-12 pt-8 border-t border-theme flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-muted">
             © {new Date().getFullYear()} {siteInfo.name}. تمامی حقوق محفوظ است.
           </p>
-          <div className="flex gap-4 text-xs text-slate-500">
-            <Link to="/contact" className="hover:text-amber-400">حریم خصوصی</Link>
+          <div className="flex gap-4 text-xs text-muted">
+            <Link to="/contact" className="hover:text-amber-600 dark:hover:text-amber-400">حریم خصوصی</Link>
             <span>|</span>
-            <Link to="/contact" className="hover:text-amber-400">شرایط استفاده</Link>
+            <Link to="/contact" className="hover:text-amber-600 dark:hover:text-amber-400">شرایط استفاده</Link>
             <span>|</span>
-            <span className="text-slate-600">نسخه میانی – بخش‌هایی در دست ساخت</span>
+            <span className="opacity-70">نسخه میانی – بخش‌هایی در دست ساخت</span>
           </div>
         </div>
       </div>

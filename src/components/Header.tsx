@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, Sun, Moon } from 'lucide-react';
 import { navigation, siteInfo } from '../data/content';
+import { useTheme } from '../hooks/useTheme';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [deptOpen, setDeptOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <header className="sticky top-0 z-50 bg-header backdrop-blur border-b border-theme shadow-header transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
@@ -19,8 +21,8 @@ export default function Header() {
               className="h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition"
             />
             <div className="hidden sm:block">
-              <div className="text-sm md:text-base font-bold text-white leading-tight">{siteInfo.shortName}</div>
-              <div className="text-[10px] md:text-xs text-amber-400/80">{siteInfo.tagline}</div>
+              <div className="text-sm md:text-base font-bold text-primary leading-tight">{siteInfo.shortName}</div>
+              <div className="text-[10px] md:text-xs text-amber-600 dark:text-amber-400/80">{siteInfo.tagline}</div>
             </div>
           </Link>
 
@@ -34,17 +36,17 @@ export default function Header() {
                   onMouseEnter={() => setDeptOpen(true)}
                   onMouseLeave={() => setDeptOpen(false)}
                 >
-                  <button className="flex items-center gap-1 px-3 py-2 text-sm text-slate-300 hover:text-amber-400 transition rounded-lg hover:bg-slate-800/50">
+                  <button className="flex items-center gap-1 px-3 py-2 text-sm text-secondary hover:text-amber-600 dark:hover:text-amber-400 transition rounded-lg hover:bg-muted">
                     {item.title}
                     <ChevronDown className="w-4 h-4" />
                   </button>
                   {deptOpen && (
-                    <div className="absolute top-full right-0 w-64 bg-slate-900 border border-slate-700 rounded-xl shadow-xl py-2 z-50">
+                    <div className="absolute top-full right-0 mt-1 w-64 bg-surface border border-theme rounded-xl shadow-card py-2 z-50">
                       {item.children.map((child) => (
                         <Link
                           key={child.path}
                           to={child.path}
-                          className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-amber-400 transition"
+                          className="block px-4 py-2.5 text-sm text-secondary hover:bg-muted hover:text-amber-600 dark:hover:text-amber-400 transition"
                           onClick={() => setDeptOpen(false)}
                         >
                           {child.title}
@@ -60,8 +62,8 @@ export default function Header() {
                   className={({ isActive }) =>
                     `px-3 py-2 text-sm rounded-lg transition ${
                       isActive
-                        ? 'text-amber-400 bg-slate-800/60'
-                        : 'text-slate-300 hover:text-amber-400 hover:bg-slate-800/50'
+                        ? 'text-amber-600 dark:text-amber-400 bg-muted'
+                        : 'text-secondary hover:text-amber-600 dark:hover:text-amber-400 hover:bg-muted'
                     }`
                   }
                 >
@@ -71,36 +73,50 @@ export default function Header() {
             )}
           </nav>
 
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Actions */}
+          <div className="flex items-center gap-2 md:gap-3">
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-2.5 rounded-lg text-secondary hover:text-amber-600 dark:hover:text-amber-400 hover:bg-muted transition"
+              aria-label={theme === 'dark' ? 'تغییر به تم روشن' : 'تغییر به تم تیره'}
+              title={theme === 'dark' ? 'تم روشن' : 'تم تیره'}
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-5 h-5" />
+              ) : (
+                <Moon className="w-5 h-5" />
+              )}
+            </button>
+
             <Link
               to="/contact"
-              className="px-4 py-2 text-sm font-medium bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg transition shadow-lg shadow-amber-500/20"
+              className="hidden md:inline-flex px-4 py-2 text-sm font-medium bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg transition shadow-lg shadow-amber-500/20"
             >
               درخواست همکاری
             </Link>
-          </div>
 
-          {/* Mobile toggle */}
-          <button
-            className="lg:hidden p-2 text-slate-300 hover:text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="منو"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            {/* Mobile toggle */}
+            <button
+              className="lg:hidden p-2 text-secondary hover:text-primary"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="منو"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-800 bg-slate-950">
+        <div className="lg:hidden border-t border-theme bg-surface">
           <div className="px-4 py-4 space-y-1">
             {navigation.map((item) =>
               item.children ? (
                 <div key={item.path}>
                   <button
-                    className="w-full flex items-center justify-between px-3 py-2.5 text-slate-300 hover:text-amber-400"
+                    className="w-full flex items-center justify-between px-3 py-2.5 text-secondary hover:text-amber-600 dark:hover:text-amber-400"
                     onClick={() => setDeptOpen(!deptOpen)}
                   >
                     {item.title}
@@ -112,7 +128,7 @@ export default function Header() {
                         <Link
                           key={child.path}
                           to={child.path}
-                          className="block px-3 py-2 text-sm text-slate-400 hover:text-amber-400"
+                          className="block px-3 py-2 text-sm text-muted hover:text-amber-600 dark:hover:text-amber-400"
                           onClick={() => setMobileOpen(false)}
                         >
                           {child.title}
@@ -125,7 +141,7 @@ export default function Header() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className="block px-3 py-2.5 text-slate-300 hover:text-amber-400"
+                  className="block px-3 py-2.5 text-secondary hover:text-amber-600 dark:hover:text-amber-400"
                   onClick={() => setMobileOpen(false)}
                 >
                   {item.title}
