@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Factory, Globe, Building2, Newspaper, TrendingUp, Shield } from 'lucide-react';
+import { ArrowLeft, Factory, Globe, Building2, Newspaper, TrendingUp } from 'lucide-react';
 // import { homeHero, departments, siteInfo } from '../data/content';
 // clear that for free err when deploying
-import { homeHero, departments } from '../data/content';
+import {departments } from '../data/content';
 
 const icons: Record<string, ReactNode> = {
   Factory: <Factory className="w-8 h-8" />,
@@ -17,39 +17,20 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-bl from-slate-100 via-slate-50 to-slate-100 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 transition-colors" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/15 dark:from-amber-500/10 via-transparent to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium mb-6">
-              <Shield className="w-3.5 h-3.5" />
-              هلدینگ صنعتی و سرمایه‌گذاری
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary leading-tight mb-6">
-              {homeHero.title}
-            </h1>
-            <p className="text-lg md:text-xl text-secondary mb-10 leading-relaxed">
-              {homeHero.subtitle}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold rounded-xl transition shadow-lg shadow-amber-500/25"
-              >
-                {homeHero.ctaPrimary}
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-strong hover:border-amber-500/50 text-secondary hover:text-amber-600 dark:hover:text-amber-400 font-medium rounded-xl transition bg-surface/50"
-              >
-                {homeHero.ctaSecondary}
-              </Link>
-            </div>
+        <section className="relative overflow-hidden">
+          {/* عکس پس‌زمینه */}
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
+          />
+          {/* لایه تیره */}
+          {/* <div className="absolute inset-0 bg-slate-950/60 dark:bg-slate-950/70" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/15 via-transparent to-transparent" /> */}
+
+          {/* محتوا با ارتفاع بیشتر */}
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36 min-h-screen flex items-center">
           </div>
-        </div>
-      </section>
+        </section>
 
       {/* Departments grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
