@@ -15,7 +15,6 @@ import {
   Instagram,
   Quote,
   Compass,
-  TrendingUp,
   Landmark,
   Megaphone,
   Check,
