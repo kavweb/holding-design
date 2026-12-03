@@ -16,21 +16,142 @@ const icons: Record<string, ReactNode> = {
 export default function Home() {
   return (
     <div>
-      {/* Hero */}
-        <section className="relative overflow-hidden">
-          {/* عکس پس‌زمینه */}
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
-          />
-          {/* لایه تیره */}
-          {/* <div className="absolute inset-0 bg-slate-950/60 dark:bg-slate-950/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/15 via-transparent to-transparent" /> */}
 
-          {/* محتوا با ارتفاع بیشتر */}
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36 min-h-screen flex items-center">
-          </div>
-        </section>
+      {/* Hero */}
+      <section
+        aria-labelledby="hero-title"
+        className="relative w-full h-[calc(100svh-64px)] md:h-[calc(100svh-75px)] min-h-[500px] overflow-hidden bg-slate-950"
+      >
+        {/* Responsive Background */}
+        <picture className="absolute inset-0 block">
+          <source
+            media="(max-width: 639px)"
+            srcSet="/images/hero-mobile.webp"
+            width="900"
+            height="1600"
+          />
+          <source
+            media="(max-width: 1023px)"
+            srcSet="/images/hero-tablet.webp"
+            width="1200"
+            height="900"
+          />
+          <img
+            src="/images/hero-bg.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            width="1920"
+            height="1080"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </picture>
+
+        {/* Hero Content */}
+        <div className="
+          absolute z-10
+          right-[7%] top-1/2 -translate-y-1/2
+          w-[43%]
+          flex flex-col items-center text-center
+
+          bg-slate-950/55 backdrop-blur-sm
+          rounded-3xl p-6 md:p-5
+          shadow-2xl shadow-slate-950/40
+
+          max-md:top-auto
+          max-md:bottom-[10%]
+          max-md:right-1/2
+          max-md:translate-x-1/2
+          max-md:translate-y-0
+          max-md:w-[85%]
+
+          max-sm:bottom-[6%]
+          max-sm:w-[88%]
+          max-sm:p-5
+        ">
+
+          {/* Logo — بزرگ‌تر */}
+          <img
+            src="/logo.webp"
+            alt="لوگوی گروه صنعتی و ساختمانی حسن قاسمی"
+            width="200"
+            height="200"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="
+              w-40 h-40
+              md:w-32 md:h-32
+              max-md:w-28 max-md:h-28
+              max-sm:w-[130px] max-sm:h-[130px]
+              object-contain
+              mb-5 max-sm:mb-4
+              drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]
+            "
+          />
+
+          {/* Group Title — بزرگ‌تر */}
+          <p className="
+            text-xl md:text-lg max-md:text-base max-sm:text-[16px]
+            font-bold text-white leading-relaxed mb-2
+            drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]
+          ">
+            گروه صنعتی و ساختمانی و سرمایه‌گذاری
+          </p>
+
+          {/* Main Heading — بزرگ‌تر */}
+          <h1
+            id="hero-title"
+            className="
+              text-6xl lg:text-7xl md:text-5xl
+              max-md:text-4xl max-sm:text-[44px]
+              font-black text-white
+              leading-tight whitespace-nowrap
+              drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]
+            "
+          >
+            حسن قاسمی
+          </h1>
+
+          {/* Decorative Line */}
+          <div
+            aria-hidden="true"
+            className="
+              w-full max-w-[360px] h-[3px]
+              bg-gradient-to-l from-transparent via-amber-500 to-transparent
+              mt-6 mb-6 max-sm:mt-4 max-sm:mb-4
+              shadow-[0_0_12px_rgba(245,158,11,0.6)]
+            "
+          />
+
+          {/* Description — بزرگ‌تر */}
+          <p className="
+            text-lg md:text-base max-md:text-sm max-sm:text-[15px]
+            text-slate-100 font-medium leading-8 max-sm:leading-7
+            drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]
+          ">
+            توسعه، مدیریت و سرمایه‌گذاری در صنعت و ساختمان
+          </p>
+
+          {/* Contact Link — بزرگ‌تر */}
+          <Link
+            to="/contact"
+            className="
+              mt-7 px-8 py-3.5
+              max-md:px-6 max-md:py-3
+              max-sm:mt-5 max-sm:px-6 max-sm:py-3
+              rounded-xl bg-amber-500 hover:bg-amber-400
+              text-slate-950 font-bold text-base max-sm:text-[15px]
+              shadow-lg shadow-amber-500/30 transition-colors
+            "
+          >
+            درخواست همکاری
+          </Link>
+
+        </div>
+      </section>
 
       {/* Departments grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
