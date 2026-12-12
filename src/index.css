@@ -102,7 +102,7 @@ body {
 .shadow-card { box-shadow: var(--shadow-card); }
 .shadow-header { box-shadow: var(--shadow-header); }
 
-/* ========== Motion: floating cards ========== */
+/* ========== Motion: floating cards (legacy) ========== */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
@@ -122,10 +122,130 @@ body {
   animation-delay: 1.2s;
 }
 
+/* ========== 3D Domain Carousel ========== */
+.scene-3d {
+  width: 100%;
+  max-width: 360px;
+  height: 300px;
+  margin: 0 auto;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.carousel-3d {
+  width: 140px;
+  height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin3d 28s linear infinite;
+}
+
+.scene-3d:hover .carousel-3d {
+  animation-play-state: paused;
+}
+
+.card-3d {
+  position: absolute;
+  inset: 0;
+  width: 140px;
+  height: 160px;
+  transform:
+    rotateY(calc(var(--i) * var(--angle)))
+    translateZ(180px);
+  transform-style: preserve-3d;
+}
+
+.card-3d-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  backface-visibility: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-3d:hover .card-3d-inner {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.2);
+  transform: scale(1.04);
+}
+
+.carousel-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 24px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dark .carousel-shadow {
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45) 0%, transparent 70%);
+}
+
+@keyframes spin3d {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-360deg); }
+}
+
+@media (min-width: 768px) {
+  .scene-3d {
+    max-width: 420px;
+    height: 340px;
+  }
+  .carousel-3d {
+    width: 150px;
+    height: 170px;
+  }
+  .card-3d {
+    width: 150px;
+    height: 170px;
+    transform:
+      rotateY(calc(var(--i) * var(--angle)))
+      translateZ(200px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-float-delayed,
   .animate-float-delayed-2 {
     animation: none;
+  }
+  .carousel-3d {
+    animation: none;
+  }
+  /* در حالت reduced-motion کارت‌ها را به‌صورت شبکه ساده نشان بده */
+  .scene-3d {
+    height: auto;
+    perspective: none;
+  }
+  .carousel-3d {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+  .card-3d {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    transform: none !important;
   }
 }
