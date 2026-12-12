@@ -218,7 +218,7 @@ export default function Contact() {
               <div>
                 <div className="text-sm font-medium text-primary">ایمیل</div>
                 <div className="text-sm text-muted" dir='ltr'>
-                  10024.ir@gmail.com
+                info@giig-invest.ir
                 </div>
               </div>
             </div>

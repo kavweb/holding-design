@@ -7,7 +7,7 @@ import {
   Eye,
   Award,
   Briefcase,
-  GraduationCap,
+  // GraduationCap,
   Phone,
   Mail,
   MapPin,
@@ -134,10 +134,10 @@ interface GroupExperience {
   desc: string;
   axes: TitledList[];
 }
-interface Education {
-  t: string;
-  u: string;
-}
+// interface Education {
+//   t: string;
+//   u: string;
+// }
 interface Achievement {
   n: string;
   l: string;
@@ -206,7 +206,7 @@ const competencies: string[] = [
   'مدیریت فروش، بازاریابی و توسعه شبکه‌های تجاری',
   'مدیریت پروژه‌های ساختمانی و عمرانی',
   'مشارکت در ساخت و مدل‌های سرمایه‌گذاری ملکی',
-  'مدیریت املاک و توسعه دپارتمان‌های تخصصی فروش',
+  'مدیریت املاک و توسعه دپارتمان‌های تخصصی',
   'مدیریت تولید و پروژه‌های دکوراسیون داخلی',
   'مدیریت بازرگانی و زنجیره تأمین محصولات صنعتی',
   'توسعه بازار آهن‌آلات و محصولات فولادی',
@@ -374,12 +374,12 @@ const groupExperience: GroupExperience = {
   ],
 };
 
-const education: Education[] = [
-  { t: 'دکترای مدیریت کسب و کار (DBA / MBA) گرایش استراتژی', u: 'دانشگاه فردوسی مشهد' },
-  { t: 'کارشناسی ارشد مهندسی هوافضا، گرایش سازه‌های هوایی', u: 'دانشگاه صنعتی مالک‌اشتر شاهین‌شهر اصفهان' },
-  { t: 'کارشناسی مهندسی هوافضا', u: 'دانشگاه صنعتی مالک‌اشتر شاهین‌شهر اصفهان' },
-  { t: 'دیپلم ریاضی', u: 'مدرسه آیت‌الله امام سید علی خامنه‌ای (شهید)' },
-];
+// const education: Education[] = [
+//   { t: 'دکترای مدیریت کسب و کار (DBA / MBA) گرایش استراتژی', u: 'دانشگاه فردوسی مشهد' },
+//   { t: 'کارشناسی ارشد مهندسی هوافضا، گرایش سازه‌های هوایی', u: 'دانشگاه صنعتی مالک‌اشتر شاهین‌شهر اصفهان' },
+//   { t: 'کارشناسی مهندسی هوافضا', u: 'دانشگاه صنعتی مالک‌اشتر شاهین‌شهر اصفهان' },
+//   { t: 'دیپلم ریاضی', u: 'مدرسه آیت‌الله امام سید علی خامنه‌ای (شهید)' },
+// ];
 
 const capabilities: TitledList[] = [
   {
@@ -437,6 +437,17 @@ const visionParas: string[] = [
   'تمرکز بر ایجاد پیوند مؤثر میان سرمایه، بازار، منابع انسانی، فناوری و عملیات اجرایی؛ به‌گونه‌ای که فرصت‌های اقتصادی به پروژه‌های واقعی، ساختارهای سازمانی پایدار و کسب‌وکارهای توسعه‌پذیر تبدیل شوند.',
 ];
 const approach = 'از ایده تا ساختار، از ساختار تا اجرا و از اجرا تا توسعه اقتصادی.';
+
+const collabFocusItems = [
+  "صنایع فولاد، فلزات و زنجیره تأمین صنعتی",
+  "ساختمان، عمران و توسعه پروژه‌ها",
+  "املاک، مستغلات و دارایی‌های صنعتی",
+  "سرمایه‌گذاری و توسعه اقتصادی",
+  "بازرگانی، صادرات و واردات",
+  "توسعه کسب‌وکار و همکاری‌های سازمانی",
+  "تحول دیجیتال، فناوری و نوآوری",
+  "توسعه بازارهای منطقه‌ای و بین‌المللی",
+];
 
 const roles: string[] = [
   'مدیرعامل و مدیر ارشد اجرایی (CEO)',
@@ -524,11 +535,11 @@ const gallery: GalleryGroup[] = [
   // },
 ];
 
-const aerospacePhotos: ImgTuple[] = [
-  ['aero-1.webp', 'حسن قاسمی در کنار همکاران، تصویر مرتبط با فعالیت در حوزه هوافضا'],
-  ['aero-2.webp', 'حسن قاسمی در نمایشگاه هوافضا'],
-  ['aero-3.webp', 'حسن قاسمی با مدل هلیکوپتر در نمایشگاه'],
-];
+// const aerospacePhotos: ImgTuple[] = [
+//   ['aero-1.webp', 'حسن قاسمی در کنار همکاران، تصویر مرتبط با فعالیت در حوزه هوافضا'],
+//   ['aero-2.webp', 'حسن قاسمی در نمایشگاه هوافضا'],
+//   ['aero-3.webp', 'حسن قاسمی با مدل هلیکوپتر در نمایشگاه'],
+// ];
 
 const gratitude: Gratitude = {
   intro: [
@@ -787,7 +798,7 @@ export default function About() {
       </section>
 
       {/* ---------- Education ---------- */}
-      <section aria-labelledby="education" className="mb-16">
+      {/* <section aria-labelledby="education" className="mb-16">
         <SectionTitle id="education" icon={GraduationCap} fa="۴. سوابق تحصیلی" en="Education" />
         <ul className="grid md:grid-cols-2 gap-4">
           {education.map((e) => (
@@ -804,11 +815,11 @@ export default function About() {
             </figure>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* ---------- Capabilities ---------- */}
       <section aria-labelledby="capabilities" className="mb-16">
-        <SectionTitle id="capabilities" icon={Users} fa="۵. توانمندی‌های راهبردی و مدیریتی" en="Strategic & Leadership Capabilities" />
+        <SectionTitle id="capabilities" icon={Users} fa="۴. توانمندی‌های راهبردی و مدیریتی" en="Strategic & Leadership Capabilities" />
         <div className="grid md:grid-cols-2 gap-6">
           {capabilities.map((c) => (
             <div key={c.t} className={card}>
@@ -821,7 +832,7 @@ export default function About() {
 
       {/* ---------- Achievements ---------- */}
       <section aria-labelledby="achievements" className="mb-16">
-        <SectionTitle id="achievements" icon={Award} fa="۶. دستاوردهای شاخص" en="Selected Achievements" />
+        <SectionTitle id="achievements" icon={Award} fa="۵. دستاوردهای شاخص" en="Selected Achievements" />
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {achievements.map((a) => (
             <div key={a.l} className={card}>
@@ -834,7 +845,7 @@ export default function About() {
 
       {/* ---------- Vision ---------- */}
       <section aria-labelledby="vision" className="mb-16">
-        <SectionTitle id="vision" icon={Eye} fa="۷. چشم‌انداز حرفه‌ای" en="Professional Vision" />
+        <SectionTitle id="vision" icon={Eye} fa="۶. چشم‌انداز حرفه‌ای" en="Professional Vision" />
         <div className={`${card} md:p-8`}>
           <div className="space-y-4 text-muted leading-relaxed">
             {visionParas.map((p) => (
@@ -848,16 +859,58 @@ export default function About() {
 
       {/* ---------- Engagement ---------- */}
       <section aria-labelledby="engagement" className="mb-16">
-        <SectionTitle id="engagement" icon={Briefcase} fa="۸. جایگاه حرفه‌ای و حوزه‌های همکاری" en="Professional Engagement" />
+
+        <SectionTitle
+          id="engagement"
+          icon={Briefcase}
+          fa="۷. جایگاه حرفه‌ای و حوزه‌های همکاری"
+          en="Professional Engagement"
+        />
+
         <div className="grid md:grid-cols-2 gap-6">
+
+          {/* Professional Roles */}
           <div className={card}>
-            <h3 className="text-lg font-semibold text-primary mb-4">آمادگی برای همکاری در جایگاه‌های زیر:</h3>
+            <h3 className="text-lg font-semibold text-primary mb-4">
+              آمادگی برای همکاری در جایگاه‌های زیر:
+            </h3>
+
             <Bullets items={roles} />
           </div>
+
+          {/* Collaboration Focus */}
           <div className={card}>
-            <h3 className="text-lg font-semibold text-primary mb-4">حوزه‌های مورد تمرکز برای همکاری</h3>
-            <p className="text-muted leading-relaxed">{collabFocus}</p>
+
+            <h3 className="text-lg font-semibold text-primary mb-3">
+              حوزه‌های مورد تمرکز برای همکاری
+            </h3>
+
+            <p className="text-muted text-sm leading-7 mb-4">
+              گروه سرمایه‌گذاری، صنعتی و تجاری GIIG با رویکردی توسعه‌محور،
+              در زمینه‌های اقتصادی، صنعتی، عمرانی و بازرگانی فعالیت داشته
+              و بر شناسایی فرصت‌های ارزش‌آفرین و توسعه همکاری‌های پایدار تمرکز دارد.
+            </p>
+
+            <ul className="space-y-3">
+              {collabFocusItems.map((item, index) => (
+                <li
+                  key={index}
+                  className="flex items-start gap-2 text-muted text-sm leading-7"
+                >
+                  <Check
+                    size={17}
+                    strokeWidth={2.5}
+                    className="text-orange-500 shrink-0 mt-1"
+                    aria-hidden="true"
+                  />
+
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
           </div>
+
         </div>
       </section>
 
@@ -892,7 +945,7 @@ export default function About() {
             <div>
               <dt className="text-sm text-secondary mb-1 flex items-center gap-1.5"><Mail className="w-4 h-4" aria-hidden="true" />پست الکترونیک</dt>
               <dd dir="ltr" className="text-right">
-                <a href="mailto:info@giig-invest.ir" className="hover:text-amber-600" itemProp="email">10024.ir@gmail.com</a>
+                <a href="mailto:info@giig-invest.ir" className="hover:text-amber-600" itemProp="email">info@giig-invest.ir</a>
               </dd>
             </div>
             <div>
