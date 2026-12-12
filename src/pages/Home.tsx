@@ -10,6 +10,7 @@ import {
   Shield,
   Target,
   Layers,
+  Briefcase,
 } from 'lucide-react';
 import { departments } from '../data/content';
 
@@ -21,35 +22,84 @@ const icons: Record<string, ReactNode> = {
   MapPin: <TrendingUp className="w-8 h-8" />,
 };
 
-// داده‌های همکاران – آماده برای صفحه جداگانه /partners
+// حوزه‌های اصلی برای صحنه سه‌بعدی
+const domains3d = [
+  {
+    id: 'steel',
+    title: 'فولاد و صنعت',
+    subtitle: 'تأمین و زنجیره ارزش',
+    icon: Factory,
+    path: '/steel',
+  },
+  {
+    id: 'export',
+    title: 'صادرات',
+    subtitle: 'بازارهای بین‌المللی',
+    icon: Globe,
+    path: '/export',
+  },
+  {
+    id: 'realestate',
+    title: 'املاک و ساختمان',
+    subtitle: 'مشارکت و توسعه',
+    icon: Building2,
+    path: '/realestate',
+  },
+  {
+    id: 'news',
+    title: 'رسانه تخصصی',
+    subtitle: 'اخبار و تحلیل بازار',
+    icon: Newspaper,
+    path: '/news',
+  },
+  {
+    id: 'investment',
+    title: 'سرمایه‌گذاری',
+    subtitle: 'فرصت‌های اقتصادی',
+    icon: Target,
+    path: '/investment',
+  },
+  {
+    id: 'projects',
+    title: 'پروژه‌ها',
+    subtitle: 'اجرا و راهبری',
+    icon: Briefcase,
+    path: '/projects',
+  },
+];
+
+// داده‌های همکاران
 const partners = [
   {
     id: 1,
-    name: "همکار ۱",
-    logo: "/partners/partner-1.webp",
-    description: "تأمین‌کننده و شریک تجاری",
+    name: 'همکار ۱',
+    logo: '/partners/partner-1.webp',
+    description: 'تأمین‌کننده و شریک تجاری',
   },
   {
     id: 2,
-    name: "همکار ۲",
-    logo: "/partners/partner-2.webp",
-    description: "شریک صادراتی",
+    name: 'همکار ۲',
+    logo: '/partners/partner-2.webp',
+    description: 'شریک صادراتی',
   },
   {
     id: 3,
-    name: "همکار ۳",
-    logo: "/partners/partner-3.webp",
-    description: "همکار ساختمانی",
+    name: 'همکار ۳',
+    logo: '/partners/partner-3.webp',
+    description: 'همکار ساختمانی',
   },
   {
     id: 4,
-    name: "همکار ۴",
-    logo: "/partners/partner-4.webp",
-    description: "شریک صنعتی",
+    name: 'همکار ۴',
+    logo: '/partners/partner-4.webp',
+    description: 'شریک صنعتی',
   },
 ];
 
 export default function Home() {
+  const n = domains3d.length;
+  const angleStep = 360 / n;
+
   return (
     <div>
       {/* ========== 1. Hero ========== */}
@@ -83,7 +133,8 @@ export default function Home() {
           />
         </picture>
 
-        <div className="
+        <div
+          className="
           absolute z-10
           right-[7%] top-1/2 -translate-y-1/2
           w-[43%]
@@ -100,7 +151,8 @@ export default function Home() {
           max-sm:bottom-[6%]
           max-sm:w-[88%]
           max-sm:p-5
-        ">
+        "
+        >
           <img
             src="/logo.webp"
             alt="لوگوی گروه صنعتی و ساختمانی حسن قاسمی"
@@ -118,11 +170,13 @@ export default function Home() {
             "
           />
 
-          <p className="
+          <p
+            className="
             text-xl md:text-lg max-md:text-base max-sm:text-[16px]
             font-bold text-white leading-relaxed mb-2
             drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]
-          ">
+          "
+          >
             گروه صنعتی و ساختمانی و سرمایه‌گذاری
           </p>
 
@@ -148,11 +202,13 @@ export default function Home() {
             "
           />
 
-          <p className="
+          <p
+            className="
             text-lg md:text-base max-md:text-sm max-sm:text-[15px]
             text-slate-100 font-medium leading-8 max-sm:leading-7
             drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]
-          ">
+          "
+          >
             توسعه، مدیریت و سرمایه‌گذاری در صنعت و ساختمان
           </p>
 
@@ -172,12 +228,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========== 2. معرفی کوتاه + موشن (SEO) ========== */}
+      {/* ========== 2. معرفی + صحنه سه‌بعدی حوزه‌ها ========== */}
       <section
         aria-labelledby="intro-title"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20"
       >
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* متن سئو */}
           <div className="space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium">
@@ -221,59 +277,47 @@ export default function Home() {
             </div>
           </div>
 
-          {/* کارت‌های موشن‌دار کنار متن */}
-          <div className="order-1 lg:order-2 relative">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <div className="p-5 rounded-2xl bg-card border border-theme shadow-card animate-float">
-                  <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
-                    <Factory className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-semibold text-primary text-sm mb-1">فولاد و صنعت</h3>
-                  <p className="text-xs text-muted leading-relaxed">
-                    تأمین، فروش و توسعه زنجیره ارزش محصولات فولادی
-                  </p>
-                </div>
-                <div className="p-5 rounded-2xl bg-card border border-theme shadow-card animate-float-delayed">
-                  <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
-                    <Globe className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-semibold text-primary text-sm mb-1">صادرات</h3>
-                  <p className="text-xs text-muted leading-relaxed">
-                    توسعه بازارهای هدف و همکاری‌های بین‌المللی
-                  </p>
-                </div>
+          {/* صحنه سه‌بعدی چرخان حوزه‌ها */}
+          <div className="order-1 lg:order-2 relative flex items-center justify-center min-h-[320px] md:min-h-[380px]">
+            <div className="scene-3d" aria-hidden="false">
+              <div className="carousel-3d">
+                {domains3d.map((domain, i) => {
+                  const Icon = domain.icon;
+                  return (
+                    <Link
+                      key={domain.id}
+                      to={domain.path}
+                      className="card-3d group"
+                      style={
+                        {
+                          '--i': i,
+                          '--n': n,
+                          '--angle': `${angleStep}deg`,
+                        } as React.CSSProperties
+                      }
+                    >
+                      <div className="card-3d-inner">
+                        <div className="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 group-hover:bg-amber-500/25 transition">
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <h3 className="font-bold text-primary text-sm text-center leading-tight">
+                          {domain.title}
+                        </h3>
+                        <p className="text-[11px] text-muted text-center mt-1">
+                          {domain.subtitle}
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
-              <div className="space-y-4 pt-8">
-                <div className="p-5 rounded-2xl bg-card border border-theme shadow-card animate-float-delayed-2">
-                  <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-semibold text-primary text-sm mb-1">املاک و ساختمان</h3>
-                  <p className="text-xs text-muted leading-relaxed">
-                    مشارکت در ساخت، مدیریت املاک و پروژه‌های عمرانی
-                  </p>
-                </div>
-                <div className="p-5 rounded-2xl bg-card border border-theme shadow-card animate-float">
-                  <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
-                    <Target className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-semibold text-primary text-sm mb-1">سرمایه‌گذاری</h3>
-                  <p className="text-xs text-muted leading-relaxed">
-                    شناسایی فرصت‌ها و طراحی مدل‌های مشارکت اقتصادی
-                  </p>
-                </div>
-              </div>
+              {/* پایه / سایه */}
+              <div className="carousel-shadow" aria-hidden="true" />
             </div>
 
-            {/* افکت تزئینی */}
             <div
               aria-hidden="true"
-              className="absolute -z-10 -top-6 -left-6 w-32 h-32 rounded-full bg-amber-500/10 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -z-10 -bottom-8 -right-4 w-40 h-40 rounded-full bg-amber-500/5 blur-3xl"
+              className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl"
             />
           </div>
         </div>
@@ -340,87 +384,79 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========== 5. همکاران (زیر باکس CTA) ========== */}
+      {/* ========== 5. همکاران (زیر CTA) – کارت‌های بزرگ‌تر ========== */}
       <section
         aria-labelledby="partners-title"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20"
       >
-        <div className="
-          bg-card border border-theme rounded-2xl shadow-card
-          px-5 py-8 md:px-10 md:py-10
-          transition-colors duration-300
-        ">
-          <div className="text-center mb-8">
+        <div className="bg-card border border-theme rounded-2xl shadow-card px-5 py-8 md:px-10 md:py-10">
+          <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 mb-3 text-amber-600 dark:text-amber-400">
               <Layers className="w-5 h-5" />
             </div>
-            <h2
-              id="partners-title"
-              className="text-xl md:text-2xl font-bold text-primary mb-2"
-            >
+            <h2 id="partners-title" className="text-xl md:text-2xl font-bold text-primary mb-2">
               همکاران ما
             </h2>
             <p className="text-sm md:text-base text-muted max-w-xl mx-auto leading-relaxed">
-              شبکه‌ای از شرکای تجاری، تأمین‌کنندگان و همکاران تخصصی در حوزه‌های فولاد، ساختمان و سرمایه‌گذاری
+              شبکه‌ای از شرکای تجاری، تأمین‌کنندگان و همکاران تخصصی در حوزه‌های فولاد، ساختمان و
+              سرمایه‌گذاری
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {partners.map((partner) => (
               <div
                 key={partner.id}
                 className="
                   group flex flex-col items-center
-                  p-4 md:p-5 rounded-xl
+                  p-6 md:p-7 rounded-2xl
                   bg-body border border-theme
-                  hover:border-amber-500/40 hover:shadow-md
+                  hover:border-amber-500/40 hover:shadow-lg
                   transition-all duration-300
                 "
               >
-                <div className="
-                  w-16 h-16 md:w-20 md:h-20
-                  rounded-xl overflow-hidden
+                <div
+                  className="
+                  w-24 h-24 md:w-28 md:h-28
+                  rounded-2xl overflow-hidden
                   bg-white dark:bg-slate-800
                   flex items-center justify-center
-                  mb-3
+                  mb-4
                   border border-theme
-                ">
+                  shadow-sm
+                "
+                >
                   <img
                     src={partner.logo}
                     alt={`لوگوی ${partner.name}`}
-                    width="80"
-                    height="80"
+                    width="112"
+                    height="112"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform"
+                    className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.style.display = 'none';
                       target.parentElement!.innerHTML = `
-                        <span class="text-xs text-muted font-medium text-center px-1">${partner.name}</span>
+                        <span class="text-sm text-muted font-medium text-center px-2">${partner.name}</span>
                       `;
                     }}
                   />
                 </div>
-                <span className="text-xs md:text-sm font-medium text-primary text-center line-clamp-1">
+                <span className="text-sm md:text-base font-semibold text-primary text-center">
                   {partner.name}
                 </span>
-                <span className="text-[11px] text-muted text-center mt-0.5 line-clamp-1">
+                <span className="text-xs md:text-sm text-muted text-center mt-1.5">
                   {partner.description}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-10 text-center">
             <Link
               to="/partners"
-              className="
-                inline-flex items-center gap-1.5
-                text-sm font-medium
-                text-amber-600 dark:text-amber-400
-                hover:text-amber-500 transition
-              "
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-600 dark:text-amber-400 hover:text-amber-500 transition"
             >
               مشاهده همه همکاران
               <ArrowLeft className="w-4 h-4" />
