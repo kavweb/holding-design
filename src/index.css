@@ -101,3 +101,31 @@ body {
 
 .shadow-card { box-shadow: var(--shadow-card); }
 .shadow-header { box-shadow: var(--shadow-header); }
+
+/* ========== Motion: floating cards ========== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 4.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.animate-float-delayed-2 {
+  animation: float 5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delayed,
+  .animate-float-delayed-2 {
+    animation: none;
+  }
+}
