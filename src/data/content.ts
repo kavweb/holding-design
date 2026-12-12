@@ -14,7 +14,7 @@ export const navigation = [
     title: "دپارتمان‌ها",
     path: "/departments",
     children: [
-      { title: "صنعت، فروش و ملزومات فلزی", path: "/steel" },
+      { title: "صنعت، فروش و ملزومات فلزی", path: "https://kaveh-store.vercel.app/s/giig-invest" },
       { title: "ساختمان و عمران", path: "/construction" },
       { title: "انجمن املاک و مستغلات", path: "/realestate" },
       { title: "سرمایه‌گذاری", path: "/investment" },
@@ -46,7 +46,7 @@ export const departments = [
   {
     id: "steel",
     title: "صنعت، فروش و ملزومات فلزی",
-    path: "/steel",
+    path: "https://kaveh-store.vercel.app/s/giig-invest",
     icon: "Factory",
     description: "خرید و فروش مقاطع فولادی، تولید پایه بتنی، خرید اعتباری LC، آموزش و توسعه مهارت و شبکه نمایندگی‌ها.",
     features: ["سبد فروش و قیمت روز", "خرید اعتباری (LC)", "دوشنبه فولادی", "آموزش و آکادمی", "لجستیک و حمل", "نمایندگی‌ها"],

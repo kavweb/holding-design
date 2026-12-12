@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { contact, underConstruction } from '../data/content';
-import { Mail, Phone, MapPin, Send, Construction } from 'lucide-react';
+import { contact } from '../data/content';
+import { Mail, Phone, MapPin, Send } from 'lucide-react';
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
