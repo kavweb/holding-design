@@ -43,7 +43,7 @@ const jsonLd: Record<string, unknown> = {
   description: PAGE_DESC,
   url: `${SITE_URL}/about`,
   image: `${SITE_URL}/images/about/hassan-ghasemi.webp`,
-  email: 'mailto:10024.ir@gmail.com',
+  email: 'mailto:info@giig-invest.ir',
   address: { '@type': 'PostalAddress', addressLocality: 'مشهد', addressCountry: 'IR' },
   worksFor: {
     '@type': 'Organization',
@@ -892,7 +892,7 @@ export default function About() {
             <div>
               <dt className="text-sm text-secondary mb-1 flex items-center gap-1.5"><Mail className="w-4 h-4" aria-hidden="true" />پست الکترونیک</dt>
               <dd dir="ltr" className="text-right">
-                <a href="mailto:10024.ir@gmail.com" className="hover:text-amber-600" itemProp="email">10024.ir@gmail.com</a>
+                <a href="mailto:info@giig-invest.ir" className="hover:text-amber-600" itemProp="email">10024.ir@gmail.com</a>
               </dd>
             </div>
             <div>

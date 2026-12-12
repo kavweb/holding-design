@@ -3,7 +3,7 @@ export const siteInfo = {
   nameEn: "Hasan Ghasemi Industrial & Investment Group",
   shortName: "هلدینگ حسن قاسمی",
   domain: "www.hasanghasemigroup.com",
-  tagline: "فولاد · صادرات · املاک · پایگاه خبری",
+  tagline: "فولاد · صادرات · املاک · اخبار و رویدادها",
   description: "گروه صنعتی و سرمایه‌گذاری پیشرو در حوزه فولاد، صادرات بین‌المللی، املاک و مستغلات و رسانه‌های تخصصی",
 };
 
@@ -19,7 +19,7 @@ export const navigation = [
       { title: "انجمن املاک و مستغلات", path: "/realestate" },
       { title: "سرمایه‌گذاری", path: "/investment" },
       { title: "صادرات و تجارت بین‌الملل", path: "/export" },
-      { title: "خبرگزاری و پایگاه خبری", path: "/news" },
+      { title: "اخبار و رویدادها", path: "/news" },
       // { title: "دفاتر منطقه‌ای (فابریک ۱۴۰۴)", path: "/offices" },
     ],
   },
@@ -85,7 +85,7 @@ export const departments = [
   },
   {
     id: "news",
-    title: "خبرگزاری و رسانه تخصصی",
+    title: "اخبار و رویدادهای تخصصی",
     path: "/news",
     icon: "Newspaper",
     description: "رسانه تحلیلی صنعت فولاد، مسکن و اقتصاد با پوشش اخبار، تحلیل بازار، نوآوری و قوانین.",

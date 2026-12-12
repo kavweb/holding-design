@@ -20,7 +20,7 @@ export default function Contact() {
 
     try {
       const response = await fetch(
-        'https://formsubmit.co/ajax/10024.ir@gmail.com',
+        'https://formsubmit.co/ajax/info@giig-invest.ir',
         {
           method: 'POST',
           headers: {
