@@ -10,7 +10,7 @@ import {
   TrendingUp,
   Shield,
   Target,
-  Layers,
+  // Layers,
   Briefcase,
 } from 'lucide-react';
 import { departments } from '../data/content';
@@ -70,32 +70,43 @@ const domains3d = [
 ];
 
 // داده‌های همکاران
-const partners = [
-  {
-    id: 1,
-    name: 'همکار ۱',
-    logo: '/partners/partner-1.webp',
-    description: 'تأمین‌کننده و شریک تجاری',
-  },
-  {
-    id: 2,
-    name: 'همکار ۲',
-    logo: '/partners/partner-2.webp',
-    description: 'شریک صادراتی',
-  },
-  {
-    id: 3,
-    name: 'همکار ۳',
-    logo: '/partners/partner-3.webp',
-    description: 'همکار ساختمانی',
-  },
-  {
-    id: 4,
-    name: 'همکار ۴',
-    logo: '/partners/partner-4.webp',
-    description: 'شریک صنعتی',
-  },
-];
+// const partners = [
+//   {
+//     id: 1,
+//     name: "حسن قاسمی",
+//     position: "مدیرعامل",
+//     description: "فعال در حوزه صنعت و سرمایه‌گذاری",
+//     image: "/images/partners/manager.png",
+//   },
+  //   {
+  //   id: 2,
+  //   name: "نام مدیر",
+  //   position: "مدیرعامل",
+  //   description: "فعال در حوزه صنعت و سرمایه‌گذاری",
+  //   image: "/images/partners/manager.png",
+  // },
+  //   {
+  //   id: 3,
+  //   name: "نام مدیر",
+  //   position: "مدیرعامل",
+  //   description: "فعال در حوزه صنعت و سرمایه‌گذاری",
+  //   image: "/images/partners/manager.png",
+  // },
+  //   {
+  //   id: 4,
+  //   name: "نام مدیر",
+  //   position: "مدیرعامل",
+  //   description: "فعال در حوزه صنعت و سرمایه‌گذاری",
+  //   image: "/images/partners/manager.png",
+  // },
+  //     {
+  //   id: 5,
+  //   name: "نام مدیر",
+  //   position: "مدیرعامل",
+  //   description: "فعال در حوزه صنعت و سرمایه‌گذاری",
+  //   image: "/images/partners/manager.png",
+  // },
+// ];
 
 export default function Home() {
   const n = domains3d.length;
@@ -409,15 +420,15 @@ export default function Home() {
       </section>
 
       {/* ========== 5. همکاران (زیر CTA) – کارت‌های بزرگ‌تر ========== */}
-      <section
+      {/* <section
         aria-labelledby="partners-title"
         dir="rtl"
         className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20"
       >
-        <div className="bg-card border border-theme rounded-3xl shadow-card px-5 py-10 md:px-10 md:py-12">
+        <div className="bg-card border border-theme rounded-3xl shadow-card px-5 py-10 md:px-10 md:py-12"> */}
 
           {/* Section Header */}
-          <div className="text-center mb-12">
+          {/* <div className="text-center mb-12">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4 bg-amber-500/10 text-amber-600 dark:text-amber-400">
               <Layers className="w-6 h-6" aria-hidden="true" />
             </div>
@@ -433,10 +444,10 @@ export default function Home() {
               شبکه‌ای از شرکای تجاری، تأمین‌کنندگان و همکاران تخصصی در حوزه‌های
               فولاد، صنعت، ساختمان، عمران و سرمایه‌گذاری
             </p>
-          </div>
+          </div> */}
 
           {/* Partners Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
+          {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
 
             {partners.map((partner) => (
               <article
@@ -452,37 +463,36 @@ export default function Home() {
                   hover:-translate-y-1
                   transition-all duration-300
                 "
-              >
-            {/* Partner Logo - Golden Rectangle */}
-            <div
+              > */}
+            {/* Partner Portrait - Landscape 4:3 */}
+            {/* <div
               className="
+                relative
                 w-full
-                max-w-[280px]
-                aspect-[1.618/1]
+                aspect-[4/3]
                 rounded-2xl
                 overflow-hidden
-                bg-white dark:bg-slate-800
-                flex items-center justify-center
+                bg-slate-900
                 mb-5
                 border border-theme
-                shadow-sm
-                p-4
+                shadow-md
               "
             >
               <img
-                src={partner.logo}
-                alt={`لوگوی رسمی ${partner.name}`}
-                width="280"
-                height="173"
+                src={partner.image}
+                alt={`تصویر ${partner.name}`}
+                width="1600"
+                height="1200"
                 loading="lazy"
                 decoding="async"
                 className="
                   w-full h-full
-                  object-contain
+                  object-cover
+                  object-center
                   group-hover:scale-105
-                  transition-transform duration-300
+                  transition-transform duration-500
                 "
-                onError={(e) => {
+                  onError={(e) => {
                   const target = e.currentTarget;
                   target.style.display = "none";
 
@@ -495,24 +505,23 @@ export default function Home() {
                 }}
               />
             </div>
-
                 {/* Partner Name */}
-                <h3 className="text-base md:text-lg font-bold text-primary text-center">
+                {/* <h3 className="text-base md:text-lg font-bold text-primary text-center">
                   {partner.name}
-                </h3>
+                </h3> */}
 
                 {/* Partner Description */}
-                <p className="text-sm text-muted text-center mt-2 leading-7">
+                {/* <p className="text-sm text-muted text-center mt-2 leading-7">
                   {partner.description}
                 </p>
 
               </article>
             ))}
 
-          </div>
+          </div> */}
 
           {/* More Partners */}
-          <div className="mt-12 text-center">
+          {/* <div className="mt-12 text-center">
             <Link
               to="/partners"
               className="
@@ -529,10 +538,10 @@ export default function Home() {
               مشاهده همه همکاران تجاری
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </Link>
-          </div>
+          </div> */}
 
-        </div>
-      </section>
+        {/* </div>
+      </section> */}
     </div>
   );
 }
