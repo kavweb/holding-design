@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from "react";
 import { Link } from 'react-router-dom';
 import {
@@ -22,7 +23,7 @@ const icons: Record<string, ReactNode> = {
   MapPin: <TrendingUp className="w-8 h-8" />,
 };
 
-// حوزه‌های اصلی برای صحنه سه‌بعدی
+// حوزه‌های اصلی برای صحنهٔ مداری
 const domains3d = [
   {
     id: 'steel',
@@ -99,6 +100,19 @@ const partners = [
 export default function Home() {
   const n = domains3d.length;
   const angleStep = 360 / n;
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  /* ورود مداری + بهینه‌سازی: فقط وقتی صحنه در دید است اجرا شود */
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('in-view', entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div>
@@ -228,7 +242,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========== 2. معرفی + صحنه سه‌بعدی حوزه‌ها ========== */}
+      {/* ========== 2. معرفی + صحنهٔ مداری حوزه‌ها ========== */}
       <section
         aria-labelledby="intro-title"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20"
@@ -277,42 +291,52 @@ export default function Home() {
             </div>
           </div>
 
-          {/* صحنه سه‌بعدی چرخان حوزه‌ها */}
-          <div className="order-1 lg:order-2 relative flex items-center justify-center min-h-[320px] md:min-h-[380px]">
-            <div className="scene-3d" aria-hidden="false">
-              <div className="carousel-3d">
-                {domains3d.map((domain, i) => {
-                  const Icon = domain.icon;
-                  return (
-                    <Link
-                      key={domain.id}
-                      to={domain.path}
-                      className="card-3d group"
-                      style={
-                        {
-                          '--i': i,
-                          '--n': n,
-                          '--angle': `${angleStep}deg`,
-                        } as React.CSSProperties
-                      }
-                    >
-                      <div className="card-3d-inner">
-                        <div className="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 group-hover:bg-amber-500/25 transition">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <h3 className="font-bold text-primary text-sm text-center leading-tight">
-                          {domain.title}
-                        </h3>
-                        <p className="text-[11px] text-muted text-center mt-1">
-                          {domain.subtitle}
-                        </p>
+          {/* صحنهٔ دوبعدی: لوگوی ثابت در مرکز + دپارتمان‌ها در مدار اطراف آن */}
+          <div className="order-1 lg:order-2 relative flex items-center justify-center">
+            <div ref={sceneRef} className="scene-3d">
+              {/* سایهٔ زمین */}
+              <div className="orbit-shadow" aria-hidden="true" />
+
+              {/* دپارتمان‌ها دور لوگو */}
+              {domains3d.map((domain, i) => {
+                const Icon = domain.icon;
+                return (
+                  <Link
+                    key={domain.id}
+                    to={domain.path}
+                    className="orbit-slot"
+                    style={
+                      {
+                        '--i': i,
+                        '--angle': `${angleStep}deg`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    <div className="orbit-card group">
+                      <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:bg-amber-500/25 transition">
+                        <Icon className="w-5 h-5 md:w-6 md:h-6" />
                       </div>
-                    </Link>
-                  );
-                })}
+                      <h3 className="font-bold text-primary text-[11px] md:text-xs text-center leading-tight">
+                        {domain.title}
+                      </h3>
+                    </div>
+                  </Link>
+                );
+              })}
+
+              {/* لوگوی ثابت در مرکز دایره */}
+              <div className="orbit-core">
+                <span className="orbit-glow" aria-hidden="true" />
+                <img
+                  src="/logo.webp"
+                  alt="لوگوی گروه صنعتی و سرمایه‌گذاری حسن قاسمی"
+                  width="220"
+                  height="220"
+                  loading="lazy"
+                  decoding="async"
+                  className="orbit-logo w-[120px] h-[120px] md:w-[176px] md:h-[176px] lg:w-[208px] lg:h-[208px]"
+                />
               </div>
-              {/* پایه / سایه */}
-              <div className="carousel-shadow" aria-hidden="true" />
             </div>
 
             <div

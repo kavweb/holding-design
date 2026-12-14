@@ -2,7 +2,7 @@ export const siteInfo = {
   name: "گروه صنعتی و سرمایه‌گذاری حسن قاسمی",
   nameEn: "Hasan Ghasemi Industrial & Investment Group",
   shortName: "هلدینگ حسن قاسمی",
-  domain: "www.hasanghasemigroup.com",
+  domain: "www.giig-invest.ir",
   tagline: "فولاد · صادرات · املاک · اخبار و رویدادها",
   description: "گروه صنعتی و سرمایه‌گذاری پیشرو در حوزه فولاد، صادرات بین‌المللی، املاک و مستغلات و رسانه‌های تخصصی",
 };

@@ -1,6 +1,7 @@
 // src/pages/About.tsx
 // صفحه «درباره ما / حسن قاسمی» — هماهنگ با دیزاین سایت (تم روز/شب با متغیرهای index.css)
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { SITE_URL, pagesSeo } from '../data/seo';
 import type { LucideIcon } from 'lucide-react';
 import {
   Target,
@@ -27,11 +28,7 @@ import {
 /* ------------------------------------------------------------------ */
 /*  SEO                                                                */
 /* ------------------------------------------------------------------ */
-const SITE_URL = 'https://www.giig-invest.ir'; // در صورت نیاز تغییر دهید
-const PAGE_TITLE =
-  ' حسن قاسمی | مدیر و بنیان‌گذار گروه صنعتی، ساختمانی و سرمایه‌گذاری حسن قاسمی';
-const PAGE_DESC =
-  ' حسن قاسمی، کارآفرین و مدیر ارشد توسعه کسب‌وکار و سرمایه‌گذاری با بیش از ۲۰ سال تجربه در صنعت و فولاد، ساختمان و عمران، املاک و مستغلات، سرمایه‌گذاری و بازرگانی در مشهد. رزومه، سوابق مدیریتی، تحصیلات و راه‌های ارتباطی.';
+const PAGE_DESC = pagesSeo['/about'].description;
 
 const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -69,33 +66,6 @@ const jsonLd: Record<string, unknown> = {
     'https://www.10024.ir',
   ],
 };
-
-function useSeo() {
-  useEffect(() => {
-    document.title = PAGE_TITLE;
-    const setMeta = (attr: 'name' | 'property', key: string, content: string): void => {
-      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-    setMeta('name', 'description', PAGE_DESC);
-    setMeta('property', 'og:title', PAGE_TITLE);
-    setMeta('property', 'og:description', PAGE_DESC);
-    setMeta('property', 'og:type', 'profile');
-    setMeta('property', 'og:image', `${SITE_URL}/images/about/hassan-ghasemi.webp`);
-    let link = document.head.querySelector('link[rel="canonical"]');
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', `${SITE_URL}/about`);
-  }, []);
-}
 
 /* ------------------------------------------------------------------ */
 /*  Content                                                            */
@@ -624,8 +594,6 @@ const card: string = 'p-6 rounded-2xl bg-card border border-theme shadow-card';
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
 export default function About() {
-  useSeo();
-
   return (
     <article
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20"
