@@ -644,11 +644,31 @@ export default function About() {
       </section>
 
       {/* ---------- Strategic view ---------- */}
-      <section aria-labelledby="strategic" className="max-w-3xl mb-16">
-        <SectionTitle id="strategic" icon={Target} fa="نگاه راهبردی، توسعه کسب‌وکار و خلق فرصت‌های اقتصادی" />
-        <div className="space-y-4 text-lg text-muted leading-relaxed">
-          {strategicView.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+      <section
+        aria-labelledby="strategic"
+        dir="rtl"
+        className="w-full mb-16"
+      >
+        <SectionTitle
+          id="strategic"
+          icon={Target}
+          fa="نگاه راهبردی، توسعه کسب‌وکار و خلق فرصت‌های اقتصادی"
+        />
+
+        <div className="w-full space-y-5 text-lg text-muted leading-[2]">
+          {strategicView.map((p, index) => (
+            <p
+              key={index}
+              dir="auto"
+              className="text-right"
+              style={{
+                unicodeBidi: "plaintext",
+                textAlign: "right",
+                overflowWrap: "break-word",
+              }}
+            >
+              {p}
+            </p>
           ))}
         </div>
       </section>

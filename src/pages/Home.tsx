@@ -411,81 +411,126 @@ export default function Home() {
       {/* ========== 5. همکاران (زیر CTA) – کارت‌های بزرگ‌تر ========== */}
       <section
         aria-labelledby="partners-title"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20"
+        dir="rtl"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20"
       >
-        <div className="bg-card border border-theme rounded-2xl shadow-card px-5 py-8 md:px-10 md:py-10">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 mb-3 text-amber-600 dark:text-amber-400">
-              <Layers className="w-5 h-5" />
+        <div className="bg-card border border-theme rounded-3xl shadow-card px-5 py-10 md:px-10 md:py-12">
+
+          {/* Section Header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <Layers className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h2 id="partners-title" className="text-xl md:text-2xl font-bold text-primary mb-2">
-              همکاران ما
+
+            <h2
+              id="partners-title"
+              className="text-2xl md:text-3xl font-bold text-primary mb-3"
+            >
+              همکاران تجاری و صنعتی ما
             </h2>
-            <p className="text-sm md:text-base text-muted max-w-xl mx-auto leading-relaxed">
-              شبکه‌ای از شرکای تجاری، تأمین‌کنندگان و همکاران تخصصی در حوزه‌های فولاد، ساختمان و
-              سرمایه‌گذاری
+
+            <p className="text-sm md:text-base text-muted max-w-2xl mx-auto leading-8">
+              شبکه‌ای از شرکای تجاری، تأمین‌کنندگان و همکاران تخصصی در حوزه‌های
+              فولاد، صنعت، ساختمان، عمران و سرمایه‌گذاری
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          {/* Partners Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7">
+
             {partners.map((partner) => (
-              <div
+              <article
                 key={partner.id}
                 className="
-                  group flex flex-col items-center
-                  p-6 md:p-7 rounded-2xl
+                  group flex flex-col items-center justify-center
+                  min-h-[280px]
+                  p-6 md:p-7
+                  rounded-2xl
                   bg-body border border-theme
-                  hover:border-amber-500/40 hover:shadow-lg
+                  hover:border-amber-500/50
+                  hover:shadow-xl
+                  hover:-translate-y-1
                   transition-all duration-300
                 "
               >
-                <div
-                  className="
-                  w-24 h-24 md:w-28 md:h-28
-                  rounded-2xl overflow-hidden
-                  bg-white dark:bg-slate-800
-                  flex items-center justify-center
-                  mb-4
-                  border border-theme
-                  shadow-sm
+            {/* Partner Logo - Golden Rectangle */}
+            <div
+              className="
+                w-full
+                max-w-[280px]
+                aspect-[1.618/1]
+                rounded-2xl
+                overflow-hidden
+                bg-white dark:bg-slate-800
+                flex items-center justify-center
+                mb-5
+                border border-theme
+                shadow-sm
+                p-4
+              "
+            >
+              <img
+                src={partner.logo}
+                alt={`لوگوی رسمی ${partner.name}`}
+                width="280"
+                height="173"
+                loading="lazy"
+                decoding="async"
+                className="
+                  w-full h-full
+                  object-contain
+                  group-hover:scale-105
+                  transition-transform duration-300
                 "
-                >
-                  <img
-                    src={partner.logo}
-                    alt={`لوگوی ${partner.name}`}
-                    width="112"
-                    height="112"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                      target.parentElement!.innerHTML = `
-                        <span class="text-sm text-muted font-medium text-center px-2">${partner.name}</span>
-                      `;
-                    }}
-                  />
-                </div>
-                <span className="text-sm md:text-base font-semibold text-primary text-center">
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  target.style.display = "none";
+
+                  const fallback = document.createElement("span");
+                  fallback.className =
+                    "text-sm text-muted font-medium text-center px-2";
+                  fallback.textContent = partner.name;
+
+                  target.parentElement?.appendChild(fallback);
+                }}
+              />
+            </div>
+
+                {/* Partner Name */}
+                <h3 className="text-base md:text-lg font-bold text-primary text-center">
                   {partner.name}
-                </span>
-                <span className="text-xs md:text-sm text-muted text-center mt-1.5">
+                </h3>
+
+                {/* Partner Description */}
+                <p className="text-sm text-muted text-center mt-2 leading-7">
                   {partner.description}
-                </span>
-              </div>
+                </p>
+
+              </article>
             ))}
+
           </div>
 
-          <div className="mt-10 text-center">
+          {/* More Partners */}
+          <div className="mt-12 text-center">
             <Link
               to="/partners"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-600 dark:text-amber-400 hover:text-amber-500 transition"
+              className="
+                inline-flex items-center justify-center gap-2
+                px-6 py-3
+                rounded-xl
+                bg-amber-500/10
+                text-amber-600 dark:text-amber-400
+                font-semibold text-sm
+                hover:bg-amber-500/20
+                transition-all duration-300
+              "
             >
-              مشاهده همه همکاران
-              <ArrowLeft className="w-4 h-4" />
+              مشاهده همه همکاران تجاری
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
+
         </div>
       </section>
     </div>
