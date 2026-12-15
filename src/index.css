@@ -308,21 +308,11 @@ body {
     var(--shadow-card),
     0 0 0 1px rgba(245, 158, 11, 0.06),
     0 12px 40px -12px rgba(245, 158, 11, 0.25);
-  animation: invFeaturedFloat 5s ease-in-out infinite;
-}
-
-@keyframes invFeaturedFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+  animation: none;
 }
 
 /* دسکتاپ: دو ستون — در RTL ستون اول (= راست صفحه) = featured */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .inv-stage {
     display: grid;
     /* ستون ۱ (راست در RTL): کارت سرمایه‌گذاری | ستون ۲ (چپ): مدار */
@@ -370,4 +360,116 @@ body {
   .inv-featured-card {
     animation: none;
   }
+}
+
+/* Investment department orbit: radius scales with card count; expanded counts use nested arcs. */
+@media (min-width: 1280px) {
+  .inv-stage-orbit .investment-orbit-scene {
+    width: 100%;
+    max-width: none;
+    height: var(--desktop-height, 516px);
+    aspect-ratio: auto;
+    margin: 0;
+    --r-start: calc(var(--desktop-radius, 201px) - 12px);
+    --r-final: var(--desktop-radius, 201px);
+  }
+  .investment-orbit-scene .orbit-slot {
+    top: 50%;
+    left: 80%;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--r)) rotate(calc(var(--angle) * -1));
+  }
+  .investment-orbit-scene .orbit-core {
+    inset: auto;
+    top: 50%;
+    left: 80%;
+    width: 176px;
+    height: 176px;
+    transform: translate(-50%, -50%);
+  }
+  .investment-orbit-scene .orbit-logo { width: 164px; height: 164px; }
+  .investment-orbit-scene .orbit-shadow { left: 80%; width: 42%; }
+  .investment-orbit-scene .orbit-card {
+    width: 82px;
+    height: 82px;
+    gap: .2rem;
+    padding: .35rem;
+  }
+  .investment-orbit-scene .orbit-card > div { width: 30px; height: 30px; }
+  .investment-orbit-scene .orbit-card > div svg { width: 21px; height: 21px; }
+  .investment-orbit-scene .orbit-card h3 { font-size: 10.5px; line-height: 1.2; }
+
+  /* Keep room for future departments: two staggered, spacious semicircular lanes. */
+  .investment-orbit-scene.investment-orbit-many {
+    --desktop-outer-start: 208px;
+    --desktop-outer-final: 220px;
+    --desktop-inner-start: 133px;
+    --desktop-inner-final: 145px;
+  }
+  .investment-orbit-scene.investment-orbit-many .orbit-card { width: 72px; height: 72px; padding: .25rem; }
+  .investment-orbit-scene.investment-orbit-many .orbit-card > div { width: 26px; height: 26px; }
+  .investment-orbit-scene.investment-orbit-many .orbit-card > div svg { width: 19px; height: 19px; }
+  .investment-orbit-scene.investment-orbit-many .orbit-card h3 { font-size: 9.5px; line-height: 1.15; }
+  .investment-orbit-scene.investment-orbit-many .orbit-slot.investment-lane-outer { --r: var(--desktop-outer-start); }
+  .investment-orbit-scene.investment-orbit-many .orbit-slot.investment-lane-inner { --r: var(--desktop-inner-start); }
+  .investment-orbit-scene.in-view.investment-orbit-many .orbit-slot.investment-lane-outer { --r: var(--desktop-outer-final); }
+  .investment-orbit-scene.in-view.investment-orbit-many .orbit-slot.investment-lane-inner { --r: var(--desktop-inner-final); }
+}
+@media (max-width: 1279px) {
+  .inv-stage-orbit .investment-orbit-scene {
+    width: min(100%, 360px);
+    max-width: 360px;
+    height: 270px;
+    aspect-ratio: auto;
+    --r-start: clamp(102px, calc(50vw - 58px), 116px);
+    --r-final: clamp(112px, calc(50vw - 48px), 132px);
+  }
+  .investment-orbit-scene .orbit-slot {
+    top: 70px;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(var(--mobile-angle)) translateX(var(--r)) rotate(calc(var(--mobile-angle) * -1));
+  }
+  .investment-orbit-scene .orbit-core {
+    inset: auto;
+    top: 70px;
+    left: 50%;
+    width: 96px;
+    height: 96px;
+    transform: translate(-50%, -50%);
+  }
+  .investment-orbit-scene .orbit-logo { width: 88px; height: 88px; }
+  .investment-orbit-scene .orbit-shadow { display: none; }
+  .investment-orbit-scene:not(.investment-orbit-many) .orbit-card {
+    width: 54px;
+    height: 60px;
+    gap: .15rem;
+    padding: .2rem;
+    border-radius: .75rem;
+  }
+  .investment-orbit-scene:not(.investment-orbit-many) .orbit-card > div { width: 26px; height: 26px; }
+  .investment-orbit-scene:not(.investment-orbit-many) .orbit-card > div svg { width: 18px; height: 18px; }
+
+  /* 7+ domains on small screens use two staggered lower arcs rather than overlap. */
+  .investment-orbit-scene.investment-orbit-many {
+    --mobile-outer-start: clamp(110px, calc(50vw - 52px), 128px);
+    --mobile-outer-final: clamp(112px, calc(50vw - 48px), 132px);
+    --mobile-inner-start: clamp(74px, calc(50vw - 96px), 84px);
+    --mobile-inner-final: clamp(76px, calc(50vw - 92px), 86px);
+  }
+  .investment-orbit-scene.investment-orbit-many .orbit-slot.investment-lane-outer { --r: var(--mobile-outer-start); }
+  .investment-orbit-scene.investment-orbit-many .orbit-slot.investment-lane-inner { --r: var(--mobile-inner-start); }
+  .investment-orbit-scene.in-view.investment-orbit-many .orbit-slot.investment-lane-outer { --r: var(--mobile-outer-final); }
+  .investment-orbit-scene.in-view.investment-orbit-many .orbit-slot.investment-lane-inner { --r: var(--mobile-inner-final); }
+  .investment-orbit-scene.investment-orbit-many .orbit-card {
+    width: clamp(40px, calc(12vw + 2px), 50px);
+    height: clamp(48px, calc(10vw + 16px), 52px);
+    gap: 1px;
+    padding: 2px;
+    border-radius: .65rem;
+  }
+  .investment-orbit-scene.investment-orbit-many .orbit-card > div { width: 14px; height: 14px; border-radius: 5px; }
+  .investment-orbit-scene.investment-orbit-many .orbit-card > div svg { width: 11px; height: 11px; }
+  .investment-orbit-scene.investment-orbit-many .orbit-card h3 { font-size: 7.7px; line-height: 1.05; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .investment-orbit-scene .orbit-slot { transition: none; }
 }
