@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -20,19 +19,19 @@ import {
   LogOut,
   Construction,
   Sparkles,
+  Newspaper,
 } from 'lucide-react';
 
-/* ---------- داده‌های صفحه (پیش‌طراحی) ---------- */
+/* ---------- داده‌های صفحه ---------- */
 
-const orbitDomains = [
-  { id: 'steel', title: 'فولاد', icon: Factory },
-  { id: 'realestate', title: 'املاک', icon: Building2 },
-  { id: 'construction', title: 'ساخت', icon: HardHat },
-  { id: 'trade', title: 'تجارت', icon: Globe },
-  { id: 'industry', title: 'صنعت', icon: Briefcase },
-  { id: 'logistics', title: 'لجستیک', icon: Truck },
-  { id: 'partner', title: 'مشارکت', icon: Users },
-  { id: 'study', title: 'امکان‌سنجی', icon: ClipboardCheck },
+/** دپارتمان‌های دیگر گروه — در استیج موشن (چپ / زیر کارت اصلی) */
+const otherDepartments = [
+  { id: 'steel', title: 'فولاد و صنعت', subtitle: 'تأمین و فروش', icon: Factory, path: '/steel' },
+  { id: 'construction', title: 'ساختمان', subtitle: 'عمران و اجرا', icon: HardHat, path: '/construction' },
+  { id: 'realestate', title: 'املاک', subtitle: 'مستغلات', icon: Building2, path: '/realestate' },
+  { id: 'export', title: 'صادرات', subtitle: 'تجارت بین‌الملل', icon: Globe, path: '/export' },
+  { id: 'news', title: 'رسانه', subtitle: 'اخبار تخصصی', icon: Newspaper, path: '/news' },
+  { id: 'projects', title: 'پروژه‌ها', subtitle: 'اجرا و راهبری', icon: Briefcase, path: '/projects' },
 ];
 
 const mainGroups = [
@@ -157,21 +156,6 @@ const futureAreas = [
 ];
 
 export default function Investment() {
-  const n = orbitDomains.length;
-  const angleStep = 360 / n;
-  const sceneRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = sceneRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => el.classList.toggle('in-view', entry.isIntersecting),
-      { threshold: 0.25 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div>
       {/* ========== 01 Hero ========== */}
@@ -211,9 +195,10 @@ export default function Investment() {
         </div>
       </section>
 
-      {/* ========== 02 مدار لوگو + معرفی ========== */}
+      {/* ========== 02 معرفی + استیج موشن (لوگو کم‌رنگ + کارت متمایز) ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* متن */}
           <div className="space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
@@ -248,45 +233,76 @@ export default function Investment() {
             </ul>
           </div>
 
-          {/* مدار لوگو */}
-          <div className="order-1 lg:order-2 relative flex items-center justify-center">
-            <div ref={sceneRef} className="scene-3d">
-              <div className="orbit-shadow" aria-hidden="true" />
-              {orbitDomains.map((d, i) => {
-                const Icon = d.icon;
-                return (
-                  <div
-                    key={d.id}
-                    className="orbit-slot"
-                    style={
-                      {
-                        '--i': i,
-                        '--angle': `${angleStep}deg`,
-                      } as React.CSSProperties
-                    }
-                  >
-                    <div className="orbit-card group">
-                      <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                        <Icon className="w-5 h-5 md:w-6 md:h-6" />
-                      </div>
-                      <span className="font-bold text-primary text-[11px] md:text-xs text-center leading-tight">
-                        {d.title}
-                      </span>
-                    </div>
+          {/*
+            استیج موشن
+            دسکتاپ (lg+): لوگو کم‌رنگ بک‌گراند | چپ = دپارتمان‌های دیگر | راست = کارت بزرگ سرمایه‌گذاری
+            زیر lg (وقتی کنار متن stack می‌شود): کارت اصلی بالا، بقیه زیر آن، لوگو کم‌رنگ پشت
+          */}
+          <div className="order-1 lg:order-2 relative">
+            <div className="inv-stage">
+              {/* لوگو کم‌رنگ پس‌زمینه */}
+              <img
+                src="/logo.webp"
+                alt=""
+                aria-hidden="true"
+                width="400"
+                height="400"
+                loading="lazy"
+                decoding="async"
+                className="inv-stage-logo"
+              />
+
+              {/* کارت اصلی سرمایه‌گذاری — بالا در موبایل / راست در دسکتاپ */}
+              <div className="inv-stage-featured">
+                <div className="inv-featured-card">
+                  <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/30">
+                    <TrendingUp className="w-7 h-7 md:w-8 md:h-8" />
                   </div>
-                );
-              })}
-              <div className="orbit-core">
-                <span className="orbit-glow" aria-hidden="true" />
-                <img
-                  src="/logo.webp"
-                  alt="لوگوی گروه صنعتی و سرمایه‌گذاری حسن قاسمی"
-                  width="220"
-                  height="220"
-                  loading="lazy"
-                  decoding="async"
-                  className="orbit-logo w-[120px] h-[120px] md:w-[176px] md:h-[176px] lg:w-[200px] lg:h-[200px]"
-                />
+                  <p className="text-[11px] font-medium text-amber-600 dark:text-amber-400 mb-1 tracking-wide">
+                    دپارتمان فعلی
+                  </p>
+                  <h3 className="text-lg md:text-xl font-extrabold text-primary leading-snug mb-2">
+                    سرمایه‌گذاری و توسعه اقتصادی
+                  </h3>
+                  <p className="text-xs md:text-sm text-muted leading-relaxed mb-4">
+                    مرکز تصمیم‌گیری سرمایه؛ شناسایی فرصت، مشارکت و پایش پروژه‌ها
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-full">
+                    صفحه فعال
+                  </span>
+                </div>
+              </div>
+
+              {/* سایر دپارتمان‌ها — چپ دسکتاپ / زیر کارت در موبایل */}
+              <div className="inv-stage-others">
+                {otherDepartments.map((d) => {
+                  const Icon = d.icon;
+                  const isExternal = d.path.startsWith('http');
+                  const cls =
+                    'inv-other-card group';
+                  const inner = (
+                    <>
+                      <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:bg-amber-500/20 transition">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 text-right">
+                        <p className="text-xs font-semibold text-primary truncate group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
+                          {d.title}
+                        </p>
+                        <p className="text-[10px] text-muted truncate">{d.subtitle}</p>
+                      </div>
+                    </>
+                  );
+                  return isExternal ? (
+                    <a key={d.id} href={d.path} className={cls} target="_blank" rel="noreferrer">
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link key={d.id} to={d.path} className={cls}>
+                      {inner}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -336,12 +352,10 @@ export default function Investment() {
       {/* ========== 04 اولویت‌های اجرایی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div className="rounded-2xl bg-card border border-theme p-6 md:p-8 shadow-card">
-          <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">
-            اولویت‌های اجرایی فعلی
-          </h2>
+          <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">اولویت‌های اجرایی فعلی</h2>
           <p className="text-sm text-muted mb-6 max-w-2xl">
-            با توجه به اتصال دپارتمان‌های فولاد، ساختمان، املاک و تجارت، این محورها در مرحله توسعه
-            بعدی در اولویت قرار دارند.
+            با توجه به اتصال دپارتمان‌های فولاد، ساختمان، املاک و تجارت، این محورها در مرحله توسعه بعدی
+            در اولویت قرار دارند.
           </p>
           <ol className="grid sm:grid-cols-2 gap-3">
             {priorities.map((item, i) => (
@@ -440,8 +454,8 @@ export default function Investment() {
         <div className="rounded-2xl border border-theme bg-card p-6 md:p-8 shadow-card">
           <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">اعتماد و شفافیت</h2>
           <p className="text-sm text-muted mb-6 max-w-2xl">
-            در معرفی فرصت‌ها از ادعاهای تبلیغاتی فاصله می‌گیریم؛ فرضیات، ریسک‌ها و چارچوب قراردادی
-            باید مشخص باشد. بازده مورد انتظار با سود تضمین‌شده یکی نیست.
+            در معرفی فرصت‌ها از ادعاهای تبلیغاتی فاصله می‌گیریم؛ فرضیات، ریسک‌ها و چارچوب قراردادی باید
+            مشخص باشد. بازده مورد انتظار با سود تضمین‌شده یکی نیست.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {trustItems.map((t) => {
@@ -473,7 +487,7 @@ export default function Investment() {
         </div>
       </section>
 
-      {/* ========== 09 فرم‌های دو مسیره (پیش‌نمایش) ========== */}
+      {/* ========== 09 فرم‌های دو مسیره ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">درخواست همکاری</h2>
