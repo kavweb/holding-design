@@ -159,34 +159,69 @@ export default function Investment() {
   return (
     <div>
       {/* ========== 01 Hero ========== */}
-      <section className="relative overflow-hidden border-b border-theme">
-        <div className="absolute inset-0 bg-gradient-to-bl from-amber-500/5 via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <section
+        aria-labelledby="investment-hero-title"
+        className="relative overflow-hidden border-b border-theme min-h-[520px] md:min-h-[600px] flex items-center"
+      >
+        {/* تصویر پس‌زمینه */}
+        <img
+          src="/images/investment-hero.webp"
+          alt="نمودار صعودی سرمایه‌گذاری و رشد اقتصادی دپارتمان سرمایه‌گذاری و توسعه اقتصادی GIIG"
+          width={1920}
+          height={800}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+
+        {/* لایه‌های گرادیان سبک‌تر برای خوانایی متن بدون تاریک کردن کل تصویر */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-slate-950/35 md:bg-gradient-to-l md:from-slate-950/70 md:via-slate-950/40 md:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent"
+        />
+
+        {/* محتوای متنی */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 w-full">
           <div className="max-w-3xl">
-            <p className="text-amber-600 dark:text-amber-400 text-sm font-medium mb-3 tracking-wide">
-              INVESTMENT & ECONOMIC DEVELOPMENT
+            <p
+              lang="en"
+              className="text-amber-400 text-sm font-medium mb-3 tracking-wide drop-shadow-md"
+            >
+              INVESTMENT &amp; ECONOMIC DEVELOPMENT
             </p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary leading-tight mb-4">
+            <h1
+              id="investment-hero-title"
+              className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-4 drop-shadow-lg"
+            >
               دپارتمان سرمایه‌گذاری و توسعه اقتصادی
             </h1>
-            <p className="text-lg md:text-xl text-secondary font-medium mb-3">
+            <p className="text-lg md:text-xl text-amber-100/95 font-medium mb-3 drop-shadow-md">
               شناسایی فرصت‌ها، تخصیص هوشمند سرمایه، خلق ارزش اقتصادی
             </p>
-            <p className="text-muted leading-relaxed mb-8 max-w-2xl">
+            <p className="text-slate-100/90 leading-relaxed mb-8 max-w-2xl text-sm md:text-base drop-shadow">
               مرکز تصمیم‌گیری سرمایه‌ای گروه GIIG برای بررسی فرصت‌ها، امکان‌سنجی، مشارکت اقتصادی،
               پایش پروژه‌ها و برنامه‌ریزی خروج — در پیوند با دپارتمان‌های فولاد، ساختمان و املاک.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="#request-investor"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition"
+                title="ثبت درخواست سرمایه‌گذاری در فرصت‌های GIIG"
+                aria-label="من سرمایه‌گذار هستم — ثبت درخواست سرمایه‌گذاری"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20"
               >
                 من سرمایه‌گذار هستم
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
                 href="#request-project"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-theme text-secondary hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400 font-medium text-sm transition"
+                title="ارسال پیشنهاد پروژه برای بررسی مشارکت اقتصادی"
+                aria-label="پیشنهاد پروژه دارم — ارسال طرح برای مشارکت"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/40 bg-slate-950/30 backdrop-blur-sm text-white hover:border-amber-400 hover:text-amber-400 font-medium text-sm transition"
               >
                 پیشنهاد پروژه دارم
               </a>
@@ -194,7 +229,6 @@ export default function Investment() {
           </div>
         </div>
       </section>
-
       {/* ========== 02 معرفی + استیج موشن (لوگو کم‌رنگ + کارت متمایز) ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
