@@ -122,7 +122,7 @@ body {
   animation-delay: 1.2s;
 }
 
-/* ========== 2D Orbit: لوگوی ثابت در مرکز + دپارتمان‌ها در مدار ========== */
+/* ========== 2D Orbit (Home) ========== */
 .scene-3d {
   --r-start: 98px;
   --r-final: 118px;
@@ -133,7 +133,6 @@ body {
   position: relative;
 }
 
-/* جایگیری کارت‌ها روی دایره — هنگام رسیدن به دید، از لوگو فاصله می‌گیرند */
 .orbit-slot {
   --r: var(--r-start);
   display: block;
@@ -152,7 +151,6 @@ body {
   --r: var(--r-final);
 }
 
-/* کارت دپارتمان: پالس خیلی کم + بالا/پایین با فاز جابه‌جا */
 .orbit-card {
   display: flex;
   flex-direction: column;
@@ -185,7 +183,6 @@ body {
   box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.2);
 }
 
-/* لوگوی ثابت در مرکز دایره */
 .orbit-core {
   position: absolute;
   inset: 0;
@@ -233,7 +230,6 @@ body {
   background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45) 0%, transparent 70%);
 }
 
-/* حرکت خیلی کم بالا/پایین + پالس — فقط transform (بهینه برای GPU) */
 @keyframes cardMicroMotion {
   0%,
   100% {
@@ -268,6 +264,136 @@ body {
   }
 }
 
+/* ========== Investment stage (صفحه سرمایه‌گذاری) ========== */
+/*
+  موبایل / وقتی استیج زیر متن است:
+  - کارت سرمایه‌گذاری بالا و متمایز
+  - بقیه دپارتمان‌ها زیر آن در گرید
+  - لوگو کم‌رنگ در پس‌زمینه
+
+  دسکتاپ (lg+):
+  - لوگو کم‌رنگ مرکز پس‌زمینه
+  - سایر دپارتمان‌ها ستون چپ
+  - کارت بزرگ سرمایه‌گذاری ستون راست
+*/
+.inv-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 280px;
+  padding: 0.5rem 0;
+}
+
+.inv-stage-logo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(72%, 280px);
+  height: auto;
+  object-fit: contain;
+  opacity: 0.07;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.dark .inv-stage-logo {
+  opacity: 0.1;
+}
+
+.inv-stage-featured {
+  position: relative;
+  z-index: 1;
+  order: 1;
+}
+
+.inv-featured-card {
+  position: relative;
+  padding: 1.35rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px rgba(245, 158, 11, 0.06),
+    0 12px 40px -12px rgba(245, 158, 11, 0.25);
+  animation: invFeaturedFloat 5s ease-in-out infinite;
+}
+
+.inv-stage-others {
+  position: relative;
+  z-index: 1;
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.inv-other-card {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.inv-other-card:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 8px 20px -8px rgba(245, 158, 11, 0.2);
+  transform: translateY(-2px);
+}
+
+@keyframes invFeaturedFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* دسکتاپ: چیدمان افقی — دیگران چپ، سرمایه‌گذاری راست، لوگو وسط کم‌رنگ */
+@media (min-width: 1024px) {
+  .inv-stage {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.25rem 1.5rem;
+    align-items: center;
+    min-height: 340px;
+    padding: 1rem 0;
+  }
+
+  .inv-stage-logo {
+    width: min(88%, 340px);
+    opacity: 0.08;
+  }
+
+  .dark .inv-stage-logo {
+    opacity: 0.12;
+  }
+
+  .inv-stage-others {
+    order: 1;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .inv-stage-featured {
+    order: 2;
+  }
+
+  .inv-featured-card {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-float-delayed,
@@ -275,13 +401,16 @@ body {
     animation: none;
   }
 
-  /* حالت بدون موشن: کارت‌ها همان‌جا با فاصلهٔ نهایی، بی‌حرکت */
   .orbit-slot {
     --r: var(--r-final);
     transition: none;
   }
 
   .orbit-card {
+    animation: none;
+  }
+
+  .inv-featured-card {
     animation: none;
   }
 }
