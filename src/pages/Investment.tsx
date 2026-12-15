@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -6,7 +7,6 @@ import {
   Building2,
   HardHat,
   Globe,
-  Users,
   Briefcase,
   Truck,
   ClipboardCheck,
@@ -24,14 +24,14 @@ import {
 
 /* ---------- داده‌های صفحه ---------- */
 
-/** دپارتمان‌های دیگر گروه — در استیج موشن (چپ / زیر کارت اصلی) */
+/** سایر دپارتمان‌ها — مدار دور لوگو (مثل Home) */
 const otherDepartments = [
-  { id: 'steel', title: 'فولاد و صنعت', subtitle: 'تأمین و فروش', icon: Factory, path: '/steel' },
-  { id: 'construction', title: 'ساختمان', subtitle: 'عمران و اجرا', icon: HardHat, path: '/construction' },
-  { id: 'realestate', title: 'املاک', subtitle: 'مستغلات', icon: Building2, path: '/realestate' },
-  { id: 'export', title: 'صادرات', subtitle: 'تجارت بین‌الملل', icon: Globe, path: '/export' },
-  { id: 'news', title: 'رسانه', subtitle: 'اخبار تخصصی', icon: Newspaper, path: '/news' },
-  { id: 'projects', title: 'پروژه‌ها', subtitle: 'اجرا و راهبری', icon: Briefcase, path: '/projects' },
+  { id: 'steel', title: 'فولاد و صنعت', icon: Factory, path: '/steel' },
+  { id: 'construction', title: 'ساختمان', icon: HardHat, path: '/construction' },
+  { id: 'realestate', title: 'املاک', icon: Building2, path: '/realestate' },
+  { id: 'export', title: 'صادرات', icon: Globe, path: '/export' },
+  { id: 'news', title: 'رسانه', icon: Newspaper, path: '/news' },
+  { id: 'projects', title: 'پروژه‌ها', icon: Briefcase, path: '/projects' },
 ];
 
 const mainGroups = [
@@ -156,6 +156,21 @@ const futureAreas = [
 ];
 
 export default function Investment() {
+  const n = otherDepartments.length;
+  const angleStep = 360 / n;
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => el.classList.toggle('in-view', entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div>
       {/* ========== 01 Hero ========== */}
@@ -163,7 +178,6 @@ export default function Investment() {
         aria-labelledby="investment-hero-title"
         className="relative overflow-hidden border-b border-theme min-h-[520px] md:min-h-[600px] flex items-center"
       >
-        {/* تصویر پس‌زمینه */}
         <img
           src="/images/investment-hero.webp"
           alt="نمودار صعودی سرمایه‌گذاری و رشد اقتصادی دپارتمان سرمایه‌گذاری و توسعه اقتصادی GIIG"
@@ -174,8 +188,6 @@ export default function Investment() {
           fetchPriority="high"
           decoding="async"
         />
-
-        {/* لایه‌های گرادیان سبک‌تر برای خوانایی متن بدون تاریک کردن کل تصویر */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-slate-950/35 md:bg-gradient-to-l md:from-slate-950/70 md:via-slate-950/40 md:to-transparent"
@@ -184,15 +196,10 @@ export default function Investment() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent"
         />
-
-        {/* محتوای متنی */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 w-full">
           <div className="max-w-3xl">
-            <p
-              lang="en"
-              className="text-amber-400 text-sm font-medium mb-3 tracking-wide drop-shadow-md"
-            >
-              INVESTMENT &amp; ECONOMIC DEVELOPMENT
+            <p lang="en" className="text-amber-400 text-sm font-medium mb-3 tracking-wide drop-shadow-md">
+              INVESTMENT & ECONOMIC DEVELOPMENT
             </p>
             <h1
               id="investment-hero-title"
@@ -210,8 +217,6 @@ export default function Investment() {
             <div className="flex flex-wrap gap-3">
               <a
                 href="#request-investor"
-                title="ثبت درخواست سرمایه‌گذاری در فرصت‌های GIIG"
-                aria-label="من سرمایه‌گذار هستم — ثبت درخواست سرمایه‌گذاری"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20"
               >
                 من سرمایه‌گذار هستم
@@ -219,8 +224,6 @@ export default function Investment() {
               </a>
               <a
                 href="#request-project"
-                title="ارسال پیشنهاد پروژه برای بررسی مشارکت اقتصادی"
-                aria-label="پیشنهاد پروژه دارم — ارسال طرح برای مشارکت"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/40 bg-slate-950/30 backdrop-blur-sm text-white hover:border-amber-400 hover:text-amber-400 font-medium text-sm transition"
               >
                 پیشنهاد پروژه دارم
@@ -229,10 +232,10 @@ export default function Investment() {
           </div>
         </div>
       </section>
-      {/* ========== 02 معرفی + استیج موشن (لوگو کم‌رنگ + کارت متمایز) ========== */}
+
+      {/* ========== 02 معرفی + مدار Home-like + کارت متمایز سرمایه‌گذاری ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* متن */}
           <div className="space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
@@ -268,25 +271,15 @@ export default function Investment() {
           </div>
 
           {/*
-            استیج موشن
-            دسکتاپ (lg+): لوگو کم‌رنگ بک‌گراند | چپ = دپارتمان‌های دیگر | راست = کارت بزرگ سرمایه‌گذاری
-            زیر lg (وقتی کنار متن stack می‌شود): کارت اصلی بالا، بقیه زیر آن، لوگو کم‌رنگ پشت
+            استیج:
+            - موشن مثل Home: لوگو مرکز + دپارتمان‌ها در مدار
+            - دسکتاپ RTL: کارت سرمایه‌گذاری سمت راست بصری | مدار سمت چپ بصری
+              (در RTL ستون اول = راست صفحه → featured اول)
+            - موبایل: کارت سرمایه‌گذاری بالا | مدار پایین
           */}
           <div className="order-1 lg:order-2 relative">
             <div className="inv-stage">
-              {/* لوگو کم‌رنگ پس‌زمینه */}
-              <img
-                src="/logo.webp"
-                alt=""
-                aria-hidden="true"
-                width="400"
-                height="400"
-                loading="lazy"
-                decoding="async"
-                className="inv-stage-logo"
-              />
-
-              {/* کارت اصلی سرمایه‌گذاری — بالا در موبایل / راست در دسکتاپ */}
+              {/* کارت متمایز سرمایه‌گذاری — order اول در CSS برای راست RTL و بالای موبایل */}
               <div className="inv-stage-featured">
                 <div className="inv-featured-card">
                   <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/30">
@@ -307,36 +300,55 @@ export default function Investment() {
                 </div>
               </div>
 
-              {/* سایر دپارتمان‌ها — چپ دسکتاپ / زیر کارت در موبایل */}
-              <div className="inv-stage-others">
-                {otherDepartments.map((d) => {
-                  const Icon = d.icon;
-                  const isExternal = d.path.startsWith('http');
-                  const cls =
-                    'inv-other-card group';
-                  const inner = (
-                    <>
-                      <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:bg-amber-500/20 transition">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 text-right">
-                        <p className="text-xs font-semibold text-primary truncate group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">
-                          {d.title}
-                        </p>
-                        <p className="text-[10px] text-muted truncate">{d.subtitle}</p>
-                      </div>
-                    </>
-                  );
-                  return isExternal ? (
-                    <a key={d.id} href={d.path} className={cls} target="_blank" rel="noreferrer">
-                      {inner}
-                    </a>
-                  ) : (
-                    <Link key={d.id} to={d.path} className={cls}>
-                      {inner}
-                    </Link>
-                  );
-                })}
+              {/* مدار Home-style — سایر دپارتمان‌ها */}
+              <div className="inv-stage-orbit relative flex items-center justify-center">
+                <div ref={sceneRef} className="scene-3d">
+                  <div className="orbit-shadow" aria-hidden="true" />
+
+                  {otherDepartments.map((domain, i) => {
+                    const Icon = domain.icon;
+                    return (
+                      <Link
+                        key={domain.id}
+                        to={domain.path}
+                        className="orbit-slot"
+                        style={
+                          {
+                            '--i': i,
+                            '--angle': `${angleStep}deg`,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <div className="orbit-card group">
+                          <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:bg-amber-500/25 transition">
+                            <Icon className="w-5 h-5 md:w-6 md:h-6" />
+                          </div>
+                          <h3 className="font-bold text-primary text-[11px] md:text-xs text-center leading-tight">
+                            {domain.title}
+                          </h3>
+                        </div>
+                      </Link>
+                    );
+                  })}
+
+                  <div className="orbit-core">
+                    <span className="orbit-glow" aria-hidden="true" />
+                    <img
+                      src="/logo.webp"
+                      alt="لوگوی گروه صنعتی و سرمایه‌گذاری حسن قاسمی"
+                      width="220"
+                      height="220"
+                      loading="lazy"
+                      decoding="async"
+                      className="orbit-logo w-[120px] h-[120px] md:w-[176px] md:h-[176px] lg:w-[208px] lg:h-[208px]"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl"
+                />
               </div>
             </div>
           </div>
