@@ -157,8 +157,16 @@ const futureAreas = [
 
 export default function Investment() {
   const n = otherDepartments.length;
-  const angleStep = 360 / n;
   const sceneRef = useRef<HTMLDivElement>(null);
+  const multiArc = n > 6;
+  const desktopCardSize = multiArc ? 72 : 82;
+  const desktopOrbitRadius = multiArc
+    ? 220
+    : n > 1
+      ? Math.max(160, Math.ceil((desktopCardSize * Math.SQRT2 + 8) / (2 * Math.sin(Math.PI / (2 * (n - 1))))))
+      : 160;
+  const desktopOrbitHeight = desktopOrbitRadius * 2 + desktopCardSize + 32;
+  const arcAngleStep = n > 1 ? 180 / (n - 1) : 0;
 
   useEffect(() => {
     const el = sceneRef.current;
@@ -302,7 +310,14 @@ export default function Investment() {
 
               {/* مدار Home-style — سایر دپارتمان‌ها */}
               <div className="inv-stage-orbit relative flex items-center justify-center">
-                <div ref={sceneRef} className="scene-3d">
+                <div
+                  ref={sceneRef}
+                  className={`scene-3d investment-orbit-scene ${n > 6 ? 'investment-orbit-many' : ''}`}
+                  style={{
+                    '--desktop-radius': `${desktopOrbitRadius}px`,
+                    '--desktop-height': `${desktopOrbitHeight}px`,
+                  } as React.CSSProperties}
+                >
                   <div className="orbit-shadow" aria-hidden="true" />
 
                   {otherDepartments.map((domain, i) => {
@@ -311,11 +326,12 @@ export default function Investment() {
                       <Link
                         key={domain.id}
                         to={domain.path}
-                        className="orbit-slot"
+                        className={`orbit-slot ${n > 6 ? (i % 2 === 0 ? 'investment-lane-outer' : 'investment-lane-inner') : ''}`}
                         style={
                           {
                             '--i': i,
-                            '--angle': `${angleStep}deg`,
+                            '--angle': `${-90 - i * arcAngleStep}deg`,
+                            '--mobile-angle': `${i * arcAngleStep}deg`,
                           } as React.CSSProperties
                         }
                       >
