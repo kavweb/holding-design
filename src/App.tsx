@@ -10,6 +10,7 @@ import Projects from './pages/Projects';
 import Investment from './pages/Investment';
 import Contact from './pages/Contact';
 import Offices from './pages/Offices';
+import Education from './pages/Education';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/export" element={<Export />} />
           <Route path="/realestate" element={<RealEstate />} />
           <Route path="/news" element={<News />} />
+          <Route path="/education" element={<Education />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/investment" element={<Investment />} />
           <Route path="/contact" element={<Contact />} />

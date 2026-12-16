@@ -21,6 +21,7 @@ import {
   Construction,
   Sparkles,
   Newspaper,
+  GraduationCap,
 } from 'lucide-react';
 
 const investmentPageSeo = pagesSeo['/investment'];
@@ -55,6 +56,7 @@ const otherDepartments = [
   { id: 'export', title: 'صادرات', icon: Globe, path: '/export' },
   { id: 'news', title: 'رسانه', icon: Newspaper, path: '/news' },
   { id: 'projects', title: 'پروژه‌ها', icon: Briefcase, path: '/projects' },
+  { id: 'education', title: 'دانش و آموزش', icon: GraduationCap, path: '/education' },
 ];
 
 const mainGroups = [
