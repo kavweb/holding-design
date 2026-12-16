@@ -213,7 +213,7 @@ export default function Investment() {
       >
         <img
           src="/images/departement-hero/investment-hero.webp"
-          alt="نمودار صعودی سرمایه‌گذاری و رشد اقتصادی دپارتمان سرمایه‌گذاری و توسعه اقتصادی GIIG"
+          alt="نمودار صعودی سرمایه‌گذاری و رشد اقتصادی دپارتمان سرمایه‌گذاری و توسعه اقتصادی هلدینگ حسن قاسمی"
           width={1920}
           height={800}
           className="absolute inset-0 w-full h-full object-cover object-center"

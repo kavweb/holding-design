@@ -263,7 +263,7 @@ export default function RealEstate() {
           <div className="space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
-              انجمن املاک و مستغلات GIIG
+              انجمن املاک و مستغلات هلدینگ حسن قاسمی
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-primary leading-snug">
               مرکز حرفه‌ای معرفی، بازاریابی و توسعه املاک و دارایی‌های صنعتی
@@ -374,7 +374,7 @@ export default function RealEstate() {
       </section>
 
       {/* ========== 03 جست‌وجو (پیش‌نمایش) ========== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="rounded-2xl bg-card border border-theme p-6 md:p-8 shadow-card">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
             <div>
@@ -400,7 +400,7 @@ export default function RealEstate() {
             این فرم نمایشی است و هنوز به پایگاه آگهی متصل نیست.
           </p>
         </div>
-      </section>
+      </section> */}
 
       {/* ========== 04 شش ستون اصلی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -584,7 +584,7 @@ export default function RealEstate() {
 
       {/* ========== 09 ارتباط با سایر دپارتمان‌ها ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <h2 className="text-lg font-bold text-primary mb-4">ارتباط با سایر دپارتمان‌های GIIG</h2>
+        <h2 className="text-lg font-bold text-primary mb-4">ارتباط با سایر دپارتمان‌های هلدینگ حسن قاسمی</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {[
             { to: '/construction', t: 'ساختمان و عمران', d: 'مشارکت در ساخت و اجرای پروژه' },
