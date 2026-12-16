@@ -212,7 +212,7 @@ export default function Investment() {
         className="relative overflow-hidden border-b border-theme min-h-[520px] md:min-h-[600px] flex items-center"
       >
         <img
-          src="/images/investment-hero.webp"
+          src="/images/departement-hero/investment-hero.webp"
           alt="نمودار صعودی سرمایه‌گذاری و رشد اقتصادی دپارتمان سرمایه‌گذاری و توسعه اقتصادی GIIG"
           width={1920}
           height={800}

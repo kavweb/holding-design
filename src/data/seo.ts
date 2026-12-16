@@ -81,7 +81,7 @@ export const pagesSeo: Record<string, PageSeo> = {
     title: 'سرمایه‌گذاری در فولاد و املاک | دپارتمان GIIG',
     description:
       'فرصت‌های سرمایه‌گذاری در فولاد، زمین و املاک و پروژه‌های ساختمانی؛ امکان‌سنجی اقتصادی، مشارکت و مدیریت ریسک پروژه در مشهد با GIIG حسن قاسمی.',
-    image: '/images/investment-hero.webp',
+    image: '/images/departement-hero/investment-hero.webp',
     imageWidth: 2138,
     imageHeight: 735,
     imageAlt: 'دپارتمان سرمایه‌گذاری GIIG؛ بررسی فرصت‌های فولاد، املاک و پروژه‌های ساختمانی',
