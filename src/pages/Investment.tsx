@@ -125,7 +125,7 @@ const sampleOpportunities = [
     title: 'تأمین سرمایه خرید عمده مقاطع فولادی',
     domain: 'فولاد',
     location: 'مشهد / بازار داخلی',
-    status: 'نمونه نمایشی',
+    // status: 'نمونه نمایشی',
     statusTone: 'sample',
   },
   {
@@ -133,7 +133,7 @@ const sampleOpportunities = [
     title: 'مشارکت در ساخت پروژه مسکونی چندواحدی',
     domain: 'ساختمان',
     location: 'مشهد',
-    status: 'نمونه نمایشی',
+    // status: 'نمونه نمایشی',
     statusTone: 'sample',
   },
   {
@@ -141,7 +141,7 @@ const sampleOpportunities = [
     title: 'خرید و بهسازی ملک کلنگی با ظرفیت ارزش‌افزوده',
     domain: 'املاک',
     location: 'مشهد',
-    status: 'نمونه نمایشی',
+    // status: 'نمونه نمایشی',
     statusTone: 'sample',
   },
   {
@@ -149,7 +149,7 @@ const sampleOpportunities = [
     title: 'احیا و توسعه ظرفیت یک واحد تولیدی فلزی',
     domain: 'صنعت',
     location: 'خراسان رضوی',
-    status: 'برنامه توسعه',
+    // status: 'برنامه توسعه',
     statusTone: 'future',
   },
 ];
@@ -482,7 +482,7 @@ export default function Investment() {
             >
               <div className="flex items-start justify-between gap-3 mb-3">
                 <span className="text-[11px] font-mono text-muted">{op.code}</span>
-                <span
+                {/* <span
                   className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
                     op.statusTone === 'active'
                       ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25'
@@ -492,7 +492,7 @@ export default function Investment() {
                   }`}
                 >
                   {op.status}
-                </span>
+                </span> */}
               </div>
               <h3 className="font-semibold text-primary text-base mb-2 leading-snug">{op.title}</h3>
               <div className="flex flex-wrap gap-2 text-xs text-muted">
