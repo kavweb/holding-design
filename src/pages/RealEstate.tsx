@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { SITE_URL, pagesSeo } from '../data/seo';
 import {
   ArrowLeft,
   Building2,
@@ -24,9 +25,13 @@ import {
   Scale,
   BarChart3,
   Users,
+  GraduationCap,
 } from 'lucide-react';
 
 /** سایر دپارتمان‌ها برای مدار (مثل Investment) */
+const realEstatePageSeo = pagesSeo['/realestate'];
+const realEstatePageUrl = `${SITE_URL}${realEstatePageSeo.path}`;
+
 const otherDepartments = [
   { id: 'steel', title: 'فولاد و صنعت', icon: Factory, path: '/steel' },
   { id: 'construction', title: 'ساختمان', icon: HardHat, path: '/construction' },
@@ -34,6 +39,7 @@ const otherDepartments = [
   { id: 'export', title: 'صادرات', icon: Globe, path: '/export' },
   { id: 'news', title: 'رسانه', icon: Newspaper, path: '/news' },
   { id: 'projects', title: 'پروژه‌ها', icon: Briefcase, path: '/projects' },
+  { id: 'education', title: 'دانش و آموزش', icon: GraduationCap, path: '/education' },
 ];
 
 /** شش گروه اصلی (پوشش ۲۳ بخش تخصصی) */
@@ -165,7 +171,15 @@ const audience = [
 
 export default function RealEstate() {
   const n = otherDepartments.length;
-  const angleStep = 360 / n;
+  const multiArc = n > 6;
+  const desktopCardSize = multiArc ? 72 : 82;
+  const desktopOrbitRadius = multiArc
+    ? 220
+    : n > 1
+      ? Math.max(160, Math.ceil((desktopCardSize * Math.SQRT2 + 8) / (2 * Math.sin(Math.PI / (2 * (n - 1))))))
+      : 160;
+  const desktopOrbitHeight = desktopOrbitRadius * 2 + desktopCardSize + 32;
+  const arcAngleStep = n > 1 ? 180 / (n - 1) : 0;
   const sceneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -182,38 +196,59 @@ export default function RealEstate() {
   return (
     <div>
       {/* ========== 01 Hero ========== */}
-      <section className="relative overflow-hidden border-b border-theme">
-        <div className="absolute inset-0 bg-gradient-to-bl from-amber-500/5 via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <section
+        aria-labelledby="realestate-hero-title"
+        className="relative overflow-hidden border-b border-theme min-h-[520px] md:min-h-[600px] flex items-center"
+      >
+        <img
+          src="/images/departement-hero/realstate-hero.webp"
+          alt="فرصت‌های املاک مشهد و سرمایه‌گذاری املاک با گروه صنعتی و سرمایه‌گذاری حسن قاسمی GIIG"
+          width={2103}
+          height={748}
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-slate-950/35 md:bg-gradient-to-l md:from-slate-950/70 md:via-slate-950/40 md:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 w-full">
           <div className="max-w-3xl">
-            <p className="text-amber-600 dark:text-amber-400 text-sm font-medium mb-2 tracking-wide">
+            <p lang="en" className="text-amber-400 text-sm font-medium mb-3 tracking-wide drop-shadow-md">
               REAL ESTATE, PROPERTY & INDUSTRIAL ASSETS
             </p>
-            <p className="text-xs text-muted mb-3">دپارتمان شماره ۳ · انجمن املاک و مستغلات</p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-primary leading-tight mb-4">
-              دپارتمان املاک، مستغلات و دارایی‌های صنعتی
+            <p className="text-sm text-white/85 mb-3 drop-shadow-md">
+              دپارتمان املاک گروه صنعتی و سرمایه‌گذاری حسن قاسمی · GIIG
+            </p>
+            <h1
+              id="realestate-hero-title"
+              className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-4 drop-shadow-lg"
+            >
+              املاک مشهد، سرمایه‌گذاری املاک و دارایی‌های صنعتی
             </h1>
-            <p className="text-lg md:text-xl text-secondary font-medium mb-3">
-              فرصت‌های ملکی و سرمایه‌ای؛ از شناسایی تا معامله و توسعه
+            <p className="text-lg md:text-xl text-white font-medium mb-3 drop-shadow-md">
+              املاک حسن قاسمی و GIIG؛ از شناسایی فرصت تا بررسی و معامله
             </p>
-            <p className="text-muted leading-relaxed mb-4 max-w-2xl text-sm md:text-base">
-              املاک مشهد، سرمایه‌گذاری املاک و معرفی دارایی‌های صنعتی با گروه صنعتی و سرمایه‌گذاری
-              حسن قاسمی (GIIG) — پوشش مشهد و خراسان رضوی، تهران، شمال ایران و بازارهای بین‌المللی.
-            </p>
-            <p className="text-xs text-muted mb-8">
-              مشهد · خراسان رضوی · تهران · شمال ایران · بازارهای بین‌المللی
+            <p className="text-white/90 leading-relaxed mb-8 max-w-2xl text-sm md:text-base drop-shadow-md">
+              معرفی پروژه‌های مسکونی، تجاری و صنعتی در مشهد و خراسان رضوی، همراه با فرصت‌های ملکی در تهران، شمال ایران و بازارهای منتخب.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
                 href="#list-property"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20"
               >
                 ثبت ملک / پروژه
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
                 href="#request-buy"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-theme text-secondary hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400 font-medium text-sm transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/40 bg-slate-950/30 backdrop-blur-sm text-white hover:border-amber-400 hover:text-amber-400 font-medium text-sm transition"
               >
                 درخواست خرید
               </a>
@@ -280,7 +315,14 @@ export default function RealEstate() {
               </div>
 
               <div className="inv-stage-orbit relative flex items-center justify-center">
-                <div ref={sceneRef} className="scene-3d">
+                <div
+                  ref={sceneRef}
+                  className={`scene-3d investment-orbit-scene ${multiArc ? 'investment-orbit-many' : ''}`}
+                  style={{
+                    '--desktop-radius': `${desktopOrbitRadius}px`,
+                    '--desktop-height': `${desktopOrbitHeight}px`,
+                  } as React.CSSProperties}
+                >
                   <div className="orbit-shadow" aria-hidden="true" />
                   {otherDepartments.map((domain, i) => {
                     const Icon = domain.icon;
@@ -288,11 +330,12 @@ export default function RealEstate() {
                       <Link
                         key={domain.id}
                         to={domain.path}
-                        className="orbit-slot"
+                        className={`orbit-slot ${multiArc ? (i % 2 === 0 ? 'investment-lane-outer' : 'investment-lane-inner') : ''}`}
                         style={
                           {
                             '--i': i,
-                            '--angle': `${angleStep}deg`,
+                            '--angle': `${-90 - i * arcAngleStep}deg`,
+                            '--mobile-angle': `${i * arcAngleStep}deg`,
                           } as React.CSSProperties
                         }
                       >
@@ -627,6 +670,52 @@ export default function RealEstate() {
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'WebPage',
+                '@id': `${realEstatePageUrl}#webpage`,
+                url: realEstatePageUrl,
+                name: realEstatePageSeo.title,
+                description: realEstatePageSeo.description,
+                inLanguage: 'fa-IR',
+                isPartOf: { '@id': `${SITE_URL}/#website` },
+                about: [
+                  { '@id': `${SITE_URL}/#organization` },
+                  { '@id': `${SITE_URL}/#hasan-ghasemi` },
+                ],
+                keywords: ['املاک مشهد', 'سرمایه‌گذاری املاک', 'املاک حسن قاسمی'],
+                primaryImageOfPage: {
+                  '@type': 'ImageObject',
+                  url: `${SITE_URL}${realEstatePageSeo.image}`,
+                  width: realEstatePageSeo.imageWidth,
+                  height: realEstatePageSeo.imageHeight,
+                },
+                breadcrumb: { '@id': `${realEstatePageUrl}#breadcrumb` },
+              },
+              {
+                '@type': 'Person',
+                '@id': `${SITE_URL}/#hasan-ghasemi`,
+                name: 'حسن قاسمی',
+                url: `${SITE_URL}/about`,
+                affiliation: { '@id': `${SITE_URL}/#organization` },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                '@id': `${realEstatePageUrl}#breadcrumb`,
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'خانه', item: SITE_URL },
+                  { '@type': 'ListItem', position: 2, name: 'املاک', item: realEstatePageUrl },
+                ],
+              },
+            ],
+          }),
+        }}
+      />
     </div>
   );
 }
