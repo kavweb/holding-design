@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { SITE_URL, pagesSeo } from '../data/seo';
 import {
   ArrowLeft,
   TrendingUp,
@@ -21,6 +22,28 @@ import {
   Sparkles,
   Newspaper,
 } from 'lucide-react';
+
+const investmentPageSeo = pagesSeo['/investment'];
+const investmentPageUrl = `${SITE_URL}${investmentPageSeo.path}`;
+
+const investmentFaqs = [
+  {
+    question: 'GIIG چه فرصت‌های سرمایه‌گذاری را بررسی می‌کند؟',
+    answer: 'پیشنهادهای مرتبط با فولاد و آهن‌آلات، زمین و املاک، ساخت‌وساز، تولید، تجارت و لجستیک؛ هر فرصت بر اساس مستندات و ظرفیت اقتصادی خودش بررسی می‌شود.',
+  },
+  {
+    question: 'آیا بازده سرمایه‌گذاری یا سود پروژه تضمین می‌شود؟',
+    answer: 'خیر. بازده قطعی یا تضمین‌شده اعلام نمی‌شود. تصمیم‌گیری باید با توجه به فرضیات مالی، شرایط بازار، ریسک‌های اجرایی و حقوقی هر پروژه انجام شود.',
+  },
+  {
+    question: 'برای بررسی یک پروژه سرمایه‌گذاری چه اطلاعاتی لازم است؟',
+    answer: 'موضوع و محل پروژه، وضعیت فعلی، سرمایه موردنیاز و آورده متقاضی، مدل مشارکت، زمان‌بندی و مستندات فنی و حقوقی به ارزیابی اولیه کمک می‌کنند.',
+  },
+  {
+    question: 'امکان‌سنجی اقتصادی پروژه شامل چه مواردی است؟',
+    answer: 'بررسی بازار، برآورد سرمایه و هزینه‌ها، تحلیل جریان نقدی و نقطه سربه‌سر، سنجش ریسک و مقایسه سناریوهای اجرایی از اجزای ارزیابی اقتصادی هستند.',
+  },
+];
 
 /* ---------- داده‌های صفحه ---------- */
 
@@ -102,24 +125,24 @@ const sampleOpportunities = [
     title: 'تأمین سرمایه خرید عمده مقاطع فولادی',
     domain: 'فولاد',
     location: 'مشهد / بازار داخلی',
-    status: 'آماده مشارکت',
-    statusTone: 'active',
+    status: 'نمونه نمایشی',
+    statusTone: 'sample',
   },
   {
     code: 'GIIG-INV-002',
     title: 'مشارکت در ساخت پروژه مسکونی چندواحدی',
     domain: 'ساختمان',
     location: 'مشهد',
-    status: 'در حال بررسی',
-    statusTone: 'review',
+    status: 'نمونه نمایشی',
+    statusTone: 'sample',
   },
   {
     code: 'GIIG-INV-003',
     title: 'خرید و بهسازی ملک کلنگی با ظرفیت ارزش‌افزوده',
     domain: 'املاک',
     location: 'مشهد',
-    status: 'آماده مشارکت',
-    statusTone: 'active',
+    status: 'نمونه نمایشی',
+    statusTone: 'sample',
   },
   {
     code: 'GIIG-INV-004',
@@ -219,8 +242,8 @@ export default function Investment() {
               شناسایی فرصت‌ها، تخصیص هوشمند سرمایه، خلق ارزش اقتصادی
             </p>
             <p className="text-slate-100/90 leading-relaxed mb-8 max-w-2xl text-sm md:text-base drop-shadow">
-              مرکز تصمیم‌گیری سرمایه‌ای گروه GIIG برای بررسی فرصت‌ها، امکان‌سنجی، مشارکت اقتصادی،
-              پایش پروژه‌ها و برنامه‌ریزی خروج — در پیوند با دپارتمان‌های فولاد، ساختمان و املاک.
+              فرصت‌های سرمایه‌گذاری در فولاد و آهن‌آلات، زمین و املاک، ساخت‌وساز و پروژه‌های صنعتی؛
+              با تمرکز بر امکان‌سنجی اقتصادی، مشارکت، ارزیابی ریسک و پایش عملکرد پروژه.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -375,7 +398,7 @@ export default function Investment() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">
-            حوزه‌های تخصصی سرمایه‌گذاری
+            حوزه‌های سرمایه‌گذاری در فولاد، املاک و صنعت
           </h2>
           <p className="text-muted max-w-2xl mx-auto text-sm md:text-base">
             ساختار اصلی دپارتمان در هشت گروه؛ جزئیات بیشتر و حوزه‌های توسعه آینده در ادامه آمده است.
@@ -414,7 +437,7 @@ export default function Investment() {
       {/* ========== 04 اولویت‌های اجرایی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div className="rounded-2xl bg-card border border-theme p-6 md:p-8 shadow-card">
-          <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">اولویت‌های اجرایی فعلی</h2>
+          <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">اولویت‌های پیشنهادی سرمایه‌گذاری</h2>
           <p className="text-sm text-muted mb-6 max-w-2xl">
             با توجه به اتصال دپارتمان‌های فولاد، ساختمان، املاک و تجارت، این محورها در مرحله توسعه بعدی
             در اولویت قرار دارند.
@@ -600,7 +623,22 @@ export default function Investment() {
         </div>
       </section>
 
-      {/* ========== 10 CTA نهایی ========== */}
+      {/* ========== 10 پرسش‌های پرتکرار سرمایه‌گذاری ========== */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" aria-labelledby="investment-faq-title">
+        <h2 id="investment-faq-title" className="text-2xl md:text-3xl font-bold text-primary mb-6">
+          پرسش‌های متداول سرمایه‌گذاری و مشارکت
+        </h2>
+        <div className="divide-y divide-slate-200 dark:divide-slate-700 rounded-2xl border border-theme bg-card px-5 shadow-card">
+          {investmentFaqs.map(({ question, answer }) => (
+            <details key={question} className="investment-faq-row py-4">
+              <summary className="cursor-pointer font-semibold text-primary leading-relaxed">{question}</summary>
+              <p className="mt-3 text-sm leading-7 text-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ========== 11 CTA نهایی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-l from-amber-600 to-amber-800 p-8 md:p-12">
           <div className="relative">
@@ -621,6 +659,50 @@ export default function Investment() {
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'WebPage',
+                '@id': `${investmentPageUrl}#webpage`,
+                url: investmentPageUrl,
+                name: investmentPageSeo.title,
+                description: investmentPageSeo.description,
+                inLanguage: 'fa-IR',
+                isPartOf: { '@id': `${SITE_URL}/#website` },
+                about: { '@id': `${SITE_URL}/#organization` },
+                primaryImageOfPage: {
+                  '@type': 'ImageObject',
+                  url: `${SITE_URL}${investmentPageSeo.image}`,
+                  width: investmentPageSeo.imageWidth,
+                  height: investmentPageSeo.imageHeight,
+                },
+                breadcrumb: { '@id': `${investmentPageUrl}#breadcrumb` },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                '@id': `${investmentPageUrl}#breadcrumb`,
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'خانه', item: SITE_URL },
+                  { '@type': 'ListItem', position: 2, name: 'سرمایه‌گذاری', item: investmentPageUrl },
+                ],
+              },
+              {
+                '@type': 'FAQPage',
+                '@id': `${investmentPageUrl}#faq`,
+                mainEntity: investmentFaqs.map(({ question, answer }) => ({
+                  '@type': 'Question',
+                  name: question,
+                  acceptedAnswer: { '@type': 'Answer', text: answer },
+                })),
+              },
+            ],
+          }),
+        }}
+      />
     </div>
   );
 }
