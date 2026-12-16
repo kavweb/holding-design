@@ -33,7 +33,7 @@ export const homeSeo: PageSeo = {
   path: '/',
   title: `${SITE_NAME} | هلدینگ سرمایه‌گذاری فولاد، صادرات و املاک`,
   description:
-    'گروه صنعتی و سرمایه‌گذاری حسن قاسمی؛ فرصت‌های سرمایه‌گذاری در فولاد، صادرات بین‌المللی، املاک صنعتی و پروژه‌های ساختمانی. بیش از ۲۰ سال تجربه در مشهد.',
+    'گروه صنعتی و سرمایه‌گذاری حسن قاسمی؛ فعالیت در فولاد، صادرات، املاک و سرمایه‌گذاری، همراه با مرکز دانش و آموزش و توسعه محتوای کاربردی برای کسب‌وکارها در مشهد.',
   image: DEFAULT_OG_IMAGE.src,
   imageWidth: DEFAULT_OG_IMAGE.width,
   imageHeight: DEFAULT_OG_IMAGE.height,
@@ -99,6 +99,17 @@ export const pagesSeo: Record<string, PageSeo> = {
     title: `پروژه‌ها و فعالیت‌ها | ${SITE_NAME}`,
     description:
       'پروژه‌های صنعتی و عمرانی، صادراتی و ساختمانی گروه؛ طرح‌های در حال اجرا و تکمیل‌شده با جزئیات فنی و تصاویر.',
+  },
+
+  '/education': {
+    path: '/education',
+    title: `مرکز دانش و آموزش | ${SITE_NAME}`,
+    description:
+      'مرکز دانش و آموزش GIIG با محورهای یادگیری کاربردی در صنعت فولاد، ساختمان و املاک، سرمایه‌گذاری، صادرات و توسعه کسب‌وکار؛ محتوای آموزشی و برنامه‌های مهارت‌افزایی.',
+    image: DEFAULT_OG_IMAGE.src,
+    imageWidth: DEFAULT_OG_IMAGE.width,
+    imageHeight: DEFAULT_OG_IMAGE.height,
+    imageAlt: 'مرکز دانش و آموزش گروه صنعتی و سرمایه‌گذاری حسن قاسمی GIIG',
   },
 
   '/contact': {

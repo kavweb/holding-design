@@ -4,6 +4,18 @@
 
 @theme {
   --font-sans: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+  /* Small global type scale bump: larger labels and body text without scaling layout spacing. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.5625rem;
+  --text-3xl: 1.9375rem;
+  --text-4xl: 2.375rem;
+  --text-5xl: 3.125rem;
+  --text-6xl: 3.875rem;
+  --text-7xl: 4.625rem;
   --color-accent: #c9a227;
   --color-accent-hover: #b8921f;
   --color-accent-light: #e8d48b;
@@ -68,6 +80,8 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
   background-color: var(--bg-body);
   color: var(--text-primary);
   min-height: 100vh;
@@ -473,3 +487,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .investment-orbit-scene .orbit-slot { transition: none; }
 }
+
+/* Mobile type ramp: keep the increase modest so narrow layouts remain comfortable. */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: .8rem;
+    --text-sm: .925rem;
+    --text-base: 1.05rem;
+    --text-lg: 1.1625rem;
+    --text-xl: 1.3rem;
+    --text-2xl: 1.55rem;
+    --text-3xl: 1.92rem;
+    --text-4xl: 2.32rem;
+    --text-5xl: 3.05rem;
+    --text-6xl: 3.8rem;
+    --text-7xl: 4.5rem;
+  }
+  body { font-size: 16.75px; }
+}
+
+/* Bring tiny utility labels up by one pixel too, while preserving their hierarchy. */
+[class~="text-[10px]"] { font-size: 11px; }
+[class~="text-[11px]"] { font-size: 12px; }

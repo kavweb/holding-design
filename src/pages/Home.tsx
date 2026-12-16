@@ -12,6 +12,7 @@ import {
   Target,
   // Layers,
   Briefcase,
+  GraduationCap,
 } from 'lucide-react';
 import { departments } from '../data/content';
 
@@ -20,6 +21,7 @@ const icons: Record<string, ReactNode> = {
   Globe: <Globe className="w-8 h-8" />,
   Building2: <Building2 className="w-8 h-8" />,
   Newspaper: <Newspaper className="w-8 h-8" />,
+  GraduationCap: <GraduationCap className="w-8 h-8" />,
   MapPin: <TrendingUp className="w-8 h-8" />,
 };
 
@@ -66,6 +68,13 @@ const domains3d = [
     subtitle: 'اجرا و راهبری',
     icon: Briefcase,
     path: '/projects',
+  },
+  {
+    id: 'education',
+    title: 'مرکز دانش و آموزش',
+    subtitle: 'یادگیری و توسعه مهارت',
+    icon: GraduationCap,
+    path: '/education',
   },
 ];
 
@@ -368,11 +377,11 @@ export default function Home() {
             حوزه‌های فعالیت
           </h2>
           <p className="text-muted max-w-2xl mx-auto">
-            چهار ستون اصلی گروه: فولاد، صادرات، املاک و اخبار و رویدادهای تخصصی
+            دپارتمان‌های تخصصی گروه در فولاد، صادرات، املاک، سرمایه‌گذاری، رسانه و آموزش
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {departments.slice(0, 6).map((dept) => (
+          {departments.map((dept) => (
             <Link
               key={dept.id}
               to={dept.path}
