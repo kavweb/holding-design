@@ -5,12 +5,18 @@ import About from './pages/About';
 import Steel from './pages/Steel';
 import Export from './pages/Export';
 import RealEstate from './pages/RealEstate';
+import RealEstateListings from './pages/RealEstateListings';
+import RealEstateListingDetail from './pages/RealEstateListingDetail';
 import News from './pages/News';
 import Projects from './pages/Projects';
 import Investment from './pages/Investment';
 import Contact from './pages/Contact';
 import Offices from './pages/Offices';
 import Education from './pages/Education';
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminSteelPrices from './pages/admin/AdminSteelPrices';
+import AdminPropertyPrices from './pages/admin/AdminPropertyPrices';
 
 export default function App() {
   return (
@@ -22,6 +28,8 @@ export default function App() {
           <Route path="/steel" element={<Steel />} />
           <Route path="/export" element={<Export />} />
           <Route path="/realestate" element={<RealEstate />} />
+          <Route path="/realestate/listings" element={<RealEstateListings />} />
+          <Route path="/realestate/listings/:id" element={<RealEstateListingDetail />} />
           <Route path="/news" element={<News />} />
           <Route path="/education" element={<Education />} />
           <Route path="/projects" element={<Projects />} />
@@ -29,6 +37,10 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/offices" element={<Offices />} />
           <Route path="/departments" element={<Home />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/prices/steel" element={<AdminSteelPrices />} />
+          <Route path="/admin/prices/realestate" element={<AdminPropertyPrices />} />
         </Route>
       </Routes>
     </BrowserRouter>
