@@ -158,7 +158,7 @@ function query_listings(array $filters, bool $publicMode = true): array
 
     $whereSql = count($where) ? ('WHERE ' . implode(' AND ', $where)) : '';
 
-    $sort = $filters['sort'] ?? ?? 'newest';
+    $sort = $filters['sort'] ?? 'newest';
     $orderBy = match ($sort) {
         'price_asc' => "($priceExpr) ASC",
         'price_desc' => "($priceExpr) DESC",
