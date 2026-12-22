@@ -8,19 +8,28 @@ export default function AdminLogin() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  if (isAdminAuthenticated()) {
-    return <Navigate to="/admin" replace />;
-  }
+  if (isAdminAuthenticated()) return <Navigate to="/admin" replace />;
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const session = loginAdmin(username, password);
-    if (!session) {
-      setError('نام کاربری یا رمز عبور نادرست است.');
-      return;
+    setError('');
+    setSubmitting(true);
+    try {
+      const session = await loginAdmin(username, password);
+      if (!session) {
+        setError('نام کاربری یا رمز عبور نادرست است.');
+        return;
+      }
+      navigate('/admin', { replace: true });
+    } catch (err) {
+      setError(err instanceof Error && err.message === 'API_BASE_NOT_CONFIGURED'
+        ? 'آدرس API تنظیم نشده است. تنظیمات انتشار را بررسی کنید.'
+        : 'ارتباط با سرور برقرار نشد. آدرس API و وضعیت سرویس را بررسی کنید.');
+    } finally {
+      setSubmitting(false);
     }
-    navigate('/admin', { replace: true });
   };
 
   return (
@@ -34,29 +43,20 @@ export default function AdminLogin() {
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
             <label className="block text-xs text-muted mb-1.5">نام کاربری</label>
-            <input
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              autoComplete="username"
-              className="w-full px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
-            />
+            <input value={username} onChange={(e) => setUsername(e.target.value)}
+              autoComplete="username" required
+              className="w-full px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
           </div>
           <div>
             <label className="block text-xs text-muted mb-1.5">رمز عبور</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              className="w-full px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
-            />
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password" required
+              className="w-full px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
           </div>
           {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
-          <button
-            type="submit"
-            className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition"
-          >
-            ورود
+          <button type="submit" disabled={submitting}
+            className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-bold text-sm transition">
+            {submitting ? 'در حال ورود…' : 'ورود'}
           </button>
         </form>
       </div>
