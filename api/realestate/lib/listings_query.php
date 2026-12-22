@@ -114,7 +114,8 @@ function query_listings(array $filters, bool $publicMode = true): array
         $like = '%' . $filters['q'] . '%';
         $params['q'] = $like;
         $params['q2'] = $like;
-        $params['q3'] = $liken        $params['q4'] = $like;
+        $params['q3'] = $like;
+        $params['q4'] = $like;
         $params['q5'] = $like;
     }
 
@@ -157,7 +158,7 @@ function query_listings(array $filters, bool $publicMode = true): array
 
     $whereSql = count($where) ? ('WHERE ' . implode(' AND ', $where)) : '';
 
-    $sort = $filters['sort'] ?? 'newest';
+    $sort = $filters['sort'] ?? ?? 'newest';
     $orderBy = match ($sort) {
         'price_asc' => "($priceExpr) ASC",
         'price_desc' => "($priceExpr) DESC",
