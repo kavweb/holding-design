@@ -6,7 +6,7 @@ RewriteBase /api/realestate/
 
 # CORS preflight already handled in PHP; skip static files
 RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
+ReiwriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
 # Public listings collection & item
