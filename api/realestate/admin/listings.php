@@ -1,18 +1,18 @@
 <?php
 /**
- * Admin listings API (requires session auth)
+ * Admin listings CMS API (session required)
  *
- * GET    /api/realestate/admin/listings          — all statuses, filters + pagination
- * GET    /api/realestate/admin/listings?id=1
- * PATCH  /api/realestate/admin/listings?id=1     — partial update (status, is_featured, …)
- * POST   /api/realestate/admin/listings          — create minimal listing (optional stretch)
- *
- * Public contract fields preserved on read; write is intentionally limited
- * to fields needed for moderation / featured flag until full CMS is built.
+ * GET    /admin/listings           list (all statuses) + filters + pagination
+ * GET    /admin/listings?id=1      one listing
+ * POST   /admin/listings           create
+ * PUT    /admin/listings?id=1      full update
+ * PATCH  /admin/listings?id=1      partial update (status / featured / title / mobile)
+ * DELETE /admin/listings?id=1      delete
  */
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/lib/bootstrap.php';
+require_once dirname(__DIR__) . '/lib/listings_write.php';
 
 require_admin();
 
@@ -63,7 +63,29 @@ try {
         ]);
     }
 
-    if ($method === 'PATCH' || $method === 'PUT') {
+    if ($method === 'POST') {
+        $body = read_json_body();
+        $result = create_listing($body);
+        if (!$result['ok']) {
+            json_error('validation', $result['error'] ?? 'خطا در ایجاد آگهی', 422);
+        }
+        json_ok(['ok' => true, 'data' => $result['data']], 201);
+    }
+
+    if ($method === 'PUT') {
+        if ($id === null) {
+            json_error('validation', 'شناسه آگهی الزامی است.', 422);
+        }
+        $body = read_json_body();
+        $result = update_listing_full($id, $body);
+        if (!$result['ok']) {
+            $code = ($result['error'] ?? '') === 'آگهی یافت نشد.' ? 404 : 422;
+            json_error($code === 404 ? 'not_found' : 'validation', $result['error'] ?? 'خطا', $code);
+        }
+        json_ok(['ok' => true, 'data' => $result['data']]);
+    }
+
+    if ($method === 'PATCH') {
         if ($id === null) {
             json_error('validation', 'شناسه آگهی الزامی است.', 422);
         }
@@ -85,11 +107,7 @@ try {
 
         if (array_key_exists('isFeatured', $body) || array_key_exists('is_featured', $body)) {
             if (!column_exists('properties', 'is_featured')) {
-                json_error(
-                    'migration_required',
-                    'ستون is_featured وجود ندارد. ابتدا migration 001 را اجرا کنید.',
-                    409
-                );
+                json_error('migration_required', 'ستون is_featured وجود ندارد.', 409);
             }
             $flag = $body['isFeatured'] ?? $body['is_featured'];
             $sets[] = 'is_featured = :is_featured';
@@ -103,7 +121,6 @@ try {
             }
         }
 
-        // Limited title / mobile updates for moderation
         if (isset($body['title']) && is_string($body['title']) && trim($body['title']) !== '') {
             $sets[] = 'title = :title';
             $params['title'] = trim($body['title']);
@@ -118,11 +135,21 @@ try {
         }
 
         $sql = 'UPDATE properties SET ' . implode(', ', $sets) . ' WHERE id = :id';
-        $stmt = db()->prepare($sql);
-        $stmt->execute($params);
+        db()->prepare($sql)->execute($params);
 
         $item = fetch_listing_by_id($id, false);
         json_ok(['ok' => true, 'data' => $item]);
+    }
+
+    if ($method === 'DELETE') {
+        if ($id === null) {
+            json_error('validation', 'شناسه آگهی الزامی است.', 422);
+        }
+        $result = delete_listing($id);
+        if (!$result['ok']) {
+            json_error('not_found', $result['error'] ?? 'یافت نشد', 404);
+        }
+        json_ok(['ok' => true]);
     }
 
     json_error('method_not_allowed', 'متد پشتیبانی نمی‌شود.', 405);
