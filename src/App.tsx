@@ -15,6 +15,8 @@ import Offices from './pages/Offices';
 import Education from './pages/Education';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminListings from './pages/admin/AdminListings';
+import AdminListingForm from './pages/admin/AdminListingForm';
 import AdminSteelPrices from './pages/admin/AdminSteelPrices';
 import AdminPropertyPrices from './pages/admin/AdminPropertyPrices';
 
@@ -39,6 +41,9 @@ export default function App() {
           <Route path="/departments" element={<Home />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/listings" element={<AdminListings />} />
+          <Route path="/admin/listings/new" element={<AdminListingForm />} />
+          <Route path="/admin/listings/:id" element={<AdminListingForm />} />
           <Route path="/admin/prices/steel" element={<AdminSteelPrices />} />
           <Route path="/admin/prices/realestate" element={<AdminPropertyPrices />} />
         </Route>

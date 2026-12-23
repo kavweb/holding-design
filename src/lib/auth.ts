@@ -60,3 +60,7 @@ export function getAdminSession(): AdminSession | null {
 export function isAdminAuthenticated(): boolean {
   return getAdminSession() !== null;
 }
+
+export function getAdminUser(): string | null {
+  return getAdminSession()?.user ?? null;
+}
