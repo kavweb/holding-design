@@ -1,40 +1,45 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Building2 } from 'lucide-react';
-import { fetchListings } from '../../lib/api';
+import { Building2, ArrowLeft, Loader2 } from 'lucide-react';
 import type { PropertyListing } from '../../types/listings';
+import { fetchFeaturedListings } from '../../lib/api';
 import ListingCard from './ListingCard';
 
-/** نمایش کوتاه آگهی‌ها در صفحه دپارتمان املاک */
-export default function ListingsPreview({ limit = 3 }: { limit?: number }) {
+export default function ListingsPreview() {
   const [items, setItems] = useState<PropertyListing[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchListings({}).then((res) => {
-      setItems(res.items.slice(0, limit));
-      setLoading(false);
-    });
-  }, [limit]);
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      const data = await fetchFeaturedListings(4);
+      if (!cancelled) {
+        setItems(data);
+        setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" aria-labelledby="listings-preview-title">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+    <section className="mt-16 md:mt-20">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-medium mb-2">
+          <div className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 text-sm font-medium mb-2">
             <Building2 className="w-4 h-4" />
             آگهی‌های منتخب
           </div>
-          <h2 id="listings-preview-title" className="text-2xl md:text-3xl font-bold text-primary mb-2">
-            آخرین فرصت‌های ملکی
-          </h2>
-          <p className="text-sm text-muted max-w-xl">
-            نمونه‌ای از آگهی‌های فعال املاک مشهد و سایر مناطق؛ برای جست‌وجو و فیلتر کامل وارد فهرست شوید.
+          <h2 className="text-2xl md:text-3xl font-bold text-primary">فرصت‌های ملکی پیشنهادی</h2>
+          <p className="text-muted mt-2 max-w-xl text-sm md:text-base">
+            گزیده‌ای از آگهی‌های فعال در مشهد و حومه — برای مشاهده همه آگهی‌ها و فیلتر پیشرفته به صفحه لیست مراجعه کنید.
           </p>
         </div>
         <Link
           to="/realestate/listings"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-medium text-sm hover:bg-amber-400 transition shrink-0"
         >
           مشاهده همه آگهی‌ها
           <ArrowLeft className="w-4 h-4" />
@@ -42,19 +47,18 @@ export default function ListingsPreview({ limit = 3 }: { limit?: number }) {
       </div>
 
       {loading ? (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {Array.from({ length: limit }).map((_, i) => (
-            <div key={i} className="h-72 rounded-2xl bg-card border border-theme animate-pulse" />
-          ))}
+        <div className="flex items-center justify-center py-16 text-muted gap-2">
+          <Loader2 className="w-5 h-5 animate-spin" />
+          در حال بارگذاری آگهی‌ها...
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-theme bg-card p-8 text-center text-sm text-muted">
-          هنوز آگهی فعالی برای نمایش وجود ندارد.
+        <div className="rounded-2xl border border-theme bg-card p-8 text-center text-muted">
+          در حال حاضر آگهی فعالی برای نمایش وجود ندارد.
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} compact />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {items.map((item) => (
+            <ListingCard key={item.id} listing={item} compact />
           ))}
         </div>
       )}

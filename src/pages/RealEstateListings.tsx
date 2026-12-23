@@ -1,51 +1,44 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2 } from 'lucide-react';
+import { Building2, ArrowRight, Loader2 } from 'lucide-react';
+import type { ListingFiltersState, PropertyListing } from '../types/listings';
+import { defaultListingFilters } from '../types/listings';
+import { fetchListings } from '../lib/api';
 import ListingCard from '../components/listings/ListingCard';
 import ListingFilters from '../components/listings/ListingFilters';
-import { fetchListings, isApiConfigured } from '../lib/api';
-import type { ListingFiltersState, PropertyListing } from '../types/listings';
-
-const initialFilters: ListingFiltersState = {
-  q: '',
-  dealType: '',
-  propertyType: '',
-  city: '',
-  minPrice: '',
-  maxPrice: '',
-};
 
 export default function RealEstateListings() {
-  const [filters, setFilters] = useState<ListingFiltersState>(initialFilters);
+  const [filters, setFilters] = useState<ListingFiltersState>({ ...defaultListingFilters });
   const [items, setItems] = useState<PropertyListing[]>([]);
   const [loading, setLoading] = useState(true);
-  const [source, setSource] = useState<'api' | 'mock'>('mock');
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    const t = window.setTimeout(() => {
-      fetchListings(filters).then((res) => {
-        if (cancelled) return;
-        setItems(res.items);
-        setSource(res.source);
+    const t = setTimeout(async () => {
+      setLoading(true);
+      const data = await fetchListings(filters);
+      if (!cancelled) {
+        setItems(data);
         setLoading(false);
-      });
-    }, 200);
+      }
+    }, 180);
     return () => {
       cancelled = true;
-      window.clearTimeout(t);
+      clearTimeout(t);
     };
   }, [filters]);
 
-  const cities = useMemo(() => {
-    const set = new Set(items.map((i) => i.city));
-    return Array.from(set);
+  const districts = useMemo(() => {
+    const set = new Set(
+      items.map((i) => i.district).filter((d): d is string => Boolean(d))
+    );
+    ['الهیه', 'سجاد', 'احمدآباد', 'قاسم‌آباد', 'معلم', 'پیروزی', 'طرقبه'].forEach((d) => set.add(d));
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'fa'));
   }, [items]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-      <div className="mb-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+      <div className="mb-8">
         <Link
           to="/realestate"
           className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-amber-600 dark:hover:text-amber-400 transition mb-4"
@@ -53,56 +46,43 @@ export default function RealEstateListings() {
           <ArrowRight className="w-4 h-4" />
           بازگشت به دپارتمان املاک
         </Link>
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-medium mb-2">
-              <Building2 className="w-4 h-4" />
-              آگهی‌های املاک GIIG
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-primary mb-2">
-              جست‌وجو و مشاهده آگهی‌های ملکی
-            </h1>
-            <p className="text-sm text-muted max-w-2xl">
-              املاک مشهد و سایر مناطق؛ فیلتر بر اساس نوع معامله، نوع ملک، شهر و بازه قیمت.
-            </p>
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center">
+            <Building2 className="w-5 h-5" />
           </div>
-          {!isApiConfigured() && (
-            <span className="text-[11px] px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400">
-              نمایش با داده نمونه (API متصل نیست)
-            </span>
-          )}
-          {isApiConfigured() && source === 'api' && (
-            <span className="text-[11px] px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400">
-              متصل به سرور
-            </span>
-          )}
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold text-primary">آگهی‌های املاک</h1>
+            <p className="text-sm text-muted">جستجو، فیلتر و مشاهده جزئیات ملک‌های فعال در مشهد و حومه</p>
+          </div>
         </div>
       </div>
 
       <div className="mb-8">
-        <ListingFilters value={filters} onChange={setFilters} cities={cities.length ? cities : ['مشهد']} />
+        <ListingFilters value={filters} onChange={setFilters} districts={districts} />
+      </div>
+
+      <div className="flex items-center justify-between mb-5">
+        <p className="text-sm text-muted">
+          {loading ? '...' : `${new Intl.NumberFormat('fa-IR').format(items.length)} آگهی`}
+        </p>
       </div>
 
       {loading ? (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-72 rounded-2xl bg-card border border-theme animate-pulse" />
-          ))}
+        <div className="flex items-center justify-center py-20 text-muted gap-2">
+          <Loader2 className="w-5 h-5 animate-spin" />
+          در حال بارگذاری...
         </div>
       ) : items.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl bg-card border border-theme">
-          <p className="text-primary font-medium mb-1">آگهی‌ای با این فیلتر پیدا نشد</p>
-          <p className="text-sm text-muted">فیلترها را تغییر دهید یا بعداً دوباره سر بزنید.</p>
+        <div className="rounded-2xl border border-theme bg-card p-10 text-center">
+          <p className="text-primary font-medium mb-1">آگهی‌ای با این فیلترها پیدا نشد</p>
+          <p className="text-sm text-muted">فیلترها را تغییر دهید یا پاک کنید.</p>
         </div>
       ) : (
-        <>
-          <p className="text-sm text-muted mb-4">{items.length} آگهی</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {items.map((listing) => (
-              <ListingCard key={listing.id} listing={listing} />
-            ))}
-          </div>
-        </>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {items.map((item) => (
+            <ListingCard key={item.id} listing={item} />
+          ))}
+        </div>
       )}
     </div>
   );
