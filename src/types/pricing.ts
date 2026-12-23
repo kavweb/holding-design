@@ -1,28 +1,26 @@
-/** قیمت‌گذاری آهن و املاک — برای پنل ادمین */
 export interface SteelPriceRow {
-  id: number | string;
+  id: string;
   productName: string;
   grade?: string;
   size?: string;
   unit: string;
   price: number;
-  currency?: string;
   changePercent?: number;
-  updatedAt?: string;
-  isActive?: boolean;
+  updatedAt: string;
+  isActive: boolean;
+  notes?: string;
 }
 
 export interface PropertyPriceIndexRow {
-  id: number | string;
+  id: string;
+  district: string;
   city: string;
-  region?: string;
   propertyType: string;
-  unit: string;
-  minPrice?: number;
-  maxPrice?: number;
-  avgPrice?: number;
-  currency?: string;
-  note?: string;
-  updatedAt?: string;
-  isActive?: boolean;
+  avgPricePerMeter: number;
+  minPricePerMeter?: number;
+  maxPricePerMeter?: number;
+  sampleCount?: number;
+  updatedAt: string;
+  isActive: boolean;
+  notes?: string;
 }
