@@ -30,30 +30,30 @@ export default function ListingFilters({ value, onChange, districts = [] }: Prop
     value.bedrooms;
 
   return (
-    <div className="rounded-2xl bg-card border border-theme p-4 md:p-5 space-y-4">
+    <div className="w-full min-w-0 rounded-2xl bg-card border border-theme p-4 md:p-5 space-y-4">
       <div className="flex items-center gap-2 text-primary font-semibold">
         <Filter className="w-4 h-4 text-amber-500" />
         جستجو و فیلتر آگهی‌ها
       </div>
 
-      <div className="relative">
+      <div className="relative min-w-0">
         <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
         <input
           type="search"
           placeholder="جستجو در عنوان، محله، توضیحات..."
           value={value.q}
           onChange={(e) => set('q', e.target.value)}
-          className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary placeholder:text-muted focus:outline-none focus:border-amber-500/50"
+          className="block w-full min-w-0 min-h-11 pr-10 pl-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary placeholder:text-muted focus:outline-none focus:border-amber-500/50"
         />
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <label className="block text-xs text-muted space-y-1">
+      <div className="grid grid-cols-1 min-w-0 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>نوع ملک</span>
           <select
             value={value.type}
             onChange={(e) => set('type', e.target.value as ListingFiltersState['type'])}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
           >
             <option value="all">همه</option>
             {Object.entries(PROPERTY_TYPE_LABELS).map(([k, label]) => (
@@ -62,12 +62,12 @@ export default function ListingFilters({ value, onChange, districts = [] }: Prop
           </select>
         </label>
 
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>نوع واگذاری</span>
           <select
             value={value.listingType}
             onChange={(e) => set('listingType', e.target.value as ListingFiltersState['listingType'])}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
           >
             <option value="all">همه</option>
             {Object.entries(LISTING_TYPE_LABELS).map(([k, label]) => (
@@ -76,12 +76,12 @@ export default function ListingFilters({ value, onChange, districts = [] }: Prop
           </select>
         </label>
 
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>منطقه</span>
           <select
             value={value.district}
             onChange={(e) => set('district', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50"
           >
             <option value="">همه</option>
             {districts.map((d) => (
@@ -90,35 +90,35 @@ export default function ListingFilters({ value, onChange, districts = [] }: Prop
           </select>
         </label>
 
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>محله</span>
           <input
             value={value.neighborhood}
             onChange={(e) => set('neighborhood', e.target.value)}
             placeholder="مثلاً الهیه"
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary placeholder:text-muted focus:outline-none focus:border-amber-500/50"
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary placeholder:text-muted focus:outline-none focus:border-amber-500/50"
           />
         </label>
 
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>حداقل قیمت</span>
           <input type="number" value={value.minPrice} onChange={(e) => set('minPrice', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
         </label>
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>حداکثر قیمت</span>
           <input type="number" value={value.maxPrice} onChange={(e) => set('maxPrice', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
         </label>
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>حداقل متراژ</span>
           <input type="number" value={value.minArea} onChange={(e) => set('minArea', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
         </label>
-        <label className="block text-xs text-muted space-y-1">
+        <label className="block min-w-0 text-xs text-muted space-y-1">
           <span>حداقل خواب</span>
           <input type="number" value={value.bedrooms} onChange={(e) => set('bedrooms', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
+            className="w-full min-w-0 min-h-11 px-3 py-2 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50" />
         </label>
       </div>
 
