@@ -118,6 +118,8 @@ export async function fetchFeaturedListings(limit = 4): Promise<PropertyListing[
       .filter((listing) => listing.isFeatured === true && listing.status === 'published')
       .slice(0, limit);
   }
+  // Avoid exposing demo listings on a configured production API outage.
+  if (API_BASE) return [];
   return mockListings.filter((listing) => listing.isFeatured === true && listing.status === 'published').slice(0, limit);
 }
 
