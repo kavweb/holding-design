@@ -113,8 +113,12 @@ export async function fetchFeaturedListings(limit = 4): Promise<PropertyListing[
   const data = await apiFetch<ListingsPage>(
     `/listings${buildQuery({ featured: '1', perPage: limit, sort: 'featured' })}`
   );
-  if (data?.data) return data.data.slice(0, limit);
-  return mockListings.filter((l) => l.isFeatured && l.status === 'published').slice(0, limit);
+  if (data?.data) {
+    return data.data
+      .filter((listing) => listing.isFeatured === true && listing.status === 'published')
+      .slice(0, limit);
+  }
+  return mockListings.filter((listing) => listing.isFeatured === true && listing.status === 'published').slice(0, limit);
 }
 
 export async function fetchSteelPrices(): Promise<SteelPriceRow[]> {

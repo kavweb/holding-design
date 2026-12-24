@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import ListingsPreview from '../components/listings/ListingsPreview';
 import { SITE_URL, pagesSeo } from '../data/seo';
 import {
   ArrowLeft,
@@ -373,7 +374,12 @@ export default function RealEstate() {
         </div>
       </section>
 
-      {/* ========== 03 جست‌وجو (پیش‌نمایش) ========== */}
+      {/* ========== 03 آگهی‌های منتخب ========== */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ListingsPreview />
+      </div>
+
+      {/* ========== 04 جست‌وجوی قدیمی (نمایشی، غیرفعال) ========== */}
       {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="rounded-2xl bg-card border border-theme p-6 md:p-8 shadow-card">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">

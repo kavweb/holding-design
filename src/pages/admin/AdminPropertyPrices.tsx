@@ -6,20 +6,27 @@ import { fetchPropertyPriceIndex, isApiConfigured, savePropertyPriceIndex } from
 import type { PropertyPriceIndexRow } from '../../types/pricing';
 
 export default function AdminPropertyPrices() {
-  if (!isAdminAuthenticated()) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
+  const authenticated = isAdminAuthenticated();
   const [rows, setRows] = useState<PropertyPriceIndexRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
+    if (!authenticated) return;
+    let cancelled = false;
     fetchPropertyPriceIndex().then((data) => {
+      if (cancelled) return;
       setRows(data);
       setLoading(false);
     });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [authenticated]);
+
+  if (!authenticated) {
+    return <Navigate to="/admin/login" replace />;
+  }
 
   const updateRow = (id: string, field: keyof PropertyPriceIndexRow, value: string) => {
     setRows((prev) =>
