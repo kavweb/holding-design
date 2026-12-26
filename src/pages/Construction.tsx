@@ -1,31 +1,47 @@
-import type { FormEvent } from 'react';
+import { useEffect, useRef } from 'react';
+import type { CSSProperties, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowDownLeft,
   BadgeCheck,
+  Briefcase,
   Building2,
   Check,
   ClipboardCheck,
   DraftingCompass,
   Factory,
   FileCheck2,
+  Globe,
+  GraduationCap,
   Handshake,
   HardHat,
   Hammer,
   Home,
   Layers3,
   MapPin,
+  Newspaper,
   Paintbrush,
   Ruler,
   ShieldCheck,
   Sparkles,
   Trees,
+  TrendingUp,
   Wrench,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 const steelStoreUrl = 'https://kaveh-store.vercel.app/s/giig-invest';
+
+const otherDepartments = [
+  { id: 'steel', title: 'فولاد و صنعت', icon: Factory, path: '/steel' },
+  { id: 'realestate', title: 'املاک', icon: Building2, path: '/realestate' },
+  { id: 'investment', title: 'سرمایه‌گذاری', icon: TrendingUp, path: '/investment' },
+  { id: 'export', title: 'صادرات', icon: Globe, path: '/export' },
+  { id: 'news', title: 'رسانه', icon: Newspaper, path: '/news' },
+  { id: 'projects', title: 'پروژه‌ها', icon: Briefcase, path: '/projects' },
+  { id: 'education', title: 'دانش و آموزش', icon: GraduationCap, path: '/education' },
+];
 
 type Service = {
   title: string;
@@ -185,6 +201,29 @@ function submitInquiry(event: FormEvent<HTMLFormElement>) {
 }
 
 export default function Construction() {
+  const n = otherDepartments.length;
+  const multiArc = n > 6;
+  const desktopCardSize = multiArc ? 72 : 82;
+  const desktopOrbitRadius = multiArc
+    ? 220
+    : n > 1
+      ? Math.max(160, Math.ceil((desktopCardSize * Math.SQRT2 + 8) / (2 * Math.sin(Math.PI / (2 * (n - 1))))))
+      : 160;
+  const desktopOrbitHeight = desktopOrbitRadius * 2 + desktopCardSize + 32;
+  const arcAngleStep = n > 1 ? 180 / (n - 1) : 0;
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = sceneRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => element.classList.toggle('in-view', entry.isIntersecting),
+      { threshold: 0.25 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div>
       <section
@@ -260,6 +299,92 @@ export default function Construction() {
               <div><h3 className="mb-1 font-semibold text-primary">{title}</h3><p className="text-sm leading-6 text-muted">{desc}</p></div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8" aria-labelledby="construction-network-title">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="order-2 space-y-4 lg:order-1">
+            <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
+              <Sparkles className="h-4 w-4" /> هم‌افزایی دپارتمان‌های GIIG
+            </p>
+            <h2 id="construction-network-title" className="text-2xl font-bold leading-snug text-primary md:text-3xl">
+              از مصالح و ملک تا سرمایه‌گذاری و توسعهٔ پروژه
+            </h2>
+            <p className="leading-7 text-secondary">
+              دپارتمان ساختمان در کنار فولاد و ملزومات فلزی، املاک، سرمایه‌گذاری و دیگر بخش‌های گروه کار می‌کند. این پیوندها برای هماهنگی فرصت‌ها و نیازهای پروژه‌اند؛ دامنهٔ هر همکاری جداگانه بررسی می‌شود.
+            </p>
+            <p className="text-sm leading-7 text-muted">
+              دپارتمان فعال در این صفحه مشخص است؛ کارت‌های اطراف لوگو برای رفتن به دیگر دپارتمان‌های GIIG هستند.
+            </p>
+          </div>
+
+          <div className="order-1 relative lg:order-2">
+            <div className="inv-stage">
+              <div className="inv-stage-featured">
+                <div className="inv-featured-card">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30 md:h-16 md:w-16">
+                    <HardHat className="h-7 w-7 md:h-8 md:w-8" />
+                  </div>
+                  <p className="mb-1 text-[11px] font-medium tracking-wide text-amber-600 dark:text-amber-400">دپارتمان فعلی</p>
+                  <h3 className="mb-2 text-lg font-extrabold leading-snug text-primary md:text-xl">ساختمان، عمران و توسعه پروژه‌ها</h3>
+                  <p className="mb-4 text-xs leading-6 text-muted md:text-sm">ساخت، مشارکت، بازسازی و هماهنگی توسعه پروژه</p>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+                    صفحهٔ فعال
+                  </span>
+                </div>
+              </div>
+
+              <nav className="inv-stage-orbit relative flex items-center justify-center" aria-label="پیوند به دیگر دپارتمان‌های GIIG">
+                <div
+                  ref={sceneRef}
+                  className={`scene-3d investment-orbit-scene construction-orbit-scene ${multiArc ? 'investment-orbit-many' : ''}`}
+                  style={{
+                    '--desktop-radius': `${desktopOrbitRadius}px`,
+                    '--desktop-height': `${desktopOrbitHeight}px`,
+                  } as CSSProperties}
+                >
+                  <div className="orbit-shadow" aria-hidden="true" />
+                  {otherDepartments.map((department, index) => {
+                    const Icon = department.icon;
+                    return (
+                      <Link
+                        key={department.id}
+                        to={department.path}
+                        aria-label={`رفتن به دپارتمان ${department.title}`}
+                        className={`orbit-slot ${multiArc ? (index % 2 === 0 ? 'investment-lane-outer' : 'investment-lane-inner') : ''}`}
+                        style={{
+                          '--i': index,
+                          '--angle': `${-90 - index * arcAngleStep}deg`,
+                          '--mobile-angle': `${index * arcAngleStep}deg`,
+                        } as CSSProperties}
+                      >
+                        <div className="orbit-card group">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/15 text-amber-600 transition group-hover:bg-amber-500/25 dark:text-amber-400 md:h-10 md:w-10">
+                            <Icon className="h-5 w-5 md:h-6 md:w-6" />
+                          </div>
+                          <span className="text-center text-[11px] font-bold leading-tight text-primary md:text-xs">{department.title}</span>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                  <div className="orbit-core">
+                    <span className="orbit-glow" aria-hidden="true" />
+                    <img
+                      src="/logo.webp"
+                      alt="لوگوی گروه صنعتی و سرمایه‌گذاری حسن قاسمی"
+                      width="220"
+                      height="220"
+                      loading="lazy"
+                      decoding="async"
+                      className="orbit-logo h-[120px] w-[120px] md:h-[176px] md:w-[176px] lg:h-[208px] lg:w-[208px]"
+                    />
+                  </div>
+                </div>
+                <div aria-hidden="true" className="absolute -z-10 left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/10 blur-3xl" />
+              </nav>
+            </div>
+          </div>
         </div>
       </section>
 
