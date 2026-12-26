@@ -1,62 +1,74 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Building2 } from 'lucide-react';
-import { fetchListings } from '../../lib/api';
+import { ArrowLeft, Star } from 'lucide-react';
+import { fetchFeaturedListings } from '../../lib/api';
 import type { PropertyListing } from '../../types/listings';
 import ListingCard from './ListingCard';
 
-/** نمایش کوتاه آگهی‌ها در صفحه دپارتمان املاک */
-export default function ListingsPreview({ limit = 3 }: { limit?: number }) {
+/** نمایش آگهی‌های ستاره‌دار در صفحه دپارتمان املاک */
+export default function ListingsPreview({ limit = 4 }: { limit?: number }) {
   const [items, setItems] = useState<PropertyListing[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchListings({}).then((res) => {
-      setItems(res.items.slice(0, limit));
+    let cancelled = false;
+
+    fetchFeaturedListings(limit).then((result) => {
+      if (cancelled) return;
+      setItems(result.items);
       setLoading(false);
     });
+
+    return () => {
+      cancelled = true;
+    };
   }, [limit]);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" aria-labelledby="listings-preview-title">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-        <div>
-          <div className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-medium mb-2">
-            <Building2 className="w-4 h-4" />
-            آگهی‌های منتخب
-          </div>
-          <h2 id="listings-preview-title" className="text-2xl md:text-3xl font-bold text-primary mb-2">
-            آخرین فرصت‌های ملکی
-          </h2>
-          <p className="text-sm text-muted max-w-xl">
-            نمونه‌ای از آگهی‌های فعال املاک مشهد و سایر مناطق؛ برای جست‌وجو و فیلتر کامل وارد فهرست شوید.
-          </p>
+    <section
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16"
+      aria-labelledby="listings-preview-title"
+    >
+      <div className="mb-8">
+        <div className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 text-sm font-medium mb-2">
+          <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+          آگهی‌های ویژه
         </div>
-        <Link
-          to="/realestate/listings"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition shrink-0"
-        >
-          مشاهده همه آگهی‌ها
-          <ArrowLeft className="w-4 h-4" />
-        </Link>
+        <h2 id="listings-preview-title" className="text-2xl md:text-3xl font-bold text-primary mb-2">
+          فرصت‌های ملکی منتخب
+        </h2>
+        <p className="text-sm text-muted max-w-xl">
+          آگهی‌هایی که توسط مدیریت هلدینگ به‌عنوان موارد ویژه انتخاب شده‌اند.
+        </p>
       </div>
 
       {loading ? (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {Array.from({ length: limit }).map((_, i) => (
             <div key={i} className="h-72 rounded-2xl bg-card border border-theme animate-pulse" />
           ))}
         </div>
       ) : items.length === 0 ? (
         <div className="rounded-2xl border border-theme bg-card p-8 text-center text-sm text-muted">
-          هنوز آگهی فعالی برای نمایش وجود ندارد.
+          در حال حاضر آگهی ویژه‌ای برای نمایش وجود ندارد.
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} compact />
-          ))}
-        </div>
+        <>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {items.map((listing) => (
+              <ListingCard key={listing.id} listing={listing} compact />
+            ))}
+          </div>
+          <div className="flex justify-center mt-8">
+            <Link
+              to="/realestate/listings"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition"
+            >
+              نمایش بیشتر
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+          </div>
+        </>
       )}
     </section>
   );
