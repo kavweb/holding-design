@@ -11,6 +11,7 @@ import {
   Shield,
   Factory,
 } from 'lucide-react';
+import { usePageSeo } from '../hooks/usePageSeo';
 import {
   constructionDept,
   constructionServices,
@@ -19,6 +20,7 @@ import {
   constructionProcess,
   constructionStandards,
   portfolioCategories,
+  constructionSeo,
 } from '../data/construction';
 
 function useReveal() {
@@ -66,6 +68,56 @@ function Reveal({
 }
 
 export default function Construction() {
+  usePageSeo({
+    title: constructionSeo.title,
+    description: constructionSeo.description,
+    keywords: constructionSeo.keywords,
+    canonicalPath: constructionSeo.canonicalPath,
+    image: 'https://www.giig-invest.ir' + constructionDept.coverImage,
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'ساختمان، عمران و توسعه پروژه‌ها — حسن قاسمی',
+        alternateName: 'GIIG Construction & Civil Engineering',
+        description: constructionSeo.description,
+        provider: {
+          '@type': 'Organization',
+          name: 'گروه صنعتی و سرمایه‌گذاری حسن قاسمی',
+          url: 'https://www.giig-invest.ir/',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'مشهد',
+            addressRegion: 'خراسان رضوی',
+            addressCountry: 'IR',
+          },
+        },
+        areaServed: { '@type': 'City', name: 'مشهد' },
+        serviceType: [
+          'مشارکت در ساخت',
+          'پیمانکاری ساختمان',
+          'بازسازی و نوسازی',
+          'ساخت ویلا',
+          'مدیریت پیمان',
+        ],
+        url: 'https://www.giig-invest.ir/construction',
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://www.giig-invest.ir/' },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'ساختمان و عمران',
+            item: 'https://www.giig-invest.ir/construction',
+          },
+        ],
+      },
+    ],
+  });
+
   return (
     <div className="overflow-x-hidden">
       <section className="relative min-h-[52vh] md:min-h-[58vh] flex items-end">
@@ -77,16 +129,16 @@ export default function Construction() {
         <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-28 md:pb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-medium mb-4">
             <HardHat className="w-3.5 h-3.5" />
-            دپارتمان شماره ۲ · GIIG
+            دپارتمان شماره ۲ · گروه صنعتی و سرمایه‌گذاری حسن قاسمی
           </div>
           <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight max-w-3xl">
-            {constructionDept.title}
+            {constructionSeo.h1}
           </h1>
           <p className="mt-2 text-amber-400/90 text-sm md:text-base tracking-wide">
             {constructionDept.titleEn}
           </p>
           <p className="mt-4 text-slate-200/90 max-w-2xl text-sm md:text-base leading-relaxed">
-            {constructionDept.slogan}
+            {constructionSeo.lead}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {constructionCtas.map((c) => (
@@ -119,9 +171,9 @@ export default function Construction() {
             </div>
             <div className="grid sm:grid-cols-3 gap-3">
               {[
-                { icon: Handshake, t: 'مشارکت با مالک' },
-                { icon: Building2, t: 'ساخت و توسعه' },
-                { icon: Hammer, t: 'بازسازی و تکمیل' },
+                { icon: Handshake, t: 'مشارکت در ساخت مشهد' },
+                { icon: Building2, t: 'پیمانکاری ساختمان' },
+                { icon: Hammer, t: 'بازسازی و نوسازی' },
               ].map(({ icon: Icon, t }) => (
                 <div key={t} className="rounded-2xl border border-theme bg-card p-5 text-center hover:border-amber-500/40 transition group">
                   <div className="w-11 h-11 mx-auto rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-3 group-hover:scale-110 transition">
@@ -152,7 +204,7 @@ export default function Construction() {
                     <article className="h-full rounded-2xl border border-theme bg-card overflow-hidden hover:border-amber-500/35 transition group">
                       {svc.image && (
                         <div className="relative h-40 overflow-hidden">
-                          <img src={svc.image} alt={svc.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+                          <img src={svc.image} alt={`${svc.title} — حسن قاسمی مشهد`} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
                           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
                         </div>
                       )}
@@ -187,7 +239,7 @@ export default function Construction() {
           <Reveal>
             <div className="flex items-center gap-2 mb-2 text-amber-600 dark:text-amber-400 text-sm font-medium">
               <ClipboardList className="w-4 h-4" />
-              مسیر مشارکت در ساخت
+              مسیر مشارکت در ساخت مشهد
             </div>
             <h2 className="text-2xl font-bold text-primary mb-8">از بررسی ملک تا تحویل واحد</h2>
           </Reveal>
@@ -206,7 +258,7 @@ export default function Construction() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
         <Reveal>
-          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">سوابق و پروژه‌های GIIG</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">سوابق و پروژه‌های ساختمانی حسن قاسمی</h2>
           <p className="text-muted text-sm mb-8 max-w-2xl">
             فقط پروژه‌هایی که واقعاً اجرا شده یا نقش مستند در آن‌ها داشته‌اید به‌عنوان نمونه‌کار نمایش داده می‌شوند.
           </p>
@@ -252,7 +304,7 @@ export default function Construction() {
       <section className="bg-slate-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <h2 className="text-2xl font-bold mb-3">دعوت به همکاری</h2>
+            <h2 className="text-2xl font-bold mb-3">دعوت به همکاری با حسن قاسمی در مشهد</h2>
             <p className="text-slate-300 text-sm leading-relaxed mb-6">{constructionDept.invite}</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/contact?topic=construction" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-medium text-sm hover:bg-amber-400 transition">
