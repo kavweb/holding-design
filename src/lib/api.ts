@@ -83,6 +83,25 @@ export async function fetchListings(
   return { items: filterLocal(mockListings, filters), source: 'mock' };
 }
 
+/** دریافت فقط آگهی‌های منتشرشده‌ای که ادمین ستاره‌دار کرده است. */
+export async function fetchFeaturedListings(
+  limit = 4,
+): Promise<{ items: PropertyListing[]; source: 'api' | 'mock' }> {
+  const data = await apiGet<{ items?: PropertyListing[]; data?: PropertyListing[] }>(
+    `/listings?featured=1&sort=featured&limit=${encodeURIComponent(String(limit))}`,
+  );
+
+  if (data) {
+    const items = data.items ?? data.data ?? (Array.isArray(data) ? (data as PropertyListing[]) : []);
+    return { items: items.filter((item) => item.isFeatured && item.status === 'published').slice(0, limit), source: 'api' };
+  }
+
+  return {
+    items: mockListings.filter((item) => item.isFeatured && item.status === 'active').slice(0, limit),
+    source: 'mock',
+  };
+}
+
 export async function fetchListingById(
   id: string,
 ): Promise<{ item: PropertyListing | null; source: 'api' | 'mock' }> {
