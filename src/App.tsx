@@ -1,8 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
 import Steel from './pages/Steel';
+const Construction = lazy(() => import('./pages/Construction'));
 import Export from './pages/Export';
 import RealEstate from './pages/RealEstate';
 import RealEstateListings from './pages/RealEstateListings';
@@ -28,6 +30,14 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/steel" element={<Steel />} />
+          <Route
+            path="/construction"
+            element={
+              <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-20 text-center text-muted">در حال بارگذاری دپارتمان ساختمان...</div>}>
+                <Construction />
+              </Suspense>
+            }
+          />
           <Route path="/export" element={<Export />} />
           <Route path="/realestate" element={<RealEstate />} />
           <Route path="/realestate/listings" element={<RealEstateListings />} />

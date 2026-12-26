@@ -1,7 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, Loader2, Save } from 'lucide-react';
-import type { PropertyListing, PropertyTypeSlug, ListingType, ListingStatus } from '../../types/listings';
+import { ArrowRight, Loader2, Save, ImagePlus, Star, Trash2, Upload } from 'lucide-react';
+import type {
+  PropertyListing,
+  PropertyTypeSlug,
+  ListingType,
+  ListingStatus,
+  PropertyImage,
+} from '../../types/listings';
 import {
   PROPERTY_TYPE_LABELS,
   LISTING_TYPE_LABELS,
@@ -12,6 +18,7 @@ import {
   adminCreateListing,
   adminFetchListingById,
   adminUpdateListing,
+  adminUploadImage,
 } from '../../lib/api';
 import { isAdminAuthenticated } from '../../lib/auth';
 
@@ -123,7 +130,7 @@ function listingToForm(l: PropertyListing): FormState {
   };
 }
 
-function formToPayload(f: FormState): Partial<PropertyListing> {
+function formToPayload(f: FormState, images: PropertyImage[]): Partial<PropertyListing> {
   const num = (s: string) => (s.trim() === '' ? null : Number(s));
   return {
     title: f.title.trim(),
@@ -158,6 +165,7 @@ function formToPayload(f: FormState): Partial<PropertyListing> {
       name: FEATURE_OPTIONS.find((x) => x.slug === slug)?.name ?? slug,
       isAvailable: true,
     })),
+    images,
   };
 }
 
@@ -166,9 +174,13 @@ export default function AdminListingForm() {
   const isNew = !id || id === 'new';
   const navigate = useNavigate();
   const [form, setForm] = useState<FormState>(emptyForm);
+  const [images, setImages] = useState<PropertyImage[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [savedId, setSavedId] = useState<string | null>(isNew ? null : id!);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!isAdminAuthenticated()) navigate('/admin/login', { replace: true });
@@ -182,11 +194,17 @@ export default function AdminListingForm() {
       const item = await adminFetchListingById(id!);
       if (!cancelled) {
         if (!item) setError('آگهی یافت نشد');
-        else setForm(listingToForm(item));
+        else {
+          setForm(listingToForm(item));
+          setImages(item.images ?? []);
+          setSavedId(String(item.id));
+        }
         setLoading(false);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [id, isNew]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -202,6 +220,55 @@ export default function AdminListingForm() {
     }));
   };
 
+  const onPickFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setError('');
+    setUploading(true);
+    const next: PropertyImage[] = [...images];
+    for (const file of Array.from(files)) {
+      if (!file.type.startsWith('image/')) {
+        setError('فقط فایل تصویر مجاز است.');
+        continue;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        setError('حجم هر تصویر حداکثر ۵ مگابایت است.');
+        continue;
+      }
+      const res = await adminUploadImage(file, {
+        listingId: savedId ?? undefined,
+        isCover: next.length === 0,
+      });
+      if (!res.ok || !res.data) {
+        setError(res.message || 'آپلود ناموفق');
+        break;
+      }
+      next.push({
+        id: res.data.id ?? undefined,
+        path: res.data.path,
+        url: res.data.url,
+        alt: res.data.alt ?? file.name,
+        isCover: Boolean(res.data.isCover) || next.length === 0,
+        sortOrder: res.data.sortOrder ?? next.length,
+      });
+    }
+    if (next.length && !next.some((i) => i.isCover)) next[0].isCover = true;
+    setImages(next);
+    setUploading(false);
+    if (fileRef.current) fileRef.current.value = '';
+  };
+
+  const setCover = (path: string) => {
+    setImages((prev) => prev.map((img) => ({ ...img, isCover: img.path === path })));
+  };
+
+  const removeImage = (path: string) => {
+    setImages((prev) => {
+      const filtered = prev.filter((img) => img.path !== path);
+      if (filtered.length && !filtered.some((i) => i.isCover)) filtered[0].isCover = true;
+      return filtered;
+    });
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -210,10 +277,11 @@ export default function AdminListingForm() {
       return;
     }
     setSaving(true);
-    const payload = formToPayload(form);
-    const res = isNew
-      ? await adminCreateListing(payload)
-      : await adminUpdateListing(id!, payload);
+    const payload = formToPayload(form, images);
+    const res =
+      isNew && !savedId
+        ? await adminCreateListing(payload)
+        : await adminUpdateListing(savedId ?? id!, payload);
     setSaving(false);
     if (!res.ok) {
       setError(res.message || 'خطا در ذخیره');
@@ -235,54 +303,85 @@ export default function AdminListingForm() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-      <Link to="/admin/listings" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-amber-600 dark:hover:text-amber-400 mb-6">
+      <Link
+        to="/admin/listings"
+        className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-amber-600 dark:hover:text-amber-400 mb-6"
+      >
         <ArrowRight className="w-4 h-4" /> بازگشت به لیست آگهی‌ها
       </Link>
       <h1 className="text-2xl font-bold text-primary mb-6">{isNew ? 'آگهی جدید' : 'ویرایش آگهی'}</h1>
 
       <form onSubmit={onSubmit} className="space-y-6">
         <section className="rounded-2xl border border-theme bg-card p-5 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-semibold text-primary inline-flex items-center gap-2">
+              <ImagePlus className="w-4 h-4 text-amber-500" />
+              تصاویر آگهی
+            </h2>
+            <span className="text-[11px] text-muted">JPG / PNG / WEBP — تا ۵ مگابایت</span>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            {images.map((img) => (
+              <div
+                key={img.path}
+                className={`relative w-28 h-28 rounded-xl overflow-hidden border-2 ${
+                  img.isCover ? 'border-amber-500' : 'border-theme'
+                } bg-muted`}
+              >
+                <img src={img.url || img.path} alt={img.alt || ''} className="w-full h-full object-cover" />
+                <div className="absolute inset-x-0 bottom-0 flex gap-1 p-1 bg-slate-950/60">
+                  <button type="button" title="کاور" onClick={() => setCover(img.path)}
+                    className={`flex-1 flex items-center justify-center py-1 rounded text-[10px] ${
+                      img.isCover ? 'bg-amber-500 text-slate-950' : 'bg-white/20 text-white'
+                    }`}>
+                    <Star className="w-3 h-3" />
+                  </button>
+                  <button type="button" title="حذف" onClick={() => removeImage(img.path)}
+                    className="flex-1 flex items-center justify-center py-1 rounded bg-white/20 text-white hover:bg-red-500/80">
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+            ))}
+
+            <button type="button" disabled={uploading} onClick={() => fileRef.current?.click()}
+              className="w-28 h-28 rounded-xl border-2 border-dashed border-theme hover:border-amber-500/50 flex flex-col items-center justify-center gap-1 text-muted hover:text-amber-600 transition disabled:opacity-60">
+              {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : (<><Upload className="w-5 h-5" /><span className="text-[11px]">آپلود</span></>)}
+            </button>
+          </div>
+
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple className="hidden"
+            onChange={(e) => void onPickFiles(e.target.files)} />
+          <p className="text-[11px] text-muted leading-relaxed">
+            چند تصویر انتخاب کنید. ستاره = کاور. مسیر فایل در دیتابیس ذخیره می‌شود.
+          </p>
+        </section>
+
+        <section className="rounded-2xl border border-theme bg-card p-5 space-y-4">
           <h2 className="font-semibold text-primary">اطلاعات پایه</h2>
           <div className="grid sm:grid-cols-2 gap-3">
-            <label className="block text-xs text-muted space-y-1 sm:col-span-2">
-              <span>عنوان *</span>
-              <input className={fieldClass} value={form.title} onChange={(e) => set('title', e.target.value)} required />
-            </label>
-            <label className="block text-xs text-muted space-y-1">
-              <span>موبایل *</span>
-              <input className={fieldClass} value={form.mobile} onChange={(e) => set('mobile', e.target.value)} required dir="ltr" />
-            </label>
-            <label className="block text-xs text-muted space-y-1">
-              <span>نوع ملک</span>
+            <label className="block text-xs text-muted space-y-1 sm:col-span-2"><span>عنوان *</span>
+              <input className={fieldClass} value={form.title} onChange={(e) => set('title', e.target.value)} required /></label>
+            <label className="block text-xs text-muted space-y-1"><span>موبایل *</span>
+              <input className={fieldClass} value={form.mobile} onChange={(e) => set('mobile', e.target.value)} required dir="ltr" /></label>
+            <label className="block text-xs text-muted space-y-1"><span>نوع ملک</span>
               <select className={fieldClass} value={form.type} onChange={(e) => set('type', e.target.value as PropertyTypeSlug)}>
-                {Object.entries(PROPERTY_TYPE_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-xs text-muted space-y-1">
-              <span>نوع واگذاری</span>
+                {Object.entries(PROPERTY_TYPE_LABELS).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
+              </select></label>
+            <label className="block text-xs text-muted space-y-1"><span>نوع واگذاری</span>
               <select className={fieldClass} value={form.listingType} onChange={(e) => set('listingType', e.target.value as ListingType)}>
-                {Object.entries(LISTING_TYPE_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-xs text-muted space-y-1">
-              <span>وضعیت</span>
+                {Object.entries(LISTING_TYPE_LABELS).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
+              </select></label>
+            <label className="block text-xs text-muted space-y-1"><span>وضعیت</span>
               <select className={fieldClass} value={form.status} onChange={(e) => set('status', e.target.value as ListingStatus)}>
-                {Object.entries(LISTING_STATUS_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-xs text-muted space-y-1 sm:col-span-2">
-              <span>توضیحات</span>
-              <textarea className={fieldClass + ' min-h-[100px]'} value={form.description} onChange={(e) => set('description', e.target.value)} />
-            </label>
+                {Object.entries(LISTING_STATUS_LABELS).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
+              </select></label>
+            <label className="block text-xs text-muted space-y-1 sm:col-span-2"><span>توضیحات</span>
+              <textarea className={fieldClass + ' min-h-[100px]'} value={form.description} onChange={(e) => set('description', e.target.value)} /></label>
             <label className="flex items-center gap-2 text-sm text-secondary sm:col-span-2">
               <input type="checkbox" checked={form.isFeatured} onChange={(e) => set('isFeatured', e.target.checked)} />
-              آگهی ویژه
+              آگهی ویژه (صفحه اصلی املاک)
             </label>
           </div>
         </section>
@@ -335,11 +434,8 @@ export default function AdminListingForm() {
             <label className="block text-xs text-muted space-y-1"><span>وضعیت بنا</span>
               <select className={fieldClass} value={form.buildingCondition} onChange={(e) => set('buildingCondition', e.target.value)}>
                 <option value="">—</option>
-                {Object.entries(BUILDING_CONDITION_LABELS).map(([k, v]) => (
-                  <option key={k} value={k}>{v}</option>
-                ))}
-              </select>
-            </label>
+                {Object.entries(BUILDING_CONDITION_LABELS).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
+              </select></label>
             <label className="block text-xs text-muted space-y-1"><span>نوع سند</span>
               <input className={fieldClass} value={form.documentType} onChange={(e) => set('documentType', e.target.value)} /></label>
           </div>
@@ -364,7 +460,7 @@ export default function AdminListingForm() {
 
         {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
-        <button type="submit" disabled={saving}
+        <button type="submit" disabled={saving || uploading}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-medium hover:bg-amber-400 disabled:opacity-60 transition">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {saving ? 'در حال ذخیره...' : 'ذخیره آگهی'}

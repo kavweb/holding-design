@@ -62,6 +62,17 @@ export const pagesSeo: Record<string, PageSeo> = {
       'خرید و فروش مقاطع فولادی، تولید پایه بتنی، خرید اعتباری LC، آموزش و توسعه مهارت و شبکه نمایندگی‌ها با گروه صنعتی و سرمایه‌گذاری حسن قاسمی.',
   },
 
+  '/construction': {
+    path: '/construction',
+    title: `ساختمان، عمران و توسعه پروژه‌ها | ${SITE_NAME}`,
+    description:
+      'دپارتمان ساختمان و عمران GIIG؛ بررسی همکاری در ساخت‌وساز، مشارکت در ساخت، بازسازی، دکوراسیون داخلی، مدیریت پروژه و تأمین ملزومات ساختمانی بر اساس ظرفیت و صلاحیت عوامل.',
+    image: '/images/departement-hero/construction-hero.webp',
+    imageWidth: 1915,
+    imageHeight: 821,
+    imageAlt: 'تصویر مفهومی دپارتمان ساختمان، عمران و توسعه پروژه‌های GIIG؛ نه نمونه‌کار واقعی',
+  },
+
   '/export': {
     path: '/export',
     title: `صادرات و تجارت بین‌الملل | ${SITE_NAME}`,
