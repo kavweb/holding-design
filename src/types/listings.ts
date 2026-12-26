@@ -16,7 +16,7 @@ export type PropertyTypeSlug =
 
 export type ListingType = 'sale' | 'rent' | 'mortgage' | 'mortgage_rent';
 
-export type ListingStatus = 'draft' | 'published' | 'inactive' | 'sold' | 'rented';
+export type ListingStatus = 'draft' | 'review' | 'active' | 'published' | 'inactive' | 'sold' | 'rented';
 
 export type BuildingCondition = 'new' | 'old' | 'renovated' | 'other';
 
@@ -129,6 +129,9 @@ export interface PropertyListing {
   publishedAt?: string | null;
   createdAt: string;
   updatedAt?: string | null;
+  documentStatus?: string;
+  contactName?: string;
+  contactPhone?: string;
 }
 
 export interface ListingFiltersState {
@@ -169,6 +172,8 @@ export const LISTING_TYPE_LABELS: Record<ListingType, string> = {
 
 export const LISTING_STATUS_LABELS: Record<ListingStatus, string> = {
   draft: 'پیش‌نویس',
+  review: 'در انتظار بررسی',
+  active: 'فعال',
   published: 'منتشرشده',
   inactive: 'غیرفعال',
   sold: 'فروخته‌شده',
