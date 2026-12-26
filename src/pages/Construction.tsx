@@ -160,7 +160,7 @@ const serviceGroups: ServiceGroup[] = [
         en: 'BUILDING MATERIALS & EQUIPMENT SUPPLY',
         description: 'هماهنگی تأمین اقلام موردنیاز پروژه، از جمله ملزومات فلزی، با توجه به مشخصات فنی، موجودی و شرایط معامله.',
         icon: Layers3,
-        points: ['تعریف فهرست اقلام موردنیاز', 'هماهنگی خرید و زمان‌بندی تحویل', 'بررسی مشخصات و اسناد کالا', 'ارتباط با دپارتمان فولاد GIIG'],
+        points: ['تعریف فهرست اقلام موردنیاز', 'هماهنگی خرید و زمان‌بندی تحویل', 'بررسی مشخصات و اسناد کالا', 'ارتباط با دپارتمان فولاد گروه حسن قاسمی'],
       },
     ],
   },
@@ -195,7 +195,7 @@ function submitInquiry(event: FormEvent<HTMLFormElement>) {
   const formData = new FormData(event.currentTarget);
   const lines: string[] = [];
   formData.forEach((value, key) => lines.push(`${key}: ${String(value)}`));
-  const subject = encodeURIComponent('درخواست همکاری با دپارتمان ساختمان و عمران GIIG');
+  const subject = encodeURIComponent('درخواست همکاری با دپارتمان ساختمان و عمران گروه حسن قاسمی');
   const body = encodeURIComponent(lines.join('\n'));
   window.location.href = `mailto:info@giig-invest.ir?subject=${subject}&body=${body}`;
 }
@@ -232,7 +232,7 @@ export default function Construction() {
       >
         <img
           src="/images/departement-hero/construction-hero.webp"
-          alt="تصویر مفهومی از یک کارگاه ساختمانی؛ تصویر، نمونه‌کار اجراشده GIIG نیست"
+          alt="تصویر مفهومی از یک کارگاه ساختمانی؛ تصویر، نمونه‌کار اجراشدهٔ گروه حسن قاسمی نیست"
           width={1915}
           height={821}
           className="absolute inset-0 h-full w-full object-cover object-center"
@@ -247,7 +247,7 @@ export default function Construction() {
             <p lang="en" className="mb-3 text-sm font-semibold tracking-[0.14em] text-amber-400 drop-shadow-md">
               CONSTRUCTION, CIVIL ENGINEERING & DEVELOPMENT
             </p>
-            <p className="mb-3 text-sm text-white/85 drop-shadow-md">دپارتمان دوم GIIG</p>
+            <p className="mb-3 text-sm text-white/85 drop-shadow-md">دپارتمان ساختمان گروه حسن قاسمی</p>
             <h1 id="construction-hero-title" className="mb-5 text-3xl font-extrabold leading-tight text-white drop-shadow-lg md:text-4xl lg:text-5xl">
               ساختمان، عمران و توسعه پروژه‌ها
             </h1>
@@ -282,7 +282,7 @@ export default function Construction() {
           </p>
           <h2 className="mb-4 text-2xl font-bold leading-snug text-primary md:text-3xl">فراتر از پیمانکاری؛ توسعه، مشارکت و ساخت متناسب با ظرفیت هر پروژه</h2>
           <p className="mb-4 leading-8 text-secondary">
-            دپارتمان ساختمان، عمران و توسعه پروژه‌های GIIG با رویکرد توسعه، سرمایه‌گذاری، مشارکت، ساخت، بازسازی و تکمیل پروژه‌های ساختمانی شکل گرفته است. از بررسی اولیه زمین و تعریف مدل همکاری تا هماهنگی اجرا و تحویل، مسیر هر پروژه بر اساس شرایط واقعی آن بررسی می‌شود.
+            دپارتمان ساختمان، عمران و توسعه پروژه‌های گروه حسن قاسمی با رویکرد توسعه، سرمایه‌گذاری، مشارکت، ساخت، بازسازی و تکمیل پروژه‌های ساختمانی شکل گرفته است. از بررسی اولیه زمین و تعریف مدل همکاری تا هماهنگی اجرا و تحویل، مسیر هر پروژه بر اساس شرایط واقعی آن بررسی می‌شود.
           </p>
           <p className="leading-7 text-muted">
             دامنه خدمات اجرایی، طراحی، نظارت و تأمین، بر اساس ظرفیت و صلاحیت عوامل هر پروژه تعیین می‌شود. خدمات رسمی مهندسی و نظارت قانونی فقط از مسیر افراد دارای صلاحیت و مجوزهای لازم انجام خواهد شد.
@@ -306,7 +306,7 @@ export default function Construction() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="order-2 space-y-4 lg:order-1">
             <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
-              <Sparkles className="h-4 w-4" /> هم‌افزایی دپارتمان‌های GIIG
+              <Sparkles className="h-4 w-4" /> هم‌افزایی دپارتمان‌های گروه حسن قاسمی
             </p>
             <h2 id="construction-network-title" className="text-2xl font-bold leading-snug text-primary md:text-3xl">
               از مصالح و ملک تا سرمایه‌گذاری و توسعهٔ پروژه
@@ -315,7 +315,7 @@ export default function Construction() {
               دپارتمان ساختمان در کنار فولاد و ملزومات فلزی، املاک، سرمایه‌گذاری و دیگر بخش‌های گروه کار می‌کند. این پیوندها برای هماهنگی فرصت‌ها و نیازهای پروژه‌اند؛ دامنهٔ هر همکاری جداگانه بررسی می‌شود.
             </p>
             <p className="text-sm leading-7 text-muted">
-              دپارتمان فعال در این صفحه مشخص است؛ کارت‌های اطراف لوگو برای رفتن به دیگر دپارتمان‌های GIIG هستند.
+              دپارتمان فعال در این صفحه مشخص است؛ کارت‌های اطراف لوگو برای رفتن به دیگر دپارتمان‌های گروه حسن قاسمی هستند.
             </p>
           </div>
 
@@ -335,7 +335,7 @@ export default function Construction() {
                 </div>
               </div>
 
-              <nav className="inv-stage-orbit relative flex items-center justify-center" aria-label="پیوند به دیگر دپارتمان‌های GIIG">
+              <nav className="inv-stage-orbit relative flex items-center justify-center" aria-label="پیوند به دیگر دپارتمان‌های گروه حسن قاسمی">
                 <div
                   ref={sceneRef}
                   className={`scene-3d investment-orbit-scene construction-orbit-scene ${multiArc ? 'investment-orbit-many' : ''}`}
@@ -460,10 +460,10 @@ export default function Construction() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8" aria-labelledby="construction-portfolio-title">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div><p className="mb-2 text-sm font-semibold text-amber-600 dark:text-amber-400">GIIG PROJECT PORTFOLIO</p><h2 id="construction-portfolio-title" className="text-2xl font-bold text-primary md:text-3xl">پروژه‌ها و سوابق کاری</h2></div>
+          <div><p className="mb-2 text-sm font-semibold text-amber-600 dark:text-amber-400">پروژه‌ها و سوابق</p><h2 id="construction-portfolio-title" className="text-2xl font-bold text-primary md:text-3xl">پروژه‌ها و سوابق کاری</h2></div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-theme px-3 py-1.5 text-xs text-muted"><ShieldCheck className="h-4 w-4 text-amber-500" /> انتشار سوابق فقط با اطلاعات مستند</span>
         </div>
-        <p className="mb-7 max-w-3xl leading-7 text-muted">برای حفظ دقت و اعتماد، در حال حاضر پروژهٔ نمونه یا تصویر مفهومی به‌عنوان سابقهٔ اجرا نمایش داده نمی‌شود. پرونده‌های واقعی پس از تأیید اطلاعات، نقش GIIG و تصاویر مستند در این بخش قرار می‌گیرند.</p>
+        <p className="mb-7 max-w-3xl leading-7 text-muted">برای حفظ دقت و اعتماد، در حال حاضر پروژهٔ نمونه یا تصویر مفهومی به‌عنوان سابقهٔ اجرا نمایش داده نمی‌شود. پرونده‌های واقعی پس از تأیید اطلاعات، نقش گروه حسن قاسمی و تصاویر مستند در این بخش قرار می‌گیرند.</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {portfolioCategories.map(({ title, icon: Icon }) => (
             <article key={title} className="rounded-2xl border border-dashed border-theme bg-card/70 p-5">
@@ -476,7 +476,7 @@ export default function Construction() {
         <div className="mt-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
           <h3 className="mb-2 font-semibold text-primary">اطلاعات هر پروندهٔ پروژه</h3>
           <div className="grid gap-2 text-sm text-secondary sm:grid-cols-2 lg:grid-cols-4">
-            {['نام و شهر پروژه', 'نوع فعالیت و نقش GIIG', 'متراژ و سال واقعی', 'وضعیت: تکمیل‌شده یا در حال اجرا', 'مراحل مستند اجرا', 'تصاویر واقعی و تأییدشده', 'طرح یا رندر؛ با برچسب جداگانه'].map((item) => <p key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />{item}</p>)}
+            {['نام و شهر پروژه', 'نوع فعالیت و نقش گروه حسن قاسمی', 'متراژ و سال واقعی', 'وضعیت: تکمیل‌شده یا در حال اجرا', 'مراحل مستند اجرا', 'تصاویر واقعی و تأییدشده', 'طرح یا رندر؛ با برچسب جداگانه'].map((item) => <p key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />{item}</p>)}
           </div>
         </div>
       </section>
@@ -496,7 +496,7 @@ export default function Construction() {
       </section>
 
       <section id="owner-inquiry" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 md:py-20 lg:px-8" aria-labelledby="construction-inquiry-title">
-        <div className="mb-8 max-w-3xl"><p className="mb-2 text-sm font-semibold text-amber-600 dark:text-amber-400">شروع گفت‌وگو</p><h2 id="construction-inquiry-title" className="mb-3 text-2xl font-bold text-primary md:text-3xl">زمین دارید؟ برای ساخت و توسعهٔ ملک با GIIG گفت‌وگو کنید</h2><p className="leading-7 text-muted">درخواست پس از بررسی اولیه موقعیت، اطلاعات مالکیت، ظرفیت ساخت و توجیه اقتصادی برای گفت‌وگو و بررسی تخصصی پیگیری می‌شود.</p></div>
+        <div className="mb-8 max-w-3xl"><p className="mb-2 text-sm font-semibold text-amber-600 dark:text-amber-400">شروع گفت‌وگو</p><h2 id="construction-inquiry-title" className="mb-3 text-2xl font-bold text-primary md:text-3xl">زمین دارید؟ برای ساخت و توسعهٔ ملک با گروه حسن قاسمی گفت‌وگو کنید</h2><p className="leading-7 text-muted">درخواست پس از بررسی اولیه موقعیت، اطلاعات مالکیت، ظرفیت ساخت و توجیه اقتصادی برای گفت‌وگو و بررسی تخصصی پیگیری می‌شود.</p></div>
         <div className="grid gap-6 lg:grid-cols-2">
           <form onSubmit={submitInquiry} className="space-y-4 rounded-2xl border border-theme bg-card p-5 shadow-card md:p-7">
             <h3 className="text-lg font-bold text-primary">فرم درخواست اولیهٔ مشارکت یا پروژه</h3>
@@ -519,7 +519,7 @@ export default function Construction() {
             <p className="mb-5 leading-7 text-secondary">برای ساخت، مشارکت، بازسازی، طراحی داخلی یا مدیریت پروژه، نوع خدمت، محل، ابعاد تقریبی، زمان مدنظر و اطلاعات تماس را آماده کنید تا مسیر گفت‌وگو دقیق‌تر باشد.</p>
             <ul className="mb-6 space-y-2 text-sm text-muted">{['نوع پروژه و کاربری', 'شهر و وضعیت فعلی', 'ابعاد و دامنهٔ مدنظر', 'زمان و اولویت‌های کارفرما'].map((item) => <li key={item} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-amber-500" />{item}</li>)}</ul>
             <Link to="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-theme px-5 py-3 text-sm font-semibold text-primary transition hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400">تماس و دریافت راهنمایی <ArrowLeft className="h-4 w-4" /></Link>
-            <div className="mt-8 rounded-xl bg-amber-500/5 p-4"><h4 className="mb-2 flex items-center gap-2 font-semibold text-primary"><Factory className="h-4 w-4 text-amber-500" />تأمین ملزومات فلزی پروژه</h4><p className="mb-3 text-sm leading-6 text-muted">برای بررسی تأمین آهن‌آلات و ملزومات فلزی، با دپارتمان فولاد GIIG هماهنگ شوید.</p><a href={steelStoreUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 dark:text-amber-400">مشاهده سبد محصولات فولادی <ArrowLeft className="h-4 w-4" /></a></div>
+            <div className="mt-8 rounded-xl bg-amber-500/5 p-4"><h4 className="mb-2 flex items-center gap-2 font-semibold text-primary"><Factory className="h-4 w-4 text-amber-500" />تأمین ملزومات فلزی پروژه</h4><p className="mb-3 text-sm leading-6 text-muted">برای بررسی تأمین آهن‌آلات و ملزومات فلزی، با دپارتمان فولاد گروه حسن قاسمی هماهنگ شوید.</p><a href={steelStoreUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 dark:text-amber-400">مشاهده سبد محصولات فولادی <ArrowLeft className="h-4 w-4" /></a></div>
           </div>
         </div>
       </section>
@@ -527,8 +527,8 @@ export default function Construction() {
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-l from-amber-600 to-amber-800 p-7 md:p-10">
           <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-            <div><p className="mb-2 text-sm font-bold text-slate-950/75">GIIG · ساخت، توسعه و مشارکت</p><h2 className="mb-2 text-2xl font-extrabold text-slate-950 md:text-3xl">همراه شما در مسیر ساخت، توسعه و سرمایه‌گذاری</h2><p className="max-w-3xl leading-7 text-slate-950/80">برای بررسی اولیه ملک یا پروژه، درخواست مشارکت، بازسازی یا اجرای ساختمان با ما در ارتباط باشید.</p></div>
-            <Link to="/contact" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-amber-400 transition hover:bg-slate-900">تماس با GIIG <ArrowLeft className="h-4 w-4" /></Link>
+            <div><p className="mb-2 text-sm font-bold text-slate-950/75">گروه حسن قاسمی · ساخت، توسعه و مشارکت</p><h2 className="mb-2 text-2xl font-extrabold text-slate-950 md:text-3xl">همراه شما در مسیر ساخت، توسعه و سرمایه‌گذاری</h2><p className="max-w-3xl leading-7 text-slate-950/80">برای بررسی اولیه ملک یا پروژه، درخواست مشارکت، بازسازی یا اجرای ساختمان با ما در ارتباط باشید.</p></div>
+            <Link to="/contact" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-amber-400 transition hover:bg-slate-900">تماس با گروه حسن قاسمی <ArrowLeft className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>

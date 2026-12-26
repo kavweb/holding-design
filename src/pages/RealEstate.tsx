@@ -203,7 +203,7 @@ export default function RealEstate() {
       >
         <img
           src="/images/departement-hero/realstate-hero.webp"
-          alt="فرصت‌های املاک مشهد و سرمایه‌گذاری املاک با گروه صنعتی و سرمایه‌گذاری حسن قاسمی GIIG"
+          alt="فرصت‌های املاک مشهد و سرمایه‌گذاری ملکی با گروه صنعتی و سرمایه‌گذاری حسن قاسمی"
           width={2103}
           height={748}
           className="absolute inset-0 w-full h-full object-cover object-center"
@@ -225,7 +225,7 @@ export default function RealEstate() {
               REAL ESTATE, PROPERTY & INDUSTRIAL ASSETS
             </p>
             <p className="text-sm text-white/85 mb-3 drop-shadow-md">
-              دپارتمان املاک گروه صنعتی و سرمایه‌گذاری حسن قاسمی · GIIG
+              دپارتمان املاک گروه صنعتی و سرمایه‌گذاری حسن قاسمی
             </p>
             <h1
               id="realestate-hero-title"
@@ -522,7 +522,7 @@ export default function RealEstate() {
             <ShieldCheck className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
               <h2 className="text-xl md:text-2xl font-bold text-primary mb-1">
-                GIIG Verified Property Information
+                اطلاعات ملکی بررسی‌شده · گروه حسن قاسمی
               </h2>
               <p className="text-sm text-muted">
                 تفاوت با سایت‌های آگهی عمومی: فرایند بررسی اطلاعات، نه تضمین مالکیت یا بی‌عیب بودن

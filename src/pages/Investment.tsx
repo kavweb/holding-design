@@ -29,7 +29,7 @@ const investmentPageUrl = `${SITE_URL}${investmentPageSeo.path}`;
 
 const investmentFaqs = [
   {
-    question: 'GIIG چه فرصت‌های سرمایه‌گذاری را بررسی می‌کند؟',
+    question: 'گروه حسن قاسمی چه فرصت‌های سرمایه‌گذاری را بررسی می‌کند؟',
     answer: 'پیشنهادهای مرتبط با فولاد و آهن‌آلات، زمین و املاک، ساخت‌وساز، تولید، تجارت و لجستیک؛ هر فرصت بر اساس مستندات و ظرفیت اقتصادی خودش بررسی می‌شود.',
   },
   {
@@ -123,7 +123,7 @@ const priorities = [
 
 const sampleOpportunities = [
   {
-    code: 'GIIG-INV-001',
+    code: 'HG-INV-001',
     title: 'تأمین سرمایه خرید عمده مقاطع فولادی',
     domain: 'فولاد',
     location: 'مشهد / بازار داخلی',
@@ -131,7 +131,7 @@ const sampleOpportunities = [
     statusTone: 'sample',
   },
   {
-    code: 'GIIG-INV-002',
+    code: 'HG-INV-002',
     title: 'مشارکت در ساخت پروژه مسکونی چندواحدی',
     domain: 'ساختمان',
     location: 'مشهد',
@@ -139,7 +139,7 @@ const sampleOpportunities = [
     statusTone: 'sample',
   },
   {
-    code: 'GIIG-INV-003',
+    code: 'HG-INV-003',
     title: 'خرید و بهسازی ملک کلنگی با ظرفیت ارزش‌افزوده',
     domain: 'املاک',
     location: 'مشهد',
@@ -147,7 +147,7 @@ const sampleOpportunities = [
     statusTone: 'sample',
   },
   {
-    code: 'GIIG-INV-004',
+    code: 'HG-INV-004',
     title: 'احیا و توسعه ظرفیت یک واحد تولیدی فلزی',
     domain: 'صنعت',
     location: 'خراسان رضوی',
@@ -272,7 +272,7 @@ export default function Investment() {
           <div className="space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
-              قلب اقتصادی گروه GIIG
+              قلب اقتصادی گروه حسن قاسمی
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-primary leading-snug">
               سرمایه‌گذاری هدفمند؛ خلق فرصت و توسعه ارزش اقتصادی
@@ -465,7 +465,7 @@ export default function Investment() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">
-              فرصت‌های سرمایه‌گذاری GIIG
+              فرصت‌های سرمایه‌گذاری گروه حسن قاسمی
             </h2>
             <p className="text-sm text-muted max-w-xl">
               نمونه‌های نمایشی برای پیش‌طراحی؛ سامانه کامل فرصت‌ها به‌زودی فعال می‌شود.
@@ -589,7 +589,7 @@ export default function Investment() {
             className="p-6 md:p-8 rounded-2xl bg-card border border-theme shadow-card"
           >
             <h3 className="text-lg font-bold text-primary mb-1">مسیر سرمایه‌گذار</h3>
-            <p className="text-xs text-muted mb-5">علاقه‌مند به تخصیص سرمایه در فرصت‌های GIIG</p>
+            <p className="text-xs text-muted mb-5">علاقه‌مند به تخصیص سرمایه در فرصت‌های گروه حسن قاسمی</p>
             <ul className="space-y-2 text-sm text-secondary mb-6">
               <li>• حوزه موردعلاقه (فولاد، ملک، ساخت، …)</li>
               <li>• محدوده سرمایه قابل تخصیص</li>
@@ -645,7 +645,7 @@ export default function Investment() {
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-l from-amber-600 to-amber-800 p-8 md:p-12">
           <div className="relative">
             <h2 className="text-2xl md:text-3xl font-bold text-slate-950 mb-2">
-              GIIG؛ شناسایی فرصت‌ها، توسعه سرمایه و خلق ارزش اقتصادی
+              حسن قاسمی؛ شناسایی فرصت‌ها، توسعه سرمایه و خلق ارزش اقتصادی
             </h2>
             <p className="text-slate-900/80 mb-6 max-w-2xl text-sm md:text-base">
               آماده دریافت پیشنهادهای همکاری، بررسی فرصت‌های سرمایه‌گذاری و ایجاد ارتباط با شرکای
