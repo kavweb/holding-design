@@ -31,7 +31,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-const steelStoreUrl = 'https://kaveh-store.vercel.app/s/giig-invest';
+// const steelStoreUrl = 'https://kaveh-store.vercel.app/s/giig-invest';
 
 const otherDepartments = [
   { id: 'steel', title: 'فولاد و صنعت', icon: Factory, path: '/steel' },
