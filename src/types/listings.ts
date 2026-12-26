@@ -11,7 +11,7 @@ export type ListingPropertyType =
   | 'factory'
   | 'other';
 
-export type ListingStatus = 'draft' | 'review' | 'active' | 'inactive' | 'sold';
+export type ListingStatus = 'draft' | 'review' | 'active' | 'inactive' | 'sold' | 'published';
 
 export interface PropertyListing {
   id: number | string;
@@ -32,6 +32,7 @@ export interface PropertyListing {
   image?: string;
   images?: string[];
   status: ListingStatus;
+  isFeatured?: boolean;
   documentStatus?: string;
   updatedAt?: string;
   contactName?: string;
