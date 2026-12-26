@@ -388,6 +388,34 @@ export default function Construction() {
         </div>
       </section>
 
+
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
+        <div>
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
+            <HardHat className="h-4 w-4" /> هویت دپارتمان
+          </p>
+          <h2 className="mb-4 text-2xl font-bold leading-snug text-primary md:text-3xl">فراتر از پیمانکاری؛ توسعه، مشارکت و ساخت متناسب با ظرفیت هر پروژه</h2>
+          <p className="mb-4 leading-8 text-secondary">
+            دپارتمان ساختمان، عمران و توسعه پروژه‌های GIIG با رویکرد توسعه، سرمایه‌گذاری، مشارکت، ساخت، بازسازی و تکمیل پروژه‌های ساختمانی شکل گرفته است. از بررسی اولیه زمین و تعریف مدل همکاری تا هماهنگی اجرا و تحویل، مسیر هر پروژه بر اساس شرایط واقعی آن بررسی می‌شود.
+          </p>
+          <p className="leading-7 text-muted">
+            دامنه خدمات اجرایی، طراحی، نظارت و تأمین، بر اساس ظرفیت و صلاحیت عوامل هر پروژه تعیین می‌شود. خدمات رسمی مهندسی و نظارت قانونی فقط از مسیر افراد دارای صلاحیت و مجوزهای لازم انجام خواهد شد.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+          {[
+            { title: 'شفافیت در قرارداد', desc: 'دامنه، سهم، هزینه، مدت و مسئولیت‌ها روشن می‌شوند.', icon: FileCheck2 },
+            { title: 'مدیریت منابع', desc: 'برنامه‌ریزی منابع، هزینه و زمان متناسب با پروژه.', icon: ClipboardCheck },
+            { title: 'همکاری تخصصی', desc: 'هماهنگی مهندسان و مجریان واجد صلاحیت در چارچوب قانونی.', icon: BadgeCheck },
+          ].map(({ title, desc, icon: Icon }) => (
+            <div key={title} className="flex gap-3 rounded-2xl border border-theme bg-card p-4 shadow-card">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400"><Icon className="h-5 w-5" /></span>
+              <div><h3 className="mb-1 font-semibold text-primary">{title}</h3><p className="text-sm leading-6 text-muted">{desc}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="border-y border-theme bg-body/60 py-12 md:py-16" aria-labelledby="construction-audience-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
