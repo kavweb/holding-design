@@ -27,7 +27,7 @@ export default function ListingsPreview({ limit = 4 }: { limit?: number }) {
   }, [limit]);
 
   return (
-    <section className="mt-16 md:mt-20">
+    <section className="mt-16 md:mt-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
           <div className="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 text-sm font-medium mb-2">
