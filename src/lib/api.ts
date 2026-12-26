@@ -221,6 +221,43 @@ export async function adminDeleteListing(id: string): Promise<{ ok: boolean; mes
   }
 }
 
+export type UploadedImage = {
+  id?: number | null;
+  path: string;
+  url?: string | null;
+  alt?: string | null;
+  isCover?: boolean;
+  sortOrder?: number | null;
+};
+
+/** آپلود تصویر آگهی (multipart) — نیاز به لاگین ادمین */
+export async function adminUploadImage(
+  file: File,
+  opts?: { listingId?: string | number; alt?: string; isCover?: boolean }
+): Promise<{ ok: boolean; data?: UploadedImage; message?: string }> {
+  if (!API_BASE) return { ok: false, message: 'API تنظیم نشده' };
+  try {
+    const fd = new FormData();
+    fd.append('file', file);
+    if (opts?.listingId != null) fd.append('listingId', String(opts.listingId));
+    if (opts?.alt) fd.append('alt', opts.alt);
+    if (opts?.isCover) fd.append('isCover', '1');
+    const res = await fetch(`${API_BASE}/admin/upload`, {
+      method: 'POST',
+      credentials: 'include',
+      body: fd,
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { ok: false, message: json.message || json.error || 'آپلود ناموفق' };
+    }
+    const data = (json.data ?? json) as UploadedImage;
+    return { ok: true, data };
+  } catch {
+    return { ok: false, message: 'ارتباط با سرور برقرار نشد' };
+  }
+}
+
 export function isApiConfigured(): boolean {
   return Boolean(API_BASE);
 }
