@@ -374,10 +374,7 @@ export default function RealEstate() {
         </div>
       </section>
 
-      {/* ========== 03 پیش‌نمایش ========== */}
-      <ListingsPreview limit={4} />
-
-      {/* ========== 04 شش ستون اصلی ========== */}
+      {/* ========== 03 شش ستون اصلی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">ساختار تخصصی دپارتمان</h2>
@@ -412,7 +409,7 @@ export default function RealEstate() {
         </div>
       </section>
 
-      {/* ========== 05 بازارهای جغرافیایی ========== */}
+      {/* ========== 04 بازارهای جغرافیایی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">بازارهای ملکی هلدینگ حسن قاسمی</h2>
@@ -441,7 +438,7 @@ export default function RealEstate() {
         </div>
       </section>
 
-      {/* ========== 06 دارایی صنعتی ========== */}
+      {/* ========== 05 دارایی صنعتی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="rounded-2xl border border-theme bg-card p-6 md:p-8 shadow-card">
           <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">
@@ -460,6 +457,10 @@ export default function RealEstate() {
           </div>
         </div>
       </section>
+
+      {/* ========== 06 پیش‌نمایش ========== */}
+      <ListingsPreview limit={4} />
+
 
       {/* ========== 07 سرمایه‌گذاری ملکی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
