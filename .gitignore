@@ -12,6 +12,7 @@ dist
 dist.zip
 dist-ssr
 *.local
+api.zip
 
 # Editor directories and files
 .vscode/*

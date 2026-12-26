@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import ListingsPreview from '../components/listings/ListingsPreview';
 import { SITE_URL, pagesSeo } from '../data/seo';
 import {
   ArrowLeft,
@@ -372,6 +373,7 @@ export default function RealEstate() {
           </div>
         </div>
       </section>
+      <ListingsPreview limit={4} />
 
       {/* ========== 03 جست‌وجو (پیش‌نمایش) ========== */}
       {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
