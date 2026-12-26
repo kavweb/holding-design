@@ -5,6 +5,7 @@ import About from './pages/About';
 import Steel from './pages/Steel';
 import Export from './pages/Export';
 import RealEstate from './pages/RealEstate';
+import Construction from './pages/Construction';
 import RealEstateListings from './pages/RealEstateListings';
 import RealEstateListingDetail from './pages/RealEstateListingDetail';
 import News from './pages/News';
@@ -12,7 +13,6 @@ import Projects from './pages/Projects';
 import Investment from './pages/Investment';
 import Contact from './pages/Contact';
 import Offices from './pages/Offices';
-import Education from './pages/Education';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminListings from './pages/admin/AdminListings';
@@ -30,10 +30,10 @@ export default function App() {
           <Route path="/steel" element={<Steel />} />
           <Route path="/export" element={<Export />} />
           <Route path="/realestate" element={<RealEstate />} />
+          <Route path="/construction" element={<Construction />} />
           <Route path="/realestate/listings" element={<RealEstateListings />} />
           <Route path="/realestate/listings/:id" element={<RealEstateListingDetail />} />
           <Route path="/news" element={<News />} />
-          <Route path="/education" element={<Education />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/investment" element={<Investment />} />
           <Route path="/contact" element={<Contact />} />
