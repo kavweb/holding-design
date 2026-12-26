@@ -268,45 +268,16 @@ export default function Construction() {
                 درخواست بازسازی و دکوراسیون
               </a>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/40 px-3 py-1.5 text-xs text-white/80 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" /> تصویر مفهومی برای معرفی دپارتمان؛ نه نمونه‌کار واقعی
-            </span>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
-        <div>
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
-            <HardHat className="h-4 w-4" /> هویت دپارتمان
-          </p>
-          <h2 className="mb-4 text-2xl font-bold leading-snug text-primary md:text-3xl">فراتر از پیمانکاری؛ توسعه، مشارکت و ساخت متناسب با ظرفیت هر پروژه</h2>
-          <p className="mb-4 leading-8 text-secondary">
-            دپارتمان ساختمان، عمران و توسعه پروژه‌های گروه حسن قاسمی با رویکرد توسعه، سرمایه‌گذاری، مشارکت، ساخت، بازسازی و تکمیل پروژه‌های ساختمانی شکل گرفته است. از بررسی اولیه زمین و تعریف مدل همکاری تا هماهنگی اجرا و تحویل، مسیر هر پروژه بر اساس شرایط واقعی آن بررسی می‌شود.
-          </p>
-          <p className="leading-7 text-muted">
-            دامنه خدمات اجرایی، طراحی، نظارت و تأمین، بر اساس ظرفیت و صلاحیت عوامل هر پروژه تعیین می‌شود. خدمات رسمی مهندسی و نظارت قانونی فقط از مسیر افراد دارای صلاحیت و مجوزهای لازم انجام خواهد شد.
-          </p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-          {[
-            { title: 'شفافیت در قرارداد', desc: 'دامنه، سهم، هزینه، مدت و مسئولیت‌ها روشن می‌شوند.', icon: FileCheck2 },
-            { title: 'مدیریت منابع', desc: 'برنامه‌ریزی منابع، هزینه و زمان متناسب با پروژه.', icon: ClipboardCheck },
-            { title: 'همکاری تخصصی', desc: 'هماهنگی مهندسان و مجریان واجد صلاحیت در چارچوب قانونی.', icon: BadgeCheck },
-          ].map(({ title, desc, icon: Icon }) => (
-            <div key={title} className="flex gap-3 rounded-2xl border border-theme bg-card p-4 shadow-card">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400"><Icon className="h-5 w-5" /></span>
-              <div><h3 className="mb-1 font-semibold text-primary">{title}</h3><p className="text-sm leading-6 text-muted">{desc}</p></div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8" aria-labelledby="construction-network-title">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="order-2 space-y-4 lg:order-1">
             <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
-              <Sparkles className="h-4 w-4" /> هم‌افزایی دپارتمان‌های گروه حسن قاسمی
+              <Sparkles className="h-4 w-4" />  دپارتمان‌های گروه حسن قاسمی
             </p>
             <h2 id="construction-network-title" className="text-2xl font-bold leading-snug text-primary md:text-3xl">
               از مصالح و ملک تا سرمایه‌گذاری و توسعهٔ پروژه
@@ -391,9 +362,7 @@ export default function Construction() {
 
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
         <div>
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
-            <HardHat className="h-4 w-4" /> هویت دپارتمان
-          </p>
+
           <h2 className="mb-4 text-2xl font-bold leading-snug text-primary md:text-3xl">فراتر از پیمانکاری؛ توسعه، مشارکت و ساخت متناسب با ظرفیت هر پروژه</h2>
           <p className="mb-4 leading-8 text-secondary">
             دپارتمان ساختمان، عمران و توسعه پروژه‌های GIIG با رویکرد توسعه، سرمایه‌گذاری، مشارکت، ساخت، بازسازی و تکمیل پروژه‌های ساختمانی شکل گرفته است. از بررسی اولیه زمین و تعریف مدل همکاری تا هماهنگی اجرا و تحویل، مسیر هر پروژه بر اساس شرایط واقعی آن بررسی می‌شود.
@@ -489,7 +458,6 @@ export default function Construction() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8" aria-labelledby="construction-portfolio-title">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="mb-2 text-sm font-semibold text-amber-600 dark:text-amber-400">پروژه‌ها و سوابق</p><h2 id="construction-portfolio-title" className="text-2xl font-bold text-primary md:text-3xl">پروژه‌ها و سوابق کاری</h2></div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-theme px-3 py-1.5 text-xs text-muted"><ShieldCheck className="h-4 w-4 text-amber-500" /> انتشار سوابق فقط با اطلاعات مستند</span>
         </div>
         <p className="mb-7 max-w-3xl leading-7 text-muted">برای حفظ دقت و اعتماد، در حال حاضر پروژهٔ نمونه یا تصویر مفهومی به‌عنوان سابقهٔ اجرا نمایش داده نمی‌شود. پرونده‌های واقعی پس از تأیید اطلاعات، نقش گروه حسن قاسمی و تصاویر مستند در این بخش قرار می‌گیرند.</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -500,12 +468,6 @@ export default function Construction() {
               <p className="text-xs leading-6 text-muted">پروندهٔ مستند پروژه در این دسته منتشر می‌شود.</p>
             </article>
           ))}
-        </div>
-        <div className="mt-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
-          <h3 className="mb-2 font-semibold text-primary">اطلاعات هر پروندهٔ پروژه</h3>
-          <div className="grid gap-2 text-sm text-secondary sm:grid-cols-2 lg:grid-cols-4">
-            {['نام و شهر پروژه', 'نوع فعالیت و نقش گروه حسن قاسمی', 'متراژ و سال واقعی', 'وضعیت: تکمیل‌شده یا در حال اجرا', 'مراحل مستند اجرا', 'تصاویر واقعی و تأییدشده', 'طرح یا رندر؛ با برچسب جداگانه'].map((item) => <p key={item} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />{item}</p>)}
-          </div>
         </div>
       </section>
 
@@ -547,7 +509,7 @@ export default function Construction() {
             <p className="mb-5 leading-7 text-secondary">برای ساخت، مشارکت، بازسازی، طراحی داخلی یا مدیریت پروژه، نوع خدمت، محل، ابعاد تقریبی، زمان مدنظر و اطلاعات تماس را آماده کنید تا مسیر گفت‌وگو دقیق‌تر باشد.</p>
             <ul className="mb-6 space-y-2 text-sm text-muted">{['نوع پروژه و کاربری', 'شهر و وضعیت فعلی', 'ابعاد و دامنهٔ مدنظر', 'زمان و اولویت‌های کارفرما'].map((item) => <li key={item} className="flex gap-2"><Check className="h-4 w-4 shrink-0 text-amber-500" />{item}</li>)}</ul>
             <Link to="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-theme px-5 py-3 text-sm font-semibold text-primary transition hover:border-amber-500/40 hover:text-amber-600 dark:hover:text-amber-400">تماس و دریافت راهنمایی <ArrowLeft className="h-4 w-4" /></Link>
-            <div className="mt-8 rounded-xl bg-amber-500/5 p-4"><h4 className="mb-2 flex items-center gap-2 font-semibold text-primary"><Factory className="h-4 w-4 text-amber-500" />تأمین ملزومات فلزی پروژه</h4><p className="mb-3 text-sm leading-6 text-muted">برای بررسی تأمین آهن‌آلات و ملزومات فلزی، با دپارتمان فولاد گروه حسن قاسمی هماهنگ شوید.</p><a href={steelStoreUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 dark:text-amber-400">مشاهده سبد محصولات فولادی <ArrowLeft className="h-4 w-4" /></a></div>
+            <div className="mt-8 rounded-xl bg-amber-500/5 p-4"><h4 className="mb-2 flex items-center gap-2 font-semibold text-primary"><Factory className="h-4 w-4 text-amber-500" />تأمین ملزومات فلزی پروژه</h4><p className="mb-3 text-sm leading-6 text-muted">برای بررسی تأمین آهن‌آلات و ملزومات فلزی، با دپارتمان فولاد گروه حسن قاسمی هماهنگ شوید.</p><a href="/steel" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 dark:text-amber-400">مشاهده سبد محصولات فولادی <ArrowLeft className="h-4 w-4" /></a></div>
           </div>
         </div>
       </section>
