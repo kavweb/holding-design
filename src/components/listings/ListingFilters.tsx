@@ -14,7 +14,7 @@ interface Props {
 }
 
 const fieldClass =
-  'w-full px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50';
+  'w-full min-w-0 min-h-11 px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-primary focus:outline-none focus:border-amber-500/50';
 
 export default function ListingFilters({ value, onChange, districts = [] }: Props) {
   const [open, setOpen] = useState(false);
@@ -38,7 +38,7 @@ export default function ListingFilters({ value, onChange, districts = [] }: Prop
   const hasActive = Boolean(value.q) || activeCount > 0;
 
   return (
-    <div className="rounded-2xl bg-card border border-theme p-3 sm:p-4 md:p-5 space-y-3 sm:space-y-4">
+    <div className="w-full min-w-0 rounded-2xl bg-card border border-theme p-3 sm:p-4 md:p-5 space-y-3 sm:space-y-4">
       <div className="relative">
         <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted pointer-events-none" />
         <input

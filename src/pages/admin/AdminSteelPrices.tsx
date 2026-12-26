@@ -6,20 +6,27 @@ import { fetchSteelPrices, isApiConfigured, saveSteelPrices } from '../../lib/ap
 import type { SteelPriceRow } from '../../types/pricing';
 
 export default function AdminSteelPrices() {
-  if (!isAdminAuthenticated()) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
+  const authenticated = isAdminAuthenticated();
   const [rows, setRows] = useState<SteelPriceRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
+    if (!authenticated) return;
+    let cancelled = false;
     fetchSteelPrices().then((data) => {
+      if (cancelled) return;
       setRows(data);
       setLoading(false);
     });
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [authenticated]);
+
+  if (!authenticated) {
+    return <Navigate to="/admin/login" replace />;
+  }
 
   const updateRow = (id: string, field: keyof SteelPriceRow, value: string) => {
     setRows((prev) =>
