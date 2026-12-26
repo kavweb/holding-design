@@ -234,7 +234,7 @@ export default function RealEstate() {
               املاک مشهد، سرمایه‌گذاری املاک و دارایی‌های صنعتی
             </h1>
             <p className="text-lg md:text-xl text-white font-medium mb-3 drop-shadow-md">
-              املاک حسن قاسمی و GIIG؛ از شناسایی فرصت تا بررسی و معامله
+              املاک هلدینگ حسن قاسمی ؛ از شناسایی فرصت تا بررسی و معامله
             </p>
             <p className="text-white/90 leading-relaxed mb-8 max-w-2xl text-sm md:text-base drop-shadow-md">
               معرفی پروژه‌های مسکونی، تجاری و صنعتی در مشهد و خراسان رضوی، همراه با فرصت‌های ملکی در تهران، شمال ایران و بازارهای منتخب.
@@ -277,7 +277,7 @@ export default function RealEstate() {
             <p className="text-muted text-sm leading-relaxed">
               تمرکز بر املاک مسکونی، تجاری، اداری، زمین، باغ‌ویلا، پروژه‌های ساختمانی، کارخانه‌ها و
               تجهیزات صنعتی — برای ایجاد ارتباط میان مالکان، خریداران، سرمایه‌گذاران و فعالان اقتصادی.
-              GIIG با اطلاعات شفاف و پیگیری منظم، مسیر بررسی و انجام معاملات را حرفه‌ای‌تر می‌کند.
+              هلدینگ حسن قاسمی با اطلاعات شفاف و پیگیری منظم، مسیر بررسی و انجام معاملات را حرفه‌ای‌تر می‌کند.
             </p>
             <div className="grid grid-cols-2 gap-3 pt-2">
               {audience.map((a) => {
@@ -373,36 +373,9 @@ export default function RealEstate() {
           </div>
         </div>
       </section>
-      <ListingsPreview limit={4} />
 
-      {/* ========== 03 جست‌وجو (پیش‌نمایش) ========== */}
-      {/* <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="rounded-2xl bg-card border border-theme p-6 md:p-8 shadow-card">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold text-primary mb-1">جست‌وجوی املاک GIIG</h2>
-              <p className="text-sm text-muted">
-                فیلتر نوع درخواست، ملک، موقعیت و بودجه — سامانه کامل آگهی‌ها به‌زودی فعال می‌شود.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full shrink-0">
-              <Construction className="w-3.5 h-3.5" />
-              در دست ساخت
-            </span>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 opacity-90">
-            {['نوع درخواست', 'نوع ملک', 'موقعیت (مثلاً مشهد)', 'بودجه', 'متراژ'].map((label) => (
-              <div key={label} className="px-3 py-2.5 rounded-xl bg-body border border-theme text-sm text-muted">
-                {label}
-              </div>
-            ))}
-          </div>
-          <p className="text-[11px] text-muted mt-4 flex items-center gap-1.5">
-            <Search className="w-3.5 h-3.5" />
-            این فرم نمایشی است و هنوز به پایگاه آگهی متصل نیست.
-          </p>
-        </div>
-      </section> */}
+      {/* ========== 03 پیش‌نمایش ========== */}
+      <ListingsPreview limit={4} />
 
       {/* ========== 04 شش ستون اصلی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -442,7 +415,7 @@ export default function RealEstate() {
       {/* ========== 05 بازارهای جغرافیایی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">بازارهای ملکی GIIG</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">بازارهای ملکی هلدینگ حسن قاسمی</h2>
           <p className="text-sm text-muted max-w-2xl">
             تمرکز ویژه بر املاک مشهد و خراسان رضوی به‌عنوان بازار منطقه‌ای اصلی، همراه با تهران، شمال
             و فرصت‌های بین‌المللی.
@@ -475,7 +448,7 @@ export default function RealEstate() {
             کارخانه، سوله و دارایی‌های صنعتی
           </h2>
           <p className="text-sm text-muted mb-6 max-w-2xl">
-            پیوند طبیعی با حوزه فولاد و صنعت GIIG؛ معاملات با ارزش بالاتر و مشتریان سازمانی.
+            پیوند طبیعی با حوزه فولاد و صنعت  هلدینگ حسن قاسمی؛ معاملات با ارزش بالاتر و مشتریان سازمانی.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {industrialFocus.map((item) => (
@@ -497,7 +470,7 @@ export default function RealEstate() {
             </h2>
             <p className="text-secondary text-sm md:text-base leading-relaxed mb-4">
               معرفی پروژه‌های آماده سرمایه‌گذاری، زمین‌های دارای ظرفیت توسعه، مشارکت در ساخت و ارتباط
-              مستقیم با دپارتمان سرمایه‌گذاری GIIG. میزان سرمایه، سهم پیشنهادی، مدت، ریسک‌ها و وضعیت
+              مستقیم با دپارتمان سرمایه‌گذاری هلدینگ حسن قاسمی. میزان سرمایه، سهم پیشنهادی، مدت، ریسک‌ها و وضعیت
               مجوزها باید شفاف باشد؛ سود قطعی بدون مبنای قراردادی وعده داده نمی‌شود.
             </p>
             <ul className="space-y-2 text-sm text-secondary mb-6">
@@ -612,7 +585,7 @@ export default function RealEstate() {
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">دعوت به همکاری</h2>
           <p className="text-muted text-sm max-w-xl mx-auto">
             مالک ملک، زمین، کارخانه یا تجهیزات هستید؟ به‌دنبال خرید یا سرمایه‌گذاری ملکی؟ با کارشناسان
-            GIIG در ارتباط باشید.
+            هلدینگ حسن قاسمی در ارتباط باشید.
           </p>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -656,7 +629,7 @@ export default function RealEstate() {
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-l from-amber-600 to-amber-800 p-8 md:p-12">
           <div className="relative">
             <h2 className="text-2xl md:text-3xl font-bold text-slate-950 mb-2">
-              GIIG؛ همراه شما در شناسایی فرصت‌های ملکی، صنعتی و سرمایه‌گذاری
+               گروه صنعتی و ساختمانی و سرمایه‌گذاری حسن قاسمی همراه شما در شناسایی فرصت‌های ملکی، صنعتی و سرمایه‌گذاری
             </h2>
             <p className="text-slate-900/80 mb-6 max-w-2xl text-sm md:text-base">
               املاک حسن قاسمی — از املاک مشهد تا دارایی صنعتی و سرمایه‌گذاری املاک، در یک زنجیره منسجم
