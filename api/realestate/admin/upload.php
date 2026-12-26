@@ -59,7 +59,7 @@ if (isset($_POST['listingId']) && ctype_digit((string) $_POST['listingId'])) {
 global $CONFIG;
 $publicRoot = $CONFIG['uploads_fs_root'] ?? null;
 if (!$publicRoot) {
-    $publicRoot = dirname(__DIR__, 2) . '/uploads';
+    $publicRoot = dirname(__DIR__, 3) . '/uploads';
 }
 $publicRoot = rtrim((string) $publicRoot, '/');
 
