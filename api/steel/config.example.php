@@ -4,8 +4,8 @@ declare(strict_types=1);
 return [
     'db' => [
         'host' => 'localhost',
-        'name' => 'giigir_realestate_db',
-        'user' => 'giigir_kavweb',
+        'name' => '',
+        'user' => '',
         'pass' => '',
         'charset' => 'utf8mb4',
     ],
@@ -13,6 +13,7 @@ return [
     'uploads_url_prefix' => '/uploads',
     'cors_origins' => [
         'https://www.giig-invest.ir',
+        'https://giig-invest.ir',
         'http://localhost:5173',
         'http://127.0.0.1:5173',
     ],

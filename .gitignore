@@ -26,3 +26,4 @@ api.zip
 *.sw?
 
 /api/realestate/config.php
+/api/steel/config.php
