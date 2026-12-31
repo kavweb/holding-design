@@ -18,10 +18,11 @@ import {
   Handshake,
   LineChart,
   LogOut,
-  Construction,
   Sparkles,
   Newspaper,
   GraduationCap,
+  MapPin,
+  Phone,
 } from 'lucide-react';
 
 const investmentPageSeo = pagesSeo['/investment'];
@@ -29,7 +30,7 @@ const investmentPageUrl = `${SITE_URL}${investmentPageSeo.path}`;
 
 const investmentFaqs = [
   {
-    question: 'GIIG چه فرصت‌های سرمایه‌گذاری را بررسی می‌کند؟',
+    question: 'گروه حسن قاسمی چه فرصت‌های سرمایه‌گذاری را بررسی می‌کند؟',
     answer: 'پیشنهادهای مرتبط با فولاد و آهن‌آلات، زمین و املاک، ساخت‌وساز، تولید، تجارت و لجستیک؛ هر فرصت بر اساس مستندات و ظرفیت اقتصادی خودش بررسی می‌شود.',
   },
   {
@@ -121,39 +122,10 @@ const priorities = [
   'سرمایه‌گذاری در کسب‌وکارهای فعال',
 ];
 
-const sampleOpportunities = [
-  {
-    code: 'GIIG-INV-001',
-    title: 'تأمین سرمایه خرید عمده مقاطع فولادی',
-    domain: 'فولاد',
-    location: 'مشهد / بازار داخلی',
-    // status: 'نمونه نمایشی',
-    statusTone: 'sample',
-  },
-  {
-    code: 'GIIG-INV-002',
-    title: 'مشارکت در ساخت پروژه مسکونی چندواحدی',
-    domain: 'ساختمان',
-    location: 'مشهد',
-    // status: 'نمونه نمایشی',
-    statusTone: 'sample',
-  },
-  {
-    code: 'GIIG-INV-003',
-    title: 'خرید و بهسازی ملک کلنگی با ظرفیت ارزش‌افزوده',
-    domain: 'املاک',
-    location: 'مشهد',
-    // status: 'نمونه نمایشی',
-    statusTone: 'sample',
-  },
-  {
-    code: 'GIIG-INV-004',
-    title: 'احیا و توسعه ظرفیت یک واحد تولیدی فلزی',
-    domain: 'صنعت',
-    location: 'خراسان رضوی',
-    // status: 'برنامه توسعه',
-    statusTone: 'future',
-  },
+const featuredOpportunityVideos = [
+  { src: '/forsat/video_2026-12-31_11-23-13.mp4', title: 'ویدئوی معرفی مجموعه — بخش اول' },
+  { src: '/forsat/video_2026-12-31_11-23-17.mp4', title: 'ویدئوی معرفی مجموعه — بخش دوم' },
+  { src: '/forsat/video_2026-12-31_11-23-18.mp4', title: 'ویدئوی معرفی مجموعه — بخش سوم' },
 ];
 
 const processSteps = [
@@ -272,7 +244,7 @@ export default function Investment() {
           <div className="space-y-5 order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-medium">
               <Sparkles className="w-3.5 h-3.5" />
-              قلب اقتصادی گروه GIIG
+              قلب اقتصادی گروه حسن قاسمی
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-primary leading-snug">
               سرمایه‌گذاری هدفمند؛ خلق فرصت و توسعه ارزش اقتصادی
@@ -396,7 +368,156 @@ export default function Investment() {
         </div>
       </section>
 
-      {/* ========== 03 هشت گروه اصلی ========== */}
+      {/* ========== 03 فرصت ویژه سرمایه‌گذاری ========== */}
+      <section
+        id="investment-opportunities"
+        aria-labelledby="featured-opportunities-title"
+        className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14 lg:px-8"
+      >
+        <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
+              <Sparkles className="h-4 w-4" aria-hidden="true" /> فرصت معرفی‌شده
+            </p>
+            <h2 id="featured-opportunities-title" className="text-2xl font-bold text-primary md:text-3xl">
+              فرصت‌های سرمایه‌گذاری
+            </h2>
+          </div>
+          <p className="max-w-xl text-sm leading-6 text-muted">
+            یک فرصت کشاورزی، باغی و تولیدی در خراسان رضوی؛ اطلاعات اولیه، تصویر و ویدئوهای مجموعه را ببینید.
+          </p>
+        </div>
+
+        <article className="overflow-hidden rounded-3xl border border-theme bg-card shadow-card">
+          <div className="grid lg:grid-cols-2">
+            <div className="flex flex-col justify-center p-5 sm:p-7 lg:p-9">
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                  خراسان رضوی
+                </span>
+                <span className="rounded-full border border-theme bg-body px-3 py-1 text-xs text-muted">
+                  واگذاری مجموعه
+                </span>
+              </div>
+              <h3 className="mb-3 text-xl font-extrabold leading-snug text-primary md:text-2xl">
+                واگذاری مجموعه کشاورزی، باغی و تولیدی در آبقد – گلبهار
+              </h3>
+              <p className="mb-6 leading-7 text-secondary">
+                فرصت معرفی‌شده با ظرفیت توسعه فعالیت‌های کشاورزی، گلخانه‌ای، دام و طیور و صنایع وابسته.
+              </p>
+
+              <div className="mb-6 grid grid-cols-2 gap-3">
+                {[
+                  ['۴۴٬۶۲۹ مترمربع', 'زمین کشاورزی و باغی'],
+                  ['۱٬۹۲۷ مترمربع', 'سوله با سازه سبک'],
+                  ['۲۱۳ مترمربع', 'ساختمان اربابی و نگهبانی'],
+                  ['۹۰ متر', 'عمق چاه آب اعلام‌شده'],
+                ].map(([value, label]) => (
+                  <div key={label} className="rounded-2xl border border-theme bg-body p-3 sm:p-4">
+                    <p className="mb-1 text-base font-extrabold text-primary sm:text-lg">{value}</p>
+                    <p className="text-xs leading-5 text-muted">{label}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mb-6">
+                <h4 className="mb-2 text-sm font-bold text-primary">امکانات و اطلاعات اعلام‌شده</h4>
+                <ul className="grid gap-2 text-sm text-secondary sm:grid-cols-2">
+                  {[
+                    'استخر ذخیره آب',
+                    'انشعابات آب، برق و گاز',
+                    'سوابق و مجوزهای اعلام‌شده مرتبط با مرغداری و گلخانه',
+                    'محدوده آبقد – گلبهار، خراسان رضوی',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 leading-6">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mb-5 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4">
+                <p className="text-xs font-medium text-amber-800 dark:text-amber-300">قیمت پیشنهادی واگذاری</p>
+                <p className="my-1 text-2xl font-black text-primary">حدود ۶۵ میلیارد تومان</p>
+                <p className="text-xs leading-5 text-muted">
+                  شرایط پرداخت و پیشنهادهای نقدی یا توافقی با هماهنگی مالک قابل مذاکره است.
+                </p>
+              </div>
+
+              <p className="mb-5 text-sm leading-6 text-secondary">
+                مناسب برای سرمایه‌گذاران کشاورزی، فعالان دام و طیور، گلخانه‌داران و مجموعه‌های تولیدی یا توسعه کسب‌وکار.
+              </p>
+              <p className="mb-3 text-xs leading-5 text-muted">
+                هماهنگی اطلاعات تکمیلی و بازدید: حسن قاسمی، گروه صنعتی، ساختمانی و سرمایه‌گذاری حسن قاسمی
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="tel:+989901171059"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" /> تماس برای اطلاعات و بازدید
+                </a>
+                <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-theme px-4 py-3 text-sm font-semibold text-primary">
+                  <MapPin className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  محدوده آبقد – گلبهار
+                </span>
+              </div>
+              <p className="mt-4 text-xs leading-5 text-muted">
+                اطلاعات مساحت، امکانات، مجوزها و قیمت بر اساس شرح ارائه‌شده برای معرفی اولیه است؛ پیش از هر تصمیم، بازدید، استعلام اسناد و بررسی حقوقی و فنی مستقل انجام شود. این آگهی تضمین‌کننده بازده سرمایه‌گذاری نیست.
+              </p>
+            </div>
+
+            <div className="border-t border-theme bg-slate-950/5 p-4 sm:p-6 lg:border-r lg:border-t-0">
+              <a
+                href="/forsat/Pasted%20image.png"
+                target="_blank"
+                rel="noreferrer"
+                className="block overflow-hidden rounded-2xl border border-theme bg-slate-950"
+                aria-label="مشاهده تصویر کامل آگهی فرصت کشاورزی آبقد – گلبهار"
+              >
+                <img
+                  src="/forsat/Pasted%20image.png"
+                  alt="آگهی تصویری مجموعه کشاورزی، باغی و تولیدی آبقد – گلبهار با مشخصات و قیمت پیشنهادی"
+                  width={1240}
+                  height={1240}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto max-h-[540px] w-full object-contain"
+                />
+              </a>
+              <div className="mb-3 mt-7">
+                <h4 className="text-base font-bold text-primary">ویدئوهای معرفی مجموعه</h4>
+                <p className="mt-1 text-xs leading-5 text-muted">برای پخش، کنترل هر ویدئو را انتخاب کنید.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {featuredOpportunityVideos.map((video, index) => (
+                  <figure key={video.src} className="overflow-hidden rounded-xl border border-theme bg-card">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster="/forsat/Pasted%20image.png"
+                      className="aspect-video w-full bg-slate-950 object-cover"
+                      aria-label={video.title}
+                    >
+                      <source src={video.src} type="video/mp4" />
+                      مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+                    </video>
+                    <figcaption className="px-3 py-2 text-xs text-muted">ویدئو {index + 1} از مجموعه</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="mt-4 flex items-center gap-2 text-xs text-muted">
+                <MapPin className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                خراسان رضوی، محدوده آبقد – گلبهار
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      {/* ========== 04 هشت گروه اصلی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="text-center mb-10">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">
@@ -436,7 +557,7 @@ export default function Investment() {
         </div>
       </section>
 
-      {/* ========== 04 اولویت‌های اجرایی ========== */}
+      {/* ========== 05 اولویت‌های اجرایی ========== */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
         <div className="rounded-2xl bg-card border border-theme p-6 md:p-8 shadow-card">
           <h2 className="text-xl md:text-2xl font-bold text-primary mb-2">اولویت‌های پیشنهادی سرمایه‌گذاری</h2>
@@ -457,52 +578,6 @@ export default function Investment() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* ========== 05 فرصت‌های نمونه ========== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-2">
-              فرصت‌های سرمایه‌گذاری GIIG
-            </h2>
-            <p className="text-sm text-muted max-w-xl">
-              نمونه‌های نمایشی برای پیش‌طراحی؛ سامانه کامل فرصت‌ها به‌زودی فعال می‌شود.
-            </p>
-          </div>
-          <div className="inline-flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-full">
-            <Construction className="w-3.5 h-3.5" />
-            پنل فرصت‌ها در دست ساخت
-          </div>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
-          {sampleOpportunities.map((op) => (
-            <article
-              key={op.code}
-              className="p-5 md:p-6 rounded-2xl bg-card border border-theme shadow-card hover:border-amber-500/30 transition"
-            >
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <span className="text-[11px] font-mono text-muted">{op.code}</span>
-                {/* <span
-                  className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
-                    op.statusTone === 'active'
-                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25'
-                      : op.statusTone === 'review'
-                        ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/25'
-                        : 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/25'
-                  }`}
-                >
-                  {op.status}
-                </span> */}
-              </div>
-              <h3 className="font-semibold text-primary text-base mb-2 leading-snug">{op.title}</h3>
-              <div className="flex flex-wrap gap-2 text-xs text-muted">
-                <span className="px-2 py-1 rounded-md bg-body border border-theme">{op.domain}</span>
-                <span className="px-2 py-1 rounded-md bg-body border border-theme">{op.location}</span>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 
@@ -589,7 +664,7 @@ export default function Investment() {
             className="p-6 md:p-8 rounded-2xl bg-card border border-theme shadow-card"
           >
             <h3 className="text-lg font-bold text-primary mb-1">مسیر سرمایه‌گذار</h3>
-            <p className="text-xs text-muted mb-5">علاقه‌مند به تخصیص سرمایه در فرصت‌های GIIG</p>
+            <p className="text-xs text-muted mb-5">علاقه‌مند به تخصیص سرمایه در فرصت‌های گروه حسن قاسمی</p>
             <ul className="space-y-2 text-sm text-secondary mb-6">
               <li>• حوزه موردعلاقه (فولاد، ملک، ساخت، …)</li>
               <li>• محدوده سرمایه قابل تخصیص</li>
@@ -645,7 +720,7 @@ export default function Investment() {
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-l from-amber-600 to-amber-800 p-8 md:p-12">
           <div className="relative">
             <h2 className="text-2xl md:text-3xl font-bold text-slate-950 mb-2">
-              GIIG؛ شناسایی فرصت‌ها، توسعه سرمایه و خلق ارزش اقتصادی
+              حسن قاسمی؛ شناسایی فرصت‌ها، توسعه سرمایه و خلق ارزش اقتصادی
             </h2>
             <p className="text-slate-900/80 mb-6 max-w-2xl text-sm md:text-base">
               آماده دریافت پیشنهادهای همکاری، بررسی فرصت‌های سرمایه‌گذاری و ایجاد ارتباط با شرکای

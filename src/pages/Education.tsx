@@ -56,7 +56,7 @@ export default function Education() {
         <div className="pointer-events-none absolute -left-12 -top-14 h-52 w-52 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true" />
         <div className="relative max-w-4xl">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-4 py-2 text-sm font-semibold text-amber-700 dark:text-amber-300">
-            <GraduationCap className="h-4 w-4" /> دپارتمان‌های گروه GIIG
+            <GraduationCap className="h-4 w-4" /> دپارتمان‌های گروه حسن قاسمی
           </div>
           <h1 className="text-4xl font-black leading-tight text-primary sm:text-5xl md:text-6xl">
             مرکز دانش و آموزش

@@ -36,6 +36,7 @@ const applySeo = (page: PageSeo): void => {
   document.title = page.title;
 
   setMeta('name', 'description', page.description);
+  if (page.keywords) setMeta('name', 'keywords', page.keywords);
   setMeta('property', 'og:title', page.title);
   setMeta('property', 'og:description', page.description);
   setMeta('property', 'og:type', page.type ?? 'website');

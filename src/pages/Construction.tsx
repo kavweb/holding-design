@@ -12,6 +12,7 @@ import {
   Factory,
 } from 'lucide-react';
 import { usePageSeo } from '../hooks/usePageSeo';
+import DepartmentOrbit from '../components/DepartmentOrbit';
 import {
   constructionDept,
   constructionServices,
@@ -120,12 +121,18 @@ export default function Construction() {
 
   return (
     <div className="overflow-x-hidden">
-      <section className="relative min-h-[52vh] md:min-h-[58vh] flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${constructionDept.coverImage})` }}
+      <section className="relative isolate min-h-[52vh] overflow-hidden md:min-h-[58vh] flex items-end">
+        <img
+          src={constructionDept.coverImage}
+          alt="تصویر مفهومی ساختمان و عمران؛ این تصویر نمونه‌کار اجراشده نیست"
+          width={1915}
+          height={821}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/40" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/40" />
         <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-28 md:pb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-medium mb-4">
             <HardHat className="w-3.5 h-3.5" />
@@ -158,6 +165,13 @@ export default function Construction() {
           </div>
         </div>
       </section>
+
+      <DepartmentOrbit
+        currentId="construction"
+        title="ساختمان و عمران در پیوند با فولاد، املاک و سرمایه‌گذاری"
+        description="دپارتمان ساختمان و عمران در کنار فولاد و ملزومات فلزی، املاک و سرمایه‌گذاری گروه فعالیت می‌کند. مسیر هر همکاری و خدمات تخصصی بر اساس شرایط پروژه و با همکاری عوامل واجد صلاحیت بررسی می‌شود."
+        icon={HardHat}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
         <Reveal>

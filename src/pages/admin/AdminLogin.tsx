@@ -39,7 +39,7 @@ export default function AdminLogin() {
           <Lock className="w-6 h-6" />
         </div>
         <h1 className="text-xl font-bold text-primary mb-1">ورود پنل مدیریت</h1>
-        <p className="text-sm text-muted mb-6">قیمت‌گذاری آهن و املاک · GIIG</p>
+        <p className="text-sm text-muted mb-6">قیمت‌گذاری آهن و املاک · گروه حسن قاسمی</p>
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
             <label className="block text-xs text-muted mb-1.5">نام کاربری</label>

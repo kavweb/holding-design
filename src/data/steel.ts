@@ -13,7 +13,7 @@ export const steelDept = {
   approach:
     'این دپارتمان با ارائه اطلاعات قیمت روز، معرفی مشخصات فنی محصولات، بررسی ظرفیت تأمین و فراهم‌سازی امکان استعلام و سفارش، تلاش می‌کند فرایند خرید آهن‌آلات و ملزومات فلزی را برای مشتریان شفاف‌تر و قابل پیگیری‌تر سازد.',
   tagline: 'GIIG؛ همراه مطمئن در مسیر تأمین و تجارت محصولات فولادی.',
-  coverImage: '/images/steel/hero.webp',
+  coverImage: '/images/departement-hero/steel_hero.webp',
 };
 
 export const steelScopes = [
