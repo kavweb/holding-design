@@ -3,14 +3,14 @@
  * Copy this file to config.php on the server and fill real credentials.
  * NEVER commit config.php with production passwords.
  *
- * Expected cPanel DB name: giigir_realestate_db
+ * Expected cPanel DB name: 
  */
 declare(strict_types=1);
 
 return [
     'db' => [
         'host' => 'localhost',
-        'name' => 'giigir_realestate_db',
+        'name' => '',
         'user' => 'YOUR_DB_USER',
         'pass' => 'YOUR_DB_PASSWORD',
         'charset' => 'utf8mb4',
@@ -31,7 +31,8 @@ return [
     ],
 
     'cors_origins' => [
-        'https://www.hasanghasemigroup.com',
+        'https://www.giig-invest.ir',
+        'https://giig-invest.ir',
         'http://localhost:5173',
         'http://127.0.0.1:5173',
     ],

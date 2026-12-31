@@ -1,22 +1,32 @@
 # Apache rewrite for clean /api/realestate/* routes on cPanel
+# Place parent folder so that requests hit this directory.
 
 RewriteEngine On
 RewriteBase /api/realestate/
 
+# CORS preflight already handled in PHP; skip static files
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
+# Public listings collection & item
 RewriteRule ^listings/?$ public/listings.php [L,QSA]
 RewriteRule ^listings/([0-9]+)/?$ public/listings.php?id=$1 [L,QSA]
 
+# Admin auth
 RewriteRule ^admin/login/?$ admin/auth.php?action=login [L,QSA]
 RewriteRule ^admin/logout/?$ admin/auth.php?action=logout [L,QSA]
 RewriteRule ^admin/me/?$ admin/auth.php?action=me [L,QSA]
 
+# Admin upload
 RewriteRule ^admin/upload/?$ admin/upload.php [L,QSA]
 
+# Admin steel prices
+RewriteRule ^admin/steel/?$ admin/steel.php [L,QSA]
+
+# Admin listings
 RewriteRule ^admin/listings/?$ admin/listings.php [L,QSA]
 RewriteRule ^admin/listings/([0-9]+)/?$ admin/listings.php?id=$1 [L,QSA]
 
+# Health
 RewriteRule ^health/?$ health.php [L,QSA]

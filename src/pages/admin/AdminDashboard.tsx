@@ -58,16 +58,22 @@ export default function AdminDashboard() {
           </span>
         </Link>
 
-        <div className="group p-6 rounded-2xl bg-card border border-theme opacity-75">
-          <div className="w-12 h-12 rounded-xl bg-muted text-muted flex items-center justify-center mb-4">
+        <Link
+          to="/admin/prices/steel"
+          className="group p-6 rounded-2xl bg-card border border-theme hover:border-amber-500/40 transition"
+        >
+          <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-4 group-hover:scale-105 transition">
             <Factory className="w-6 h-6" />
           </div>
           <h2 className="text-lg font-semibold text-primary mb-1">قیمت‌گذاری آهن‌آلات</h2>
           <p className="text-sm text-muted mb-4 leading-relaxed">
-            به‌زودی — پس از آماده‌سازی دیتابیس فولاد فعال می‌شود
+            ویرایش قیمت روز میلگرد، تیرآهن و افزودن محصول جدید
           </p>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted">در دست ساخت</span>
-        </div>
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 dark:text-amber-400">
+            ورود به بخش
+            <ArrowLeft className="w-4 h-4" />
+          </span>
+        </Link>
       </div>
     </div>
   );
