@@ -12,6 +12,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { usePageSeo } from '../hooks/usePageSeo';
+import DepartmentOrbit from '../components/DepartmentOrbit';
 import {
   steelDept,
   steelScopes,
@@ -131,7 +132,7 @@ export default function Steel() {
     description: steelSeo.description,
     keywords: steelSeo.keywords,
     canonicalPath: steelSeo.canonicalPath,
-    image: 'https://www.giig-invest.ir/logo.webp',
+    image: `https://www.giig-invest.ir${steelDept.coverImage}`,
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -236,9 +237,20 @@ export default function Steel() {
 
   return (
     <div className="overflow-x-hidden">
-      <section className="relative bg-slate-950 text-white">
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 md:pb-20">
+      <section className="relative isolate flex min-h-[520px] items-center overflow-hidden border-b border-theme text-white md:min-h-[600px]">
+        <img
+          src={steelDept.coverImage}
+          alt="تصویر معرفی دپارتمان فولاد و محصولات فلزی گروه صنعتی و سرمایه‌گذاری حسن قاسمی"
+          width={1976}
+          height={796}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-slate-950/45 md:bg-gradient-to-l md:from-slate-950/85 md:via-slate-950/60 md:to-slate-950/15" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 pb-14 pt-28 sm:px-6 md:pb-20 lg:px-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-medium mb-4">
             <Factory className="w-3.5 h-3.5" />
             دپارتمان شماره ۱ · گروه صنعتی و سرمایه‌گذاری حسن قاسمی
@@ -266,6 +278,13 @@ export default function Steel() {
           </div>
         </div>
       </section>
+
+      <DepartmentOrbit
+        currentId="steel"
+        title="هم‌افزایی فولاد با ساختمان، املاک و سرمایه‌گذاری"
+        description="دپارتمان فولاد در کنار بخش‌های ساختمان، املاک، سرمایه‌گذاری و دیگر حوزه‌های گروه فعالیت می‌کند تا نیازهای تأمین و فرصت‌های مرتبط با پروژه‌ها هماهنگ بررسی شوند."
+        icon={Factory}
+      />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid lg:grid-cols-2 gap-10">

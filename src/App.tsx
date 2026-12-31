@@ -7,7 +7,6 @@ import Steel from './pages/Steel';
 const Construction = lazy(() => import('./pages/Construction'));
 import Export from './pages/Export';
 import RealEstate from './pages/RealEstate';
-import Construction from './pages/Construction';
 import RealEstateListings from './pages/RealEstateListings';
 import RealEstateListingDetail from './pages/RealEstateListingDetail';
 import News from './pages/News';
@@ -40,7 +39,6 @@ export default function App() {
           />
           <Route path="/export" element={<Export />} />
           <Route path="/realestate" element={<RealEstate />} />
-          <Route path="/construction" element={<Construction />} />
           <Route path="/realestate/listings" element={<RealEstateListings />} />
           <Route path="/realestate/listings/:id" element={<RealEstateListingDetail />} />
           <Route path="/news" element={<News />} />

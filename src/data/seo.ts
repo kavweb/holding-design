@@ -67,6 +67,10 @@ export const pagesSeo: Record<string, PageSeo> = {
     description:
       'معرفی خدمات و محصولات فولادی، خرید و فروش مقاطع فولادی و آهن‌آلات، تولید پایه بتنی و خرید اعتباری؛ ارتباط با گروه صنعتی و سرمایه‌گذاری حسن قاسمی در مشهد.',
     keywords: `${BRAND_KEYWORDS}, فروش فولاد, خرید آهن‌آلات, مقاطع فولادی, پایه بتنی, خرید اعتباری فولاد`,
+    image: '/images/departement-hero/steel_hero.webp',
+    imageWidth: 1976,
+    imageHeight: 796,
+    imageAlt: 'دپارتمان فولاد و محصولات فلزی گروه صنعتی و سرمایه‌گذاری حسن قاسمی',
   },
 
   '/construction': {
