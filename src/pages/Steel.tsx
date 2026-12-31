@@ -67,10 +67,7 @@ function PriceTable({
               {mode === 'branch' && <th className="px-3 py-2.5 font-medium">وزن شاخه</th>}
               <th className="px-3 py-2.5 font-medium">کارخانه</th>
               {mode === 'branch' ? (
-                <>
-                  <th className="px-3 py-2.5 font-medium">قیمت شاخه</th>
-                  <th className="px-3 py-2.5 font-medium">قیمت کیلو</th>
-                </>
+                <th className="px-3 py-2.5 font-medium">قیمت شاخه</th>
               ) : (
                 <th className="px-3 py-2.5 font-medium">قیمت هر کیلو</th>
               )}
@@ -90,14 +87,9 @@ function PriceTable({
                 )}
                 <td className="px-3 py-2.5 text-secondary">{r.millName || '—'}</td>
                 {mode === 'branch' ? (
-                  <>
-                    <td className="px-3 py-2.5 font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
-                      {r.isStale ? 'استعلام' : `${formatToman(r.pricePerBranch)} تومان`}
-                    </td>
-                    <td className="px-3 py-2.5 text-secondary tabular-nums">
-                      {r.pricePerKg != null ? formatToman(r.pricePerKg) : '—'}
-                    </td>
-                  </>
+                  <td className="px-3 py-2.5 font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
+                    {r.isStale ? 'استعلام' : `${formatToman(r.pricePerBranch)} تومان`}
+                  </td>
                 ) : (
                   <td className="px-3 py-2.5 font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
                     {r.isStale ? 'استعلام' : `${formatToman(r.pricePerKg)} تومان`}
