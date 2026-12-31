@@ -12,7 +12,7 @@ export const constructionDept = {
     'شفافیت در قراردادها، برنامه‌ریزی اقتصادی، مدیریت منابع، انتخاب مصالح مناسب، رعایت ضوابط فنی و توجه به کیفیت اجرا از اصول مورد توجه این دپارتمان است.',
   invite:
     'مالک زمین یا ساختمان در مشهد هستید؟ برای ساخت‌وساز، مشارکت در ساخت، بازسازی یا توسعه ملک خود با کارشناسان گروه صنعتی و سرمایه‌گذاری حسن قاسمی در ارتباط باشید.',
-  coverImage: '/images/construction/image3.jpeg',
+  coverImage: '/images/departement-hero/construction-hero.webp',
 };
 
 export type ConstructionService = {
